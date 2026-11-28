@@ -18,10 +18,11 @@
   "por_tipo": {
    "noticias": 0.0003,
    "decision": 0.0175,
-   "obra": 0.042,
+   "obra": 0.049,
    "contemplacion": 0.126,
-   "conversacion": 0.091,
+   "conversacion": 0.077,
    "tertulia": 0.007,
+   "anomalia": 0.007,
    "noche": 0.056,
    "ensayo": 0.056
   },
@@ -76,6 +77,10 @@
      "opinion": ""
     },
     "tomas": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "gabriel": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Me ha sorprendido, para bien."
     }
@@ -138,7 +143,7 @@
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Me ha sorprendido, para bien."
     },
-    "clara": {
+    "anselm": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Me ha sorprendido, para bien."
     }
@@ -153,7 +158,7 @@
    "hoy": [],
    "accion": "duerme",
    "pensamiento": "",
-   "consulta": null
+   "consulta": "1911 congreso"
   },
   "marta": {
    "lugar": "casa_marta",
@@ -195,7 +200,7 @@
     },
     "gabriel": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Me ha sorprendido, para bien."
+     "opinion": ""
     },
     "jordi": {
      "hecho": "Os conocisteis esta semana.",
@@ -212,7 +217,7 @@
    "hoy": [],
    "accion": "duerme",
    "pensamiento": "",
-   "consulta": "riada 1874"
+   "consulta": null
   },
   "gabriel": {
    "lugar": "casa_gabriel",
@@ -250,10 +255,22 @@
    "relaciones": {
     "marta": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Me ha sorprendido, para bien."
+     "opinion": ""
     },
     "anselm": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
+     "opinion": ""
+    },
+    "adria": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "elisenda": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "clara": {
+     "hecho": "Os conocisteis esta semana.",
      "opinion": "Me ha sorprendido, para bien."
     },
     "jordi": {
@@ -271,7 +288,7 @@
    "hoy": [],
    "accion": "duerme",
    "pensamiento": "",
-   "consulta": "juderia abenafia"
+   "consulta": null
   },
   "anselm": {
    "lugar": "casa_anselm",
@@ -313,13 +330,13 @@
     },
     "gabriel": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
-     "opinion": "Me ha sorprendido, para bien."
+     "opinion": ""
     },
     "jordi": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": ""
+     "opinion": "Me ha sorprendido, para bien."
     },
-    "clara": {
+    "tomas": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Me ha sorprendido, para bien."
     }
@@ -374,11 +391,7 @@
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
      "opinion": ""
     },
-    "anselm": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me ha sorprendido, para bien."
-    },
-    "tomas": {
+    "gabriel": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Me ha sorprendido, para bien."
     },
@@ -397,7 +410,7 @@
    "hoy": [],
    "accion": "duerme",
    "pensamiento": "",
-   "consulta": "juderia abenafia"
+   "consulta": null
   },
   "jordi": {
    "lugar": "casa_jordi",
@@ -439,7 +452,7 @@
     },
     "anselm": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": ""
+     "opinion": "Me ha sorprendido, para bien."
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
@@ -464,7 +477,7 @@
    "hoy": [],
    "accion": "duerme",
    "pensamiento": "",
-   "consulta": null
+   "consulta": "riada 1874"
   },
   "adria": {
    "lugar": "casa_adria",
@@ -507,6 +520,10 @@
     "clara": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
      "opinion": ""
+    },
+    "gabriel": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
     }
    },
    "cuaderno": [],
@@ -539,43 +556,43 @@
    "carga": 7.0
   },
   "campanario": {
-   "carga": 3.5
+   "carga": 0.7
   },
   "casa_ferran": {
    "carga": 0.0
   },
   "ateneo": {
-   "carga": 30.1
+   "carga": 3.5
   },
   "cafe": {
-   "carga": 4.2
+   "carga": 6.3
   },
   "juderia": {
-   "carga": 2.8
+   "carga": 7.7
   },
   "puente": {
-   "carga": 4.9
+   "carga": 11.2
   },
   "concordia": {
-   "carga": 0.0
+   "carga": 2.1
   },
   "casino": {
    "carga": 0.0
   },
   "teatro": {
-   "carga": 2.8
+   "carga": 2.1
   },
   "estacion": {
-   "carga": 4.2
+   "carga": 8.4
   },
   "sanatorio": {
-   "carga": 4.55
+   "carga": 1.75
   },
   "cementerio": {
-   "carga": 1.4
+   "carga": 0.7
   },
   "santuario": {
-   "carga": 2.8
+   "carga": 0.0
   },
   "sanmiguel": {
    "carga": 4.2
@@ -596,10 +613,10 @@
    "carga": 0.0
   },
   "casa_anselm": {
-   "carga": 0.7
+   "carga": 0.0
   },
   "casa_clara": {
-   "carga": 0.7
+   "carga": 0.0
   },
   "casa_jordi": {
    "carga": 0.0
@@ -608,7 +625,7 @@
    "carga": 0.0
   }
  },
- "anomalias": 0,
+ "anomalias": 1,
  "correspondencias": [
   {
    "id": "C1",
@@ -651,9 +668,9 @@
    ],
    "apoyo": "Lo que se ve desde la ventana de poniente.",
    "deja_fuera": "Por qué.",
-   "propone": "anselm",
+   "propone": "gabriel",
    "dia": 1,
-   "bloque": "manana",
+   "bloque": "tarde",
    "estado": "propuesta",
    "adhesiones": {}
   }
@@ -673,20 +690,20 @@
    "asistentes": [
     "adria",
     "anselm",
-    "clara",
     "elisenda",
     "gabriel",
     "jordi",
+    "marta",
     "tomas"
    ],
    "nota": "Se discutió sin acuerdo; queda abierta la pregunta.",
    "valoraciones": {
     "adria": "matiza: no del todo",
     "anselm": "matiza: no del todo",
-    "clara": "matiza: no del todo",
     "elisenda": "matiza: no del todo",
     "gabriel": "matiza: no del todo",
     "jordi": "matiza: no del todo",
+    "marta": "matiza: no del todo",
     "tomas": "matiza: no del todo"
    },
    "desacuerdos": [
@@ -723,18 +740,16 @@
   "elisenda|tomas": "D1-alba",
   "adria": "D1-alba",
   "jordi|marta": "D1-alba",
-  "anselm|clara": "D1-manana",
-  "jordi|tomas": "D1-manana",
-  "clara|tomas": "D1-mediodia",
-  "gabriel|jordi": "D1-mediodia",
-  "anselm|gabriel": "D1-comida",
-  "elisenda": "D1-tarde",
-  "tomas": "D1-tarde",
-  "gabriel": "D1-tarde",
-  "clara|jordi": "D1-noche",
-  "gabriel|marta": "D1-noche"
+  "tomas": "D1-manana",
+  "adria|gabriel": "D1-manana",
+  "anselm|jordi": "D1-comida",
+  "elisenda|gabriel": "D1-comida",
+  "clara|gabriel|jordi": "D1-tarde",
+  "anselm|tomas": "D1-tarde",
+  "jordi|tomas": "D1-noche"
  },
  "ultimo_susurro": null,
- "contador_eventos": 208,
- "ensayo": true
+ "contador_eventos": 203,
+ "ensayo": true,
+ "anomalia_dia": 1
 }
