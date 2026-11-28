@@ -4,8 +4,11 @@ import random
 import re
 import threading
 
-from . import config, externo, prompts
-from .estado import hora as hora_de, momento, weekday as weekday_de
+import json
+import unicodedata
+
+from . import config, docx_simple, externo, prompts
+from .estado import F_EVENTOS, REGISTRO, hora as hora_de, momento, weekday as weekday_de
 from .llm import CONTADOR, SinPresupuesto, llamar
 
 ACCIONES = {"caminar", "contemplar", "buscar", "visitar", "archivo", "obra", "trabajar", "retirarse",
@@ -709,5 +712,80 @@ class Sim:
         for f in ("multitud", "torre_abierta"):
             E["flags"].pop(f, None)
         if dia >= config.DIAS:
+            self.ensayos_finales(dia)
             E["terminado"] = True
             self.log(dia, "sueno", "fin", texto="Termina la semana en Suer.")
+
+    # ------------------------------------------------------------------ ensayos
+    def _material(self, pid):
+        notas, convs, terts, anom = [], [], [], []
+        try:
+            eventos = [json.loads(l) for l in F_EVENTOS.read_text(encoding="utf-8").splitlines() if l.strip()]
+        except FileNotFoundError:
+            eventos = []
+        for e in eventos:
+            t = e.get("tipo")
+            if t == "nota" and e.get("quien") == pid:
+                notas.append(f"- Día {e['dia']}, {self.M.corto(e['lugar'])}: {e['texto']}")
+            elif t == "obra" and e.get("quien") == pid:
+                notas.append(f"- Día {e['dia']}, obra «{e.get('titulo', '')}»: {e['texto']}")
+            elif t == "conversacion" and pid in e.get("quienes", []):
+                otros = [self.M.nombre(x) for x in e["quienes"] if x != pid] + ([self.M.nombre(e["secundario"])] if e.get("secundario") else [])
+                suyas = [l["texto"] for l in e["lineas"] if l["quien"] == pid][:2]
+                convs.append(f"- Día {e['dia']}, con {', '.join(otros)} en {self.M.corto(e['lugar'])}: {e.get('resumen', '')} (dijo: «{' / '.join(suyas)}»)")
+            elif t == "tertulia" and pid in e.get("asistentes", []) and not e.get("vacia"):
+                terts.append(f"- Día {e['dia']}: «{e.get('cuestion', '')}». {e.get('nota', '')}")
+            elif t == "anomalia" and pid in e.get("presentes", []):
+                anom.append(f"- Día {e['dia']}, {self.M.corto(e['lugar'])}: {e.get('percepciones', {}).get(pid) or e.get('descripcion', '')}")
+        return {"notas": "\n".join(notas[-18:]), "conversaciones": "\n".join(convs[-16:]),
+                "tertulias": "\n".join(terts), "anomalias": "\n".join(anom)}
+
+    @staticmethod
+    def _archivo_nombre(nombre):
+        s = unicodedata.normalize("NFD", nombre)
+        s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+        return "Suer_ensayo_" + "_".join(s.split())
+
+    def _ensayo_uno(self, pid):
+        sis, usu = prompts.ensayo(self.M, self.E, pid, self._material(pid))
+        return llamar("literario", sis, usu, "ensayo", 4000, pista={"pid": pid, "nombre": self.M.personajes[pid]["nombre"]})
+
+    def ensayos_finales(self, dia):
+        M, E = self.M, self.E
+        carpeta = REGISTRO / "ensayos"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        resultados = {}
+        with cf.ThreadPoolExecutor(max_workers=4) as ex:
+            futuros = {ex.submit(self._ensayo_uno, pid): pid for pid in E["agentes"]}
+            for f in cf.as_completed(futuros):
+                pid = futuros[f]
+                try:
+                    resultados[pid] = f.result()
+                except Exception as e:
+                    self.log(dia, "sueno", "aviso", quien=pid, texto=f"Ensayo no generado ({type(e).__name__})")
+        todos = [("Title", "Ensayos de Suer", False),
+                 ("Subtitle", "Ocho psicogeógrafos escriben la ciudad al final de una semana", False),
+                 ("Autor", f"Semana que empezó el {E['inicio']}", False)]
+        for pid in M.personajes:
+            r = resultados.get(pid)
+            if not r:
+                continue
+            p = M.personajes[pid]
+            titulo = str(r.get("titulo") or "Sin título")[:160]
+            sub = str(r.get("subtitulo") or "")[:240]
+            parrafos = [x.strip() for x in str(r.get("ensayo", "")).replace("\r", "").split("\n") if x.strip()]
+            palabras = sum(len(x.split()) for x in parrafos)
+            nombre = self._archivo_nombre(p["nombre"])
+            autor = f"{p['nombre']}, {p['apodo']} · {p['oficio']} · Suer"
+            bloques = [("Title", titulo, False), ("Subtitle", sub, False), ("Autor", autor, False)]
+            bloques += [("Cuerpo", x, False) for x in parrafos]
+            bloques.append(("Nota", "Ensayo escrito por un personaje de ficción en la simulación Suer, generado con inteligencia artificial a partir de lo que vivió durante la semana.", False))
+            docx_simple.escribir(carpeta / f"{nombre}.docx", bloques, titulo=titulo, autor=p["nombre"])
+            todos += [("Title", titulo, True), ("Subtitle", sub, False), ("Autor", autor, False)] + [("Cuerpo", x, False) for x in parrafos]
+            datos = {"quien": pid, "titulo": titulo, "subtitulo": sub, "parrafos": parrafos, "palabras": palabras,
+                     "lugares": [l for l in (r.get("lugares") or []) if l in M.lugares], "word": f"registro/ensayos/{nombre}.docx"}
+            (carpeta / f"{pid}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+            self.log(dia, "sueno", "ensayo", **{k: v for k, v in datos.items() if k != "parrafos"})
+        if resultados:
+            todos.append(("Nota", "Ensayos escritos por personajes de ficción en la simulación Suer, generados con inteligencia artificial.", False))
+            docx_simple.escribir(carpeta / "Suer_ensayos_completos.docx", todos, titulo="Ensayos de Suer", autor="Suer")

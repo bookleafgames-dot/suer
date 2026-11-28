@@ -67,4 +67,7 @@ def responder(tipo, p):
         return {"noticias": n[:4]}
     if tipo == "anomalia":
         return {"descripcion": "Por un momento, la luz cambia y parece oírse algo bajo el suelo.", "percepciones": {i: "Lo percibe a su manera." for i in p["ids"]}}
+    if tipo == "ensayo":
+        par = ["La ciudad no se deja leer de una vez. " * 12, "Esta semana caminé por la Judería y por la rambla. " * 10, "Al final, lo que queda es una pregunta. " * 10]
+        return {"titulo": f"La puerta que da abajo", "subtitulo": f"Ensayo de {p.get('nombre', '')}", "ensayo": "\n\n".join(par), "lugares": ["juderia", "puente"]}
     return {}

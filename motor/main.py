@@ -59,7 +59,7 @@ def pendientes(E, ahora):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("orden", choices=["iniciar", "auto", "ensayo", "bloque"])
+    ap.add_argument("orden", choices=["iniciar", "auto", "ensayo", "bloque", "ensayos"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--fecha", help="Fecha del primer día (AAAA-MM-DD)")
     ap.add_argument("--max", type=int, default=3, help="Máximo de bloques por ejecución en modo auto")
@@ -79,6 +79,10 @@ def main(argv=None):
         cargar_contador(E)
         for bid, _, _ in config.BLOQUES:
             ejecutar(M, E, 1, bid)
+        print("Escribiendo los ensayos finales de prueba…", flush=True)
+        Sim(M, E, estado.Bitacora(E)).ensayos_finales(1)
+        E["coste"] = CONTADOR.a_dict()
+        estado.guardar(E)
         print(f"Ensayo terminado. Gasto: {E['coste']['usd']:.3f} $")
         return 0
 
@@ -87,6 +91,14 @@ def main(argv=None):
         print("No hay estado: ejecuta primero 'iniciar'.")
         return 1
     cargar_contador(E)
+
+    if a.orden == "ensayos":
+        ultimo = max([int(h.split("-")[0][1:]) for h in E["hechos"]] or [1])
+        Sim(M, E, estado.Bitacora(E)).ensayos_finales(ultimo)
+        E["coste"] = CONTADOR.a_dict()
+        estado.guardar(E)
+        print(f"Ensayos escritos. Gasto: {E['coste']['usd']:.3f} $")
+        return 0
 
     if a.orden == "bloque":
         dia, bloque = int(a.args[0]), a.args[1]

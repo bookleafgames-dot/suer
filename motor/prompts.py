@@ -291,3 +291,29 @@ def anomalia(M, E, lugar, ids, repertorio, ctx):
         "JSON: {\"descripcion\": \"...\", \"percepciones\": {\"<id>\": \"...\"}}"
     )
     return sistema(M), usuario
+
+
+def ensayo(M, E, pid, material):
+    a = E["agentes"][pid]
+    p = M.personajes[pid]
+    diarios = "\n\n".join(f"Día {d['dia']}: {d['texto']}" for d in a["diario"]) or "(no escribió diario)"
+    conv = "\n".join(f"- {c['texto']}" + (" (abandonada)" if c.get("abandonada") else "") +
+                     "".join(f" [día {h['dia']}: {h['cambio']}, {h['motivo']}]" for h in c.get("historial", [])) for c in a["convicciones"])
+    corr = "\n".join(f"- {c['afirma']} ({', '.join(c['lugares'])}); su postura: {c['adhesiones'].get(pid, 'no se pronunció')}" for c in E["correspondencias"]) or "- ninguna"
+    usuario = (
+        f"Es la última noche de la semana en Suer. {p['nombre']} escribe su ensayo psicogeográfico sobre la ciudad, a partir de todo lo que ha vivido estos días.\n\n"
+        f"SUS DIARIOS DE LA SEMANA:\n{diarios}\n\n"
+        f"SUS NOTAS DE CUADERNO Y SU OBRA:\n{material['notas'] or '- ninguna'}\n\n"
+        f"DOCUMENTOS DEL ARCHIVO QUE LEYÓ (solo puede citar estos, con su signatura):\n{fmt_cuaderno(M, a, 30)}\n\n"
+        f"CONVERSACIONES QUE TUVO:\n{material['conversaciones'] or '- ninguna'}\n\n"
+        f"TERTULIAS A LAS QUE FUE:\n{material['tertulias'] or '- ninguna'}\n\n"
+        f"LO EXTRAÑO QUE PRESENCIÓ:\n{material['anomalias'] or '- nada'}\n\n"
+        f"CORRESPONDENCIAS DEL MAPA SECRETO:\n{corr}\n\n"
+        f"SUS CONVICCIONES Y CÓMO CAMBIARON:\n{conv}\n\n"
+        f"LO QUE PIENSA DE LOS DEMÁS:\n{fmt_relaciones(M, a)}\n\n"
+        "Escribe el ensayo: entre 900 y 1.300 palabras, en primera persona, con su voz, su método de mirar y la huella de su linaje (sin imitar ni citar literalmente a autores con derechos vigentes). "
+        "Elige un centro: un lugar, un recorrido, un documento o una pregunta, y desde ahí lee la ciudad entera. Debe nacer de lo vivido esta semana: lugares concretos, encuentros, frases oídas, documentos leídos (con su signatura), sueños. "
+        "Que sea un ensayo literario de verdad, con pensamiento propio, dudas, desacuerdos con los demás y alguna imagen memorable; no un resumen de la semana. Sin títulos de sección. "
+        "JSON: {\"titulo\": \"...\", \"subtitulo\": \"una línea\", \"ensayo\": \"párrafos separados por una línea en blanco\", \"lugares\": [\"ids de los lugares centrales\"]}"
+    )
+    return sistema(M, M.ficha(pid)), usuario

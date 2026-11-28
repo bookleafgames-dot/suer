@@ -107,6 +107,9 @@ a{color:var(--azulejo)}
 .libro .ent{background:#fff;border:2px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:10px}
 .libro .ent h3{margin:0 0 6px;font-size:18px}
 .vacio{color:var(--suave);font-size:15px}
+.ens{display:flex;flex-direction:column;gap:6px}.ens .aut{display:flex;gap:10px;align-items:center}.ens .aut img{width:44px;height:44px;image-rendering:pixelated;border-radius:8px;background:var(--cielo2)}
+.ens .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.ens a.btn{text-decoration:none;color:var(--tinta);display:inline-flex;align-items:center}
+.lectura p{text-indent:1.5em;text-align:justify;margin:0 0 .6em;font:17px/1.65 Georgia,serif}
 footer{padding:20px max(2.5vw,14px) 40px;color:var(--suave);font-size:14px;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(16,24,48,.55);display:none;place-items:center;padding:16px;z-index:10}
 .modal.on{display:grid}
@@ -184,6 +187,13 @@ select{border:2px solid var(--linea);border-radius:10px;padding:8px;min-height:4
   <h2>Libro de la tertulia</h2>
   <p class="sub">La nota del escribano de cada tarde, lo que se aceptó y lo que quedó abierto.</p>
   <div id="libro"></div>
+</section>
+<section class="banda" id="secEnsayos">
+  <div class="eyebrow">LA ÚLTIMA NOCHE</div>
+  <h2>Ensayos de Suer</h2>
+  <p class="sub">La última noche de la semana cada habitante escribe su ensayo psicogeográfico sobre la ciudad. Se leen aquí y se descargan en Word.</p>
+  <div class="cards" id="ensayos"></div>
+  <p style="text-align:center;margin-top:14px" id="ensTodos"></p>
 </section>
 <footer>
   Suer y sus vecinos son ficción. Los personajes son generados por inteligencia artificial a partir de sus fichas; sus palabras no son evidencia de nada.
@@ -413,6 +423,7 @@ function escenaDeBloque(d,b){
     if(e.tipo==='obra')q.push({quien:e.quien,texto:`«${e.titulo}» — ${e.texto}`,meta:'Su obra',hablan:[e.quien]});
     if(e.tipo==='archivo'&&e.notas?.length)q.push({quien:e.quien,texto:e.notas.map(n=>`${n.sig}: ${n.nota}`).join('  ·  '),meta:'Notas de archivo, Ateneo',hablan:[e.quien]});
     if(e.tipo==='anomalia')q.push({quien:null,texto:e.descripcion,meta:`Algo ocurre en ${corto(e.lugar)}`,hablan:e.presentes});
+    if(e.tipo==='ensayo')q.push({quien:e.quien,texto:`Escribe su ensayo final: «${e.titulo}». ${e.subtitulo||''}`,meta:'Ensayo de la semana',hablan:[]});
     if(e.tipo==='sueno'&&e.texto)q.push({quien:e.quien,texto:e.texto,meta:'Sueño',hablan:[]});
   }
   return q;
@@ -432,7 +443,7 @@ function tick(now){const dt=Math.min(.1,(now-ult)/1000);ult=now;const L=DQ[DI];i
 
 /* ---------------- crónica ---------------- */
 const FILTROS=[['todo','Todo'],['conv','Conversaciones'],['viaje','Paseos'],['arch','Archivo'],['tert','Tertulias'],['sue','Diarios y sueños'],['mundo','Ciudad']];
-function cat(e){return{conversacion:'conv',movimiento:'viaje',accion:'viaje',archivo:'arch',tertulia:'tert',diario:'sue',sueno:'sue',nota:'conv',obra:'conv',anomalia:'mundo',evento:'mundo',correspondencia:'tert',noticias:'mundo',arbitro:'mundo',susurro:'sue',susurro_decision:'sue',conviccion:'sue'}[e.tipo]}
+function cat(e){return{conversacion:'conv',movimiento:'viaje',accion:'viaje',archivo:'arch',tertulia:'tert',diario:'sue',sueno:'sue',nota:'conv',obra:'conv',anomalia:'mundo',evento:'mundo',correspondencia:'tert',noticias:'mundo',arbitro:'mundo',susurro:'sue',susurro_decision:'sue',conviccion:'sue',ensayo:'sue'}[e.tipo]}
 function quienes(e){return e.quienes||e.asistentes||e.presentes||(e.quien?[e.quien]:[])}
 const chip=id=>`<img class="mini" src="${retrato(id)}" alt="">`;
 function htmlEvento(e){
@@ -454,6 +465,7 @@ function htmlEvento(e){
     case'anomalia':return`<div class="ev">${cabeza('ALGO OCURRE','ano',' '+esc(corto(e.lugar)))}<p>${esc(e.descripcion)}</p>${Object.entries(e.percepciones||{}).map(([k,v])=>`<p class="lin"><span class="quien">${esc(nombre(k))}</span>: ${esc(v)}</p>`).join('')}</div>`;
     case'evento':return`<div class="ev">${cabeza(e.aleatorio?'SUCESO':'EVENTO','ano')}<p><b>${esc(e.titulo)}</b> ${esc(e.texto)}</p></div>`;
     case'correspondencia':{const c=e.correspondencia||e;return`<div class="ev">${cabeza('MAPA SECRETO','tert')}<p>${esc(nombre(c.propone))} propone: «${esc(c.afirma)}» (${esc((c.lugares||[]).map(corto).join(' ↔ '))})</p></div>`}
+    case'ensayo':return`<div class="ev">${cabeza('ENSAYO','sue')}<p><span class="quien">${esc(nombre(e.quien))}</span> escribe su ensayo final: <b>«${esc(e.titulo)}»</b>. <a href="#secEnsayos">Leer</a></p></div>`;
     case'arbitro':return`<div class="ev">${cabeza('ÁRBITRO','')}<p>${esc(e.quien?nombre(e.quien)+': ':'')}${esc(e.texto)}</p></div>`;
     default:return'';
   }
@@ -523,7 +535,23 @@ function pintarSelectores(){
 $('#dias').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;S.live=false;S.dia=+b.dataset.d;S.bloque=ORD.filter(x=>hecho(S.dia,x)).pop()||'alba';ir(true)};
 $('#bloques').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;S.live=false;S.bloque=b.dataset.b;ir(true)};
 $('#bDirecto').onclick=()=>{S.live=true;const u=ultimoHecho();if(u){S.dia=u[0];S.bloque=u[1]}ir(true)};
-function ir(animar){colocar(S.dia,S.bloque,animar);S.apagon=(S.porT[clave(S.dia,S.bloque)]||[]).some(e=>e.id==='apagon');pintarSelectores();pintarMomento();pintarTira();pintarEtiquetas();pintarHabitantes();pintarCronica();pintarNoticias();pintarAgenda();pintarMapaSecreto();pintarLibro();ponerEscena(S.dia,S.bloque)}
+function ir(animar){colocar(S.dia,S.bloque,animar);S.apagon=(S.porT[clave(S.dia,S.bloque)]||[]).some(e=>e.id==='apagon');pintarSelectores();pintarMomento();pintarTira();pintarEtiquetas();pintarHabitantes();pintarCronica();pintarNoticias();pintarAgenda();pintarMapaSecreto();pintarLibro();pintarEnsayos();ponerEscena(S.dia,S.bloque)}
+
+/* ---------------- ensayos ---------------- */
+function ensayosEv(){return S.ev.filter(e=>e.tipo==='ensayo')}
+async function abrirEnsayo(pid){
+  const e=ensayosEv().filter(x=>x.quien===pid).pop();if(!e)return;
+  let d=null;try{d=await jget(`registro/ensayos/${pid}.json`)}catch(err){}
+  const par=d?.parrafos||[];
+  $('#fichaCaja').innerHTML=`<button class="btn cerrar" data-cierra="mFicha">Cerrar</button><div class="ens"><div class="aut"><img src="${retrato(pid)}" alt=""><div><b>${esc(nombre(pid))}</b><div style="font:700 13px 'Pixelify Sans';color:var(--ocre)">${esc(S.P[pid].apodo)} · ${esc(S.P[pid].linaje)}</div></div></div><h2 style="margin-top:10px">${esc(e.titulo)}</h2><p style="color:var(--azulejo);font-style:italic;margin:4px 0 14px">${esc(e.subtitulo||'')}</p><div class="lectura">${par.map(x=>`<p>${esc(x)}</p>`).join('')||'<p class="vacio">No se ha podido cargar el texto.</p>'}</div><p><a class="btn" href="${esc(e.word)}" download>Descargar en Word</a></p></div>`;
+  $('#mFicha').classList.add('on');
+}
+function pintarEnsayos(){
+  const evs=ensayosEv();const ult={};evs.forEach(e=>ult[e.quien]=e);const lista=Object.values(ult);
+  $('#ensayos').innerHTML=lista.length?lista.map(e=>`<div class="card ens"><div class="aut"><img src="${retrato(e.quien)}" alt=""><div><b>${esc(nombre(e.quien))}</b><div style="font:700 12px 'Pixelify Sans';color:var(--ocre)">${esc(S.P[e.quien]?.apodo||'')}</div></div></div><h3>${esc(e.titulo)}</h3><p style="margin:0;color:var(--suave)">${esc(e.subtitulo||'')}</p><small style="color:var(--suave)">${e.palabras||0} palabras</small><div class="bt"><button class="btn" data-ens="${esc(e.quien)}">Leer</button><a class="btn" href="${esc(e.word)}" download>Word</a></div></div>`).join(''):'<p class="vacio" style="text-align:center;grid-column:1/-1">Los ensayos se escriben la última noche de la semana.</p>';
+  $('#ensTodos').innerHTML=lista.length?'<a class="btn" style="text-decoration:none;color:var(--tinta)" href="registro/ensayos/Suer_ensayos_completos.docx" download>Descargar los ensayos en un solo Word</a>':'';
+}
+$('#ensayos').onclick=e=>{const b=e.target.closest('[data-ens]');if(b)abrirEnsayo(b.dataset.ens)};
 
 /* ---------------- ficha ---------------- */
 function abrirFicha(id){
@@ -538,9 +566,11 @@ function abrirFicha(id){
     suenos:suenos.length?suenos.reverse().map(e=>`<h3>Noche del día ${e.dia}${e.susurro?' · con susurro':''}</h3><p class="texto"><i>${esc(e.texto)}</i></p>`).join(''):'<p class="vacio">Ningún sueño todavía.</p>',
     archivo:arch.length?arch.reverse().map(e=>(e.notas||[]).map(n=>`<details><summary>${esc(n.sig)} · ${esc(S.DOC[n.sig]?.titulo||'')} (día ${e.dia})</summary><p><i>Su nota:</i> ${esc(n.nota)}</p><p class="texto" style="font-size:14px;background:#fff;padding:10px;border-radius:10px">${esc(S.DOC[n.sig]?.texto||'')}</p></details>`).join('')).join(''):'<p class="vacio">No ha pisado el archivo.</p>',
     relaciones:Object.keys(rel).length?Object.entries(rel).map(([k,v])=>`<p><b>${esc(nombre(k))}</b>: ${esc(v.hecho||'')} ${v.opinion?`<br><i>Lo que piensa ahora: ${esc(v.opinion)}</i>`:''}</p>`).join(''):'<p class="vacio">Todavía no ha tratado a nadie.</p>',
+    ensayo:(()=>{const en=ensayosEv().filter(x=>x.quien===id).pop();return en?`<h3>${esc(en.titulo)}</h3><p><i>${esc(en.subtitulo||'')}</i></p><p><button class="btn" data-ens-ficha="${esc(id)}">Leer el ensayo</button> <a class="btn" style="text-decoration:none;color:var(--tinta)" href="${esc(en.word)}" download>Descargar en Word</a></p>`:'<p class="vacio">Escribirá su ensayo la última noche de la semana.</p>'})(),
     convicciones:conv.map(c=>`<p>${c.abandonada?'<s>':''}${esc(c.texto)}${c.abandonada?'</s>':''}${(c.historial||[]).map(h=>`<br><small>Día ${h.dia}: ${esc(h.cambio)} — ${esc(h.motivo)}</small>`).join('')}</p>`).join('')};
-  const nombres={vida:'Su vida',diario:'Diario',suenos:'Sueños',archivo:'Cuaderno de archivo',relaciones:'Relaciones',convicciones:'Convicciones'};
+  const nombres={vida:'Su vida',diario:'Diario',suenos:'Sueños',archivo:'Cuaderno de archivo',relaciones:'Relaciones',convicciones:'Convicciones',ensayo:'Ensayo final'};
   $('#fichaCaja').innerHTML=`<button class="btn cerrar" data-cierra="mFicha">Cerrar</button><div class="ficha-top"><img src="${retrato(id)}" alt=""><div><h2>${esc(p.nombre)}</h2><div style="font:700 14px 'Pixelify Sans';color:var(--ocre)">${esc(p.apodo)} · ${esc(p.oficio)} · ${p.edad} años</div><div class="barras" style="max-width:420px">${Object.keys(NOMB).map(k=>`<div class="bar">${NOMB[k]}<span class="t"><i style="width:${((a?.estado||p.estado)[k]||0)*10}%;background:${COLB[k]}"></i></span></div>`).join('')}</div></div></div><div class="tabs">${Object.keys(tabs).map((k,i)=>`<button class="chip${i?'':' on'}" data-tab="${k}">${nombres[k]}</button>`).join('')}</div><div id="tabCont">${tabs.vida}</div>`;
+  $('#fichaCaja').onclick=e=>{const b=e.target.closest('[data-ens-ficha]');if(b)abrirEnsayo(b.dataset.ensFicha)};
   $('#fichaCaja').querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('#fichaCaja').querySelectorAll('.tabs .chip').forEach(x=>x.classList.toggle('on',x===b));$('#tabCont').innerHTML=tabs[b.dataset.tab]};
   $('#mFicha').classList.add('on');
 }
