@@ -89,7 +89,7 @@ def main(argv=None):
     E = estado.cargar()
     if E is None:
         print("No hay estado: ejecuta primero 'iniciar'.")
-        return 1
+        return 0 if a.orden == "auto" else 1
     cargar_contador(E)
 
     if a.orden == "ensayos":
