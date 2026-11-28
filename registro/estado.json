@@ -1,0 +1,740 @@
+{
+ "version": 1,
+ "inicio": "2026-11-29",
+ "hechos": [
+  "D1-alba",
+  "D1-manana",
+  "D1-mediodia",
+  "D1-comida",
+  "D1-tarde",
+  "D1-crepusculo",
+  "D1-noche",
+  "D1-sueno"
+ ],
+ "saltados": [],
+ "coste": {
+  "usd": 0.3976,
+  "llamadas": 110,
+  "por_tipo": {
+   "noticias": 0.0003,
+   "decision": 0.0175,
+   "obra": 0.042,
+   "contemplacion": 0.126,
+   "conversacion": 0.091,
+   "tertulia": 0.007,
+   "noche": 0.056,
+   "ensayo": 0.056
+  },
+  "tokens": {
+   "entrada": 220000,
+   "salida": 33000,
+   "cache_leida": 0,
+   "cache_escrita": 0
+  }
+ },
+ "agentes": {
+  "elisenda": {
+   "lugar": "casa_elisenda",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "Bajo la ciudad escrita hay otra anterior que a veces atraviesa la superficie.",
+     "historial": []
+    },
+    {
+     "texto": "El éxtasis es la medida del arte.",
+     "historial": []
+    },
+    {
+     "texto": "Perderse es un método.",
+     "historial": []
+    },
+    {
+     "texto": "Lo sagrado y lo terrible son la misma puerta.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "anselm": {
+     "hecho": "Hace treinta años, en el Ateneo. Compartís: tertulias, préstamos de libros.",
+     "opinion": ""
+    },
+    "adria": {
+     "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
+     "opinion": ""
+    },
+    "tomas": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": null
+  },
+  "tomas": {
+   "lugar": "casa_tomas",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "La imaginación es la verdadera forma de ver.",
+     "historial": []
+    },
+    {
+     "texto": "La razón que solo mide encadena.",
+     "historial": []
+    },
+    {
+     "texto": "Cada ciudad tiene una forma espiritual.",
+     "historial": []
+    },
+    {
+     "texto": "Lo que ven los ojos es la mitad.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "jordi": {
+     "hecho": "Hace quince años. Compartís: jordi le encarga ex libris.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "marta": {
+     "hecho": "Ella le entrevistó para La Voz hace años. Compartís: se saludan por la calle.",
+     "opinion": ""
+    },
+    "elisenda": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "clara": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": null
+  },
+  "marta": {
+   "lugar": "casa_marta",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "Una ciudad se explica por lo que derriba.",
+     "historial": []
+    },
+    {
+     "texto": "Las listas valen más que las metáforas.",
+     "historial": []
+    },
+    {
+     "texto": "Lo mágico y el dinero se tocan en el suelo: quién se queda con qué.",
+     "historial": []
+    },
+    {
+     "texto": "Desconfía de las epifanías.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "tomas": {
+     "hecho": "Ella le entrevistó para La Voz hace años. Compartís: se saludan por la calle.",
+     "opinion": ""
+    },
+    "gabriel": {
+     "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "jordi": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": "riada 1874"
+  },
+  "gabriel": {
+   "lugar": "casa_gabriel",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "El tiempo es un bloque y todo sigue ocurriendo.",
+     "historial": []
+    },
+    {
+     "texto": "La magia es arte: manipular símbolos para cambiar la conciencia.",
+     "historial": []
+    },
+    {
+     "texto": "Las ideas tienen territorio y habitantes.",
+     "historial": []
+    },
+    {
+     "texto": "Una ciudad es una mente.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "marta": {
+     "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "anselm": {
+     "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "jordi": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": "juderia abenafia"
+  },
+  "anselm": {
+   "lugar": "casa_anselm",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "Sin documento no hay hecho.",
+     "historial": []
+    },
+    {
+     "texto": "La letra delata a la mano.",
+     "historial": []
+    },
+    {
+     "texto": "Lo antiguo se respeta y, a veces, se teme.",
+     "historial": []
+    },
+    {
+     "texto": "Los rumores son documentos de otra clase.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "elisenda": {
+     "hecho": "Hace treinta años, en el Ateneo. Compartís: tertulias, préstamos de libros.",
+     "opinion": ""
+    },
+    "gabriel": {
+     "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "jordi": {
+     "hecho": "Hace diez años. Compartís: la junta del ateneo.",
+     "opinion": ""
+    },
+    "clara": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": null
+  },
+  "clara": {
+   "lugar": "casa_clara",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "Cada lugar tiene un carácter propio, sensible, que no es una criatura.",
+     "historial": []
+    },
+    {
+     "texto": "Hay fuerzas impersonales que no se ocupan de nosotros.",
+     "historial": []
+    },
+    {
+     "texto": "El cuerpo percibe antes que la mente.",
+     "historial": []
+    },
+    {
+     "texto": "Las plantas son el mejor archivo.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "adria": {
+     "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
+     "opinion": ""
+    },
+    "anselm": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "tomas": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "jordi": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": "juderia abenafia"
+  },
+  "jordi": {
+   "lugar": "casa_jordi",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "Lo fantástico es una forma de erudición.",
+     "historial": []
+    },
+    {
+     "texto": "Todo lo que existe consta en algún registro.",
+     "historial": []
+    },
+    {
+     "texto": "La ironía protege lo sagrado.",
+     "historial": []
+    },
+    {
+     "texto": "Localizado no es leído.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "tomas": {
+     "hecho": "Hace quince años. Compartís: jordi le encarga ex libris.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "anselm": {
+     "hecho": "Hace diez años. Compartís: la junta del ateneo.",
+     "opinion": ""
+    },
+    "marta": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "gabriel": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    },
+    "clara": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Me ha sorprendido, para bien."
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": null
+  },
+  "adria": {
+   "lugar": "casa_adria",
+   "estado": {
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
+    "apertura": 7,
+    "soledad": 5
+   },
+   "diario": [
+    {
+     "dia": 1,
+     "texto": "Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. Hoy ha sido un día extraño y corriente a la vez. "
+    }
+   ],
+   "convicciones": [
+    {
+     "texto": "La poesía está en el mundo, no en el poema.",
+     "historial": []
+    },
+    {
+     "texto": "Los lugares guardan amores no cumplidos.",
+     "historial": []
+    },
+    {
+     "texto": "La belleza y la muerte son vecinas.",
+     "historial": []
+    },
+    {
+     "texto": "Lo ideal se persigue aunque no se alcance.",
+     "historial": []
+    }
+   ],
+   "relaciones": {
+    "elisenda": {
+     "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
+     "opinion": ""
+    },
+    "clara": {
+     "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
+     "opinion": ""
+    }
+   },
+   "cuaderno": [],
+   "leidos": [],
+   "plan": "Volver al archivo.",
+   "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.",
+   "contar_sueno": null,
+   "susurro": null,
+   "ausente_hasta": null,
+   "hoy": [],
+   "accion": "duerme",
+   "pensamiento": "",
+   "consulta": null
+  }
+ },
+ "secundarios_activos": [
+  "remei",
+  "pep",
+  "merce",
+  "joaquin",
+  "nuria",
+  "teresa",
+  "prats",
+  "laia",
+  "anna"
+ ],
+ "desbloqueados": [],
+ "lugares": {
+  "mercado": {
+   "carga": 7.0
+  },
+  "campanario": {
+   "carga": 3.5
+  },
+  "casa_ferran": {
+   "carga": 0.0
+  },
+  "ateneo": {
+   "carga": 30.1
+  },
+  "cafe": {
+   "carga": 4.2
+  },
+  "juderia": {
+   "carga": 2.8
+  },
+  "puente": {
+   "carga": 4.9
+  },
+  "concordia": {
+   "carga": 0.0
+  },
+  "casino": {
+   "carga": 0.0
+  },
+  "teatro": {
+   "carga": 2.8
+  },
+  "estacion": {
+   "carga": 4.2
+  },
+  "sanatorio": {
+   "carga": 4.55
+  },
+  "cementerio": {
+   "carga": 1.4
+  },
+  "santuario": {
+   "carga": 2.8
+  },
+  "sanmiguel": {
+   "carga": 4.2
+  },
+  "registro": {
+   "carga": 0.0
+  },
+  "casa_elisenda": {
+   "carga": 0.0
+  },
+  "casa_tomas": {
+   "carga": 0.0
+  },
+  "casa_marta": {
+   "carga": 0.35
+  },
+  "casa_gabriel": {
+   "carga": 0.0
+  },
+  "casa_anselm": {
+   "carga": 0.7
+  },
+  "casa_clara": {
+   "carga": 0.7
+  },
+  "casa_jordi": {
+   "carga": 0.0
+  },
+  "casa_adria": {
+   "carga": 0.0
+  }
+ },
+ "anomalias": 0,
+ "correspondencias": [
+  {
+   "id": "C1",
+   "afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.",
+   "lugares": [
+    "campanario",
+    "sanatorio"
+   ],
+   "apoyo": "Lo que se ve desde la ventana de poniente.",
+   "deja_fuera": "Por qué.",
+   "propone": "elisenda",
+   "dia": 1,
+   "bloque": "alba",
+   "estado": "propuesta",
+   "adhesiones": {
+    "adria": "simpatiza"
+   }
+  },
+  {
+   "id": "C2",
+   "afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.",
+   "lugares": [
+    "campanario",
+    "sanatorio"
+   ],
+   "apoyo": "Lo que se ve desde la ventana de poniente.",
+   "deja_fuera": "Por qué.",
+   "propone": "adria",
+   "dia": 1,
+   "bloque": "alba",
+   "estado": "propuesta",
+   "adhesiones": {}
+  },
+  {
+   "id": "C3",
+   "afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.",
+   "lugares": [
+    "campanario",
+    "sanatorio"
+   ],
+   "apoyo": "Lo que se ve desde la ventana de poniente.",
+   "deja_fuera": "Por qué.",
+   "propone": "anselm",
+   "dia": 1,
+   "bloque": "manana",
+   "estado": "propuesta",
+   "adhesiones": {}
+  }
+ ],
+ "desacuerdos": [
+  {
+   "dia": 1,
+   "texto": "Si lo que se oye en la rambla es memoria o agua."
+  }
+ ],
+ "libro": [
+  {
+   "dia": 1,
+   "cuestion": "¿Qué se pierde si se derriba el pabellón 6?",
+   "objetor": "adria",
+   "escribano": "anselm",
+   "asistentes": [
+    "adria",
+    "anselm",
+    "clara",
+    "elisenda",
+    "gabriel",
+    "jordi",
+    "tomas"
+   ],
+   "nota": "Se discutió sin acuerdo; queda abierta la pregunta.",
+   "valoraciones": {
+    "adria": "matiza: no del todo",
+    "anselm": "matiza: no del todo",
+    "clara": "matiza: no del todo",
+    "elisenda": "matiza: no del todo",
+    "gabriel": "matiza: no del todo",
+    "jordi": "matiza: no del todo",
+    "tomas": "matiza: no del todo"
+   },
+   "desacuerdos": [
+    "Si lo que se oye en la rambla es memoria o agua."
+   ]
+  }
+ ],
+ "cuestion": "¿Quién tiene derecho a cerrar una puerta de la ciudad?",
+ "rotacion": 1,
+ "noticias": {
+  "1": [
+   {
+    "seccion": "Ciudad",
+    "titulo": "El pabellón 6, condenado",
+    "texto": "El pabellón 6, condenado: Suer Digital anuncia que el Ayuntamiento derribará el pabellón 6 del Sanatorio de San Rafael para construir un aparcamiento. El concejal Xavier Prats habla de «modernizar la ciudad». El archivo del Ateneo está cerrado, como todos los lunes."
+   },
+   {
+    "seccion": "Rumores",
+    "titulo": "Alguien oyó un tren a las 3:14",
+    "texto": "Un vecino de la estación asegura que anoche oyó un tren."
+   }
+  ]
+ },
+ "tiempo": {
+  "temp": 11,
+  "sensacion": 9,
+  "descripcion": "nubes y claros",
+  "categoria": "nubes",
+  "viento": 12,
+  "real": false
+ },
+ "flags": {},
+ "pares": {
+  "elisenda|tomas": "D1-alba",
+  "adria": "D1-alba",
+  "jordi|marta": "D1-alba",
+  "anselm|clara": "D1-manana",
+  "jordi|tomas": "D1-manana",
+  "clara|tomas": "D1-mediodia",
+  "gabriel|jordi": "D1-mediodia",
+  "anselm|gabriel": "D1-comida",
+  "elisenda": "D1-tarde",
+  "tomas": "D1-tarde",
+  "gabriel": "D1-tarde",
+  "clara|jordi": "D1-noche",
+  "gabriel|marta": "D1-noche"
+ },
+ "ultimo_susurro": null,
+ "contador_eventos": 208,
+ "ensayo": true
+}
