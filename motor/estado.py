@@ -107,6 +107,12 @@ def guardar(E):
 def reiniciar_registro():
     REGISTRO.mkdir(exist_ok=True)
     F_EVENTOS.write_text("", encoding="utf-8")
+    # Los ensayos de una prueba anterior no deben pasar a la semana real
+    carpeta = REGISTRO / "ensayos"
+    if carpeta.is_dir():
+        for f in carpeta.iterdir():
+            if f.is_file() and f.suffix in (".json", ".docx"):
+                f.unlink()
 
 
 class Bitacora:
