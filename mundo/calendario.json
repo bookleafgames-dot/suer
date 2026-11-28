@@ -1,0 +1,47 @@
+{
+  "bloques": [
+    {"id": "alba", "nombre": "Alba", "hora": "07:00"},
+    {"id": "manana", "nombre": "Mañana", "hora": "09:30"},
+    {"id": "mediodia", "nombre": "Mediodía", "hora": "12:00"},
+    {"id": "comida", "nombre": "Comida", "hora": "14:00"},
+    {"id": "tarde", "nombre": "Tarde", "hora": "16:30"},
+    {"id": "crepusculo", "nombre": "Crepúsculo", "hora": "19:00"},
+    {"id": "noche", "nombre": "Noche", "hora": "21:30"},
+    {"id": "sueno", "nombre": "Sueño", "hora": "00:00"}
+  ],
+  "cuestion_inicial": "¿Qué se pierde si se derriba el pabellón 6?",
+  "eventos": [
+    {"dia": 1, "bloque": "alba", "id": "derribo", "titulo": "El pabellón 6, condenado",
+     "texto": "Suer Digital anuncia que el Ayuntamiento derribará el pabellón 6 del Sanatorio de San Rafael para construir un aparcamiento. El concejal Xavier Prats habla de «modernizar la ciudad». El archivo del Ateneo está cerrado, como todos los lunes.",
+     "lugar": "sanatorio", "efecto": {"tema": "pabellon 6"}},
+    {"dia": 2, "bloque": "mediodia", "id": "carpeta", "titulo": "Una carpeta sin catalogar",
+     "texto": "Remei Gual encuentra en el archivo del Ateneo, detrás de un armario, una carpeta sin catalogar con papeles del Congreso de 1911. La registra con la signatura provisional AS-2-SN.",
+     "lugar": "ateneo", "efecto": {"desbloquear": ["AS-2-SN"]}},
+    {"dia": 3, "bloque": "tarde", "id": "forastero", "titulo": "Llega un forastero",
+     "texto": "En el tren de la tarde llega Isaac Abenafia, profesor jubilado de Burdeos. Pregunta en la estación por una calle de la Judería que no aparece en ningún plano.",
+     "lugar": "estacion", "efecto": {"activar": "isaac"}},
+    {"dia": 4, "bloque": "manana", "id": "mercado", "titulo": "Mercado extraordinario",
+     "texto": "Mercado extraordinario de invierno en la Plaza del Mercado: puestos de avellanas, cerámica y libros viejos. Media ciudad pasa por la plaza.",
+     "lugar": "mercado", "efecto": {"multitud": "mercado"}},
+    {"dia": 5, "bloque": "noche", "id": "estreno", "titulo": "Estreno en el Teatro de las Musas",
+     "texto": "Estreno de «El agua muerta», una obra de la compañía local sobre la riada de 1874. Su director dice que encontró el texto en una caja del Ateneo.",
+     "lugar": "teatro", "efecto": {"funcion": "teatro"}},
+    {"dia": 6, "bloque": "manana", "id": "torre", "titulo": "La torre, abierta",
+     "texto": "Como cada sábado, el padre Joaquín abre la Torre de las Seis Caras a las visitas, de mañana y de tarde.",
+     "lugar": "campanario", "efecto": {"torre_abierta": true}},
+    {"dia": 6, "bloque": "noche", "id": "apagon", "titulo": "Apagón en el casco antiguo",
+     "texto": "Un apagón deja a oscuras el casco antiguo durante dos horas. Solo quedan las velas de las casas y la luna.",
+     "lugar": "mercado", "efecto": {"apagon": true}},
+    {"dia": 7, "bloque": "crepusculo", "id": "ultima", "titulo": "La última tertulia",
+     "texto": "Última tertulia de la semana en el café del Ateneo. El archivo está cerrado por ser domingo.",
+     "lugar": "ateneo", "efecto": {"ultima_tertulia": true}}
+  ],
+  "aleatorios": [
+    {"id": "trece", "texto": "El reloj de Santa María da trece campanadas.", "lugar": "campanario", "bloques": ["noche", "crepusculo"], "prob": 0.04},
+    {"id": "tren314", "texto": "Alguien asegura haber oído un tren detenerse en la estación a las 3:14.", "lugar": "estacion", "bloques": ["alba"], "prob": 0.05},
+    {"id": "carta", "texto": "Aparece una carta anónima en el buzón del Ateneo, sin sello, dirigida «a la tertulia».", "lugar": "ateneo", "bloques": ["manana", "tarde"], "prob": 0.03},
+    {"id": "gato", "texto": "Un gato negro con una oreja cortada sigue a alguien por la Judería durante todo el paseo.", "lugar": "juderia", "bloques": ["mediodia", "tarde", "noche"], "prob": 0.05},
+    {"id": "puerta", "texto": "Una puerta de la Judería que siempre está cerrada aparece abierta durante una hora.", "lugar": "juderia", "bloques": ["mediodia", "tarde"], "prob": 0.03},
+    {"id": "niebla", "texto": "Una niebla espesa sube de la rambla y se queda en las calles bajas.", "lugar": "puente", "bloques": ["alba", "noche"], "prob": 0.05}
+  ]
+}

@@ -1,0 +1,977 @@
+{
+ "nota": "Plano de Suer: rejilla de 48 x 30 casillas. Los dias van de 0 (lunes) a 6 (domingo). Bloques: alba, manana, mediodia, comida, tarde, crepusculo, noche, sueno.",
+ "lugares": [
+  {
+   "id": "mercado",
+   "nombre": "Plaza del Mercado",
+   "corto": "Plaza del Mercado",
+   "tipo": "plaza",
+   "x": 20,
+   "y": 11,
+   "w": 4,
+   "h": 3,
+   "puerta": [
+    21,
+    12
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Encuentro, mercado los sábados",
+   "gente": "Vendedores, jubilados, turistas",
+   "temas": [
+    "multitud",
+    "tiempo",
+    "romano",
+    "guerra"
+   ],
+   "contemplar": {
+    "alba": "Los barrenderos dejan la plaza brillante; los porches todavía en sombra y el olor a pan de la calle Mayor.",
+    "dia": "Mesas de terraza, palomas, gente que cruza sin mirar el suelo; entre los adoquines asoman teselas de colores como dientes de leche.",
+    "crepusculo": "La luz se pone dorada sobre las fachadas y la boca tapiada del refugio parece más oscura que el resto del muro.",
+    "noche": "Plaza casi vacía; las farolas hacen círculos y el eco de los pasos rebota en los porches."
+   },
+   "detalles": [
+    "Tres teselas juntas, una azul, una blanca y una roja, forman un ángulo recto perfecto entre dos adoquines.",
+    "En la placa del refugio de 1938 falta una letra del último nombre.",
+    "Un vendedor de castañas asegura que su abuelo vio el mosaico de 1922 «con letras de iglesia».",
+    "Bajo el porche norte, una argolla de hierro clavada en la piedra, a una altura que no sirve para nada.",
+    "Desde el centro exacto de la plaza se ve el campanario y no se ve el Ateneo; desde un paso a la izquierda, al revés."
+   ],
+   "anomalias": [
+    "Las teselas, mojadas por la luz o por la lluvia, parecen dibujar dos letras griegas que nadie consigue leer igual.",
+    "Por un instante, la boca tapiada del refugio exhala aire tibio, como una respiración."
+   ]
+  },
+  {
+   "id": "campanario",
+   "nombre": "Santa María del Campanario",
+   "corto": "Santa María",
+   "tipo": "iglesia",
+   "x": 25,
+   "y": 11,
+   "w": 4,
+   "h": 3,
+   "puerta": [
+    24,
+    12
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "manana",
+     "mediodia",
+     "tarde",
+     "crepusculo"
+    ]
+   },
+   "funcion": "Recogimiento, campanas; torre abierta los sábados",
+   "gente": "El padre Joaquín, el campanero",
+   "temas": [
+    "tiempo",
+    "devocion",
+    "sexta cara",
+    "muerte"
+   ],
+   "contemplar": {
+    "alba": "La Torre de las Seis Caras corta el cielo todavía azul oscuro; las palomas duermen en las ménsulas.",
+    "dia": "Dentro, frío de piedra, cera y un retablo apagado; fuera, la torre hexagonal parece girar si se camina a su alrededor.",
+    "crepusculo": "La misa de las siete y media vacía la plaza de viejas; el sol de poniente enciende tres de las seis caras.",
+    "noche": "La torre iluminada desde abajo; la sexta cara queda siempre en sombra, mires desde donde mires."
+   },
+   "detalles": [
+    "Una marca de cantero repetida en las piedras de la base: un círculo con un punto, como un ojo.",
+    "El reloj atrasa dos minutos y nadie lo corrige.",
+    "En el lateral del coro, una lápida con el nombre borrado a cincel, no por el tiempo.",
+    "Desde el último tramo de escalera accesible se ve una ventanita en la sexta cara que no da a ningún sitio.",
+    "Una nota en el tablón parroquial: «Se ruega no subir a la torre sin acompañante»."
+   ],
+   "anomalias": [
+    "El reloj da trece campanadas con viento de poniente, y la última suena más lejos que las otras.",
+    "Durante un momento la sexta cara queda iluminada por una luz que no viene de ningún foco y parece haber letras."
+   ]
+  },
+  {
+   "id": "casa_ferran",
+   "nombre": "Casa Ferrán-Alba",
+   "corto": "Casa Ferrán-Alba",
+   "tipo": "modernista",
+   "x": 20,
+   "y": 8,
+   "w": 2,
+   "h": 2,
+   "puerta": [
+    20,
+    10
+   ],
+   "publico": true,
+   "horario": {
+    "dias": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "bloques": [
+     "manana",
+     "mediodia"
+    ]
+   },
+   "funcion": "Contemplación, ornamento; visitas guiadas",
+   "gente": "Núria, la guía",
+   "temas": [
+    "ornamento",
+    "guerra",
+    "flores",
+    "vidrio"
+   ],
+   "contemplar": {
+    "alba": "La fachada todavía gris, con las flores de cerámica dormidas; la esquina sin templete parece una frase cortada.",
+    "dia": "Vidrieras que tiñen el suelo de verde y rosa, mosaicos de rosas, mano de obra de veinte oficios.",
+    "crepusculo": "El sol rasante hace que los relieves vegetales parezcan crecer.",
+    "noche": "Ventanas oscuras; solo la tienda de la planta baja deja una luz de escaparate."
+   },
+   "detalles": [
+    "En una vidriera del comedor, entre las rosas, hay una sola flor azul que no es de ninguna especie conocida.",
+    "La guía dice que el templete cayó en 1938, pero que la cúpula «no se encontró nunca entera».",
+    "Un monograma en la reja: una F y una A entrelazadas con una tercera letra limada.",
+    "Los mosaicos del vestíbulo repiten seis pétalos, nunca cinco.",
+    "En el techo del salón, un cielo pintado con una constelación que no coincide con ninguna real."
+   ],
+   "anomalias": [
+    "La luz de la vidriera proyecta en el suelo una flor azul que se mueve aunque el sol esté quieto.",
+    "Desde la calle, durante un instante, la esquina parece tener otra vez su templete."
+   ]
+  },
+  {
+   "id": "ateneo",
+   "nombre": "Ateneo de Suer",
+   "corto": "Ateneo",
+   "tipo": "ateneo",
+   "x": 25,
+   "y": 15,
+   "w": 4,
+   "h": 3,
+   "puerta": [
+    25,
+    14
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "manana",
+     "mediodia",
+     "comida",
+     "tarde",
+     "crepusculo",
+     "noche"
+    ]
+   },
+   "archivo": {
+    "dias": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "bloques": [
+     "manana",
+     "mediodia",
+     "tarde"
+    ]
+   },
+   "funcion": "Estudio, archivo, biblioteca, café y tertulia",
+   "gente": "Remei, la archivera; socios",
+   "temas": [
+    "archivo",
+    "1911",
+    "congreso",
+    "sotano",
+    "memoria"
+   ],
+   "contemplar": {
+    "alba": "El palacio de los marqueses de Torrelles cerrado; la placa del Ateneo con las letras gastadas.",
+    "dia": "Sala de lectura con galería de retratos de socios ilustres, crujido de parqué y una lámpara verde en cada mesa.",
+    "crepusculo": "El café se llena para la tertulia; humo que ya no se fuma, pero que sigue en las cortinas.",
+    "noche": "Una luz encendida en el piso alto, donde está el archivo, aunque el archivo cierra a las siete."
+   },
+   "detalles": [
+    "En la galería de retratos falta uno: queda el clavo y un rectángulo más claro en la pared.",
+    "La escalera del palacio tiene una puerta baja, siempre cerrada, con un cartel: «Calderas».",
+    "En el café, una mesa tiene grabadas unas iniciales y la fecha 1911.",
+    "El reloj de pared de la sala de lectura se para siempre a las once y diez.",
+    "Remei guarda en su mesa una caja de lata con llaves sin etiqueta."
+   ],
+   "anomalias": [
+    "Por un momento se oye, detrás de la puerta de las calderas, el murmullo de una sala llena que aplaude.",
+    "Uno de los retratos parece tener los ojos fijos en quien está leyendo, y no en el pintor."
+   ]
+  },
+  {
+   "id": "cafe",
+   "nombre": "Café del Rincón",
+   "corto": "Café del Rincón",
+   "tipo": "cafe",
+   "x": 30,
+   "y": 11,
+   "w": 2,
+   "h": 2,
+   "puerta": [
+    29,
+    12
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "alba",
+     "manana",
+     "mediodia",
+     "comida",
+     "tarde",
+     "crepusculo",
+     "noche"
+    ]
+   },
+   "funcion": "Encuentro diario",
+   "gente": "Pep, el cafetero; madrugadores y noctámbulos",
+   "temas": [
+    "rumor",
+    "encuentro"
+   ],
+   "contemplar": {
+    "alba": "Pep sube la persiana; huele a café quemado y a la primera tostada.",
+    "dia": "Barra de zinc, periódicos manoseados, el televisor sin voz.",
+    "crepusculo": "Partidas de dominó, vermut, conversaciones que se cruzan de mesa a mesa.",
+    "noche": "Últimos clientes; Pep cuenta la caja y repite algún rumor en voz baja."
+   },
+   "detalles": [
+    "La mesa de mármol del fondo tiene una grieta que dibuja algo muy parecido al trazado de las Rondas.",
+    "En la pared, una foto de 1911 del café lleno de hombres con sombrero, uno de ellos sin cara: la foto está rota justo ahí.",
+    "Pep jura que el tren de las 3:14 existe porque un cliente se bajó de él una vez."
+   ],
+   "anomalias": [
+    "La grieta de la mesa parece haberse alargado hasta tocar un punto que no estaba antes."
+   ]
+  },
+  {
+   "id": "juderia",
+   "nombre": "La Judería",
+   "corto": "La Judería",
+   "tipo": "juderia",
+   "x": 16,
+   "y": 19,
+   "w": 3,
+   "h": 2,
+   "puerta": [
+    17,
+    18
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Deriva, soledad",
+   "gente": "Vecinos mayores",
+   "temas": [
+    "juderia",
+    "abenafia",
+    "riada",
+    "memoria",
+    "1492"
+   ],
+   "contemplar": {
+    "alba": "Calles tan estrechas que el amanecer no llega al suelo; ropa tendida de balcón a balcón.",
+    "dia": "Portales bajos, una piedra con una muesca vertical a la derecha de una puerta, la marca de la riada con la fecha 1874.",
+    "crepusculo": "Las paredes devuelven el calor del día; huele a guiso y a humedad antigua.",
+    "noche": "Silencio de pasillo; una sola farola amarilla y el ruido del agua de la rambla, muy cerca."
+   },
+   "detalles": [
+    "La muesca de mezuzá está en una puerta tapiada, no en una abierta.",
+    "La marca de la riada está más alta de lo que parece razonable para esa calle.",
+    "Una placa de calle antigua, medio oculta por un cable, con un nombre que no figura en el callejero actual.",
+    "La antigua capilla de San Nicolás es un almacén de muebles; por la rendija se ve una bóveda pintada de azul.",
+    "Una anciana barre la puerta de la casa tapiada cada mañana, aunque nadie entra."
+   ],
+   "anomalias": [
+    "Una puerta que siempre está cerrada aparece entreabierta; dentro, un patio con un limonero en flor fuera de estación.",
+    "En la placa antigua, por un momento, el nombre de la calle se lee entero."
+   ]
+  },
+  {
+   "id": "puente",
+   "nombre": "Puente de la Judería y rambla del Agua Muerta",
+   "corto": "Puente de la rambla",
+   "tipo": "puente",
+   "x": 16,
+   "y": 22,
+   "w": 3,
+   "h": 2,
+   "puerta": [
+    17,
+    21
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "pisable": true,
+   "funcion": "Umbral",
+   "gente": "Nadie de noche",
+   "temas": [
+    "riada",
+    "agua",
+    "voces",
+    "umbral"
+   ],
+   "contemplar": {
+    "alba": "Niebla baja sobre la rambla; el puente de piedra parece no tener otro lado.",
+    "dia": "Cauce casi seco, cañas, piedras blancas; un hilo de agua que se oye más de lo que se ve.",
+    "crepusculo": "Los mosquitos y el olor a barro; las cañas suenan como gente que susurra.",
+    "noche": "Oscuridad total bajo el arco; el agua habla."
+   },
+   "detalles": [
+    "En el pretil hay treinta y una muescas pequeñas, como las que se hacen para contar.",
+    "Bajo el arco, una inscripción con una fecha que el agua ha borrado en parte: «…874».",
+    "Con lluvia, el agua baja de un color más oscuro que el barro de alrededor."
+   ],
+   "anomalias": [
+    "Bajo el arco, el ruido del agua se ordena durante unos segundos en algo muy parecido a un nombre propio.",
+    "El reflejo en el agua muestra el puente con una persona más de las que hay."
+   ]
+  },
+  {
+   "id": "concordia",
+   "nombre": "Antiguo templo de la Concordia",
+   "corto": "La Concordia",
+   "tipo": "templo",
+   "x": 16,
+   "y": 15,
+   "w": 3,
+   "h": 3,
+   "puerta": [
+    17,
+    14
+   ],
+   "publico": true,
+   "horario": {
+    "dias": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "bloques": [
+     "tarde",
+     "crepusculo"
+    ]
+   },
+   "funcion": "Símbolo; hoy sala de exposiciones",
+   "gente": "El conserje",
+   "temas": [
+    "simbolo",
+    "logia",
+    "geometria"
+   ],
+   "contemplar": {
+    "alba": "Columnas grises y frontón vacío frente a la casa de Anselm Roca.",
+    "dia": "Una exposición municipal de fotografía de bodas antiguas bajo un techo pensado para otra cosa.",
+    "crepusculo": "Las columnas proyectan sombras paralelas sobre la calle de las Columnas, como un pentagrama.",
+    "noche": "Fachada apagada; el triángulo del frontón recortado contra el cielo."
+   },
+   "detalles": [
+    "En el dintel hay cuatro símbolos tallados y el hueco liso de un quinto, borrado a cincel.",
+    "El suelo interior es ajedrezado, aunque una moqueta gris tapa la mitad.",
+    "El conserje dice que el edificio «tiene la acústica cambiada»: lo que se dice en el centro se oye en una esquina."
+   ],
+   "anomalias": [
+    "La sombra de las columnas marca durante unos minutos una hora que no es la del reloj.",
+    "En el hueco del quinto símbolo, la piedra parece por un instante volver a tener relieve."
+   ]
+  },
+  {
+   "id": "casino",
+   "nombre": "Casino de la Unión",
+   "corto": "Casino",
+   "tipo": "casino",
+   "x": 20,
+   "y": 15,
+   "w": 4,
+   "h": 3,
+   "puerta": [
+    21,
+    14
+   ],
+   "publico": false,
+   "socios": [
+    "anselm",
+    "jordi"
+   ],
+   "horario": {
+    "bloques": [
+     "manana",
+     "mediodia",
+     "comida",
+     "tarde",
+     "crepusculo",
+     "noche"
+    ]
+   },
+   "funcion": "Sociabilidad de las familias antiguas; solo socios e invitados",
+   "gente": "Socios mayores, el billar, el concejal Prats",
+   "temas": [
+    "elites",
+    "dinero",
+    "secreto"
+   ],
+   "contemplar": {
+    "alba": "Cerrado; persianas verdes, escalinata de mármol.",
+    "dia": "Salones con retratos de presidentes, el chasquido del billar, periódicos en atril.",
+    "crepusculo": "Conversaciones en voz baja de gente que se conoce desde hace tres generaciones.",
+    "noche": "Una partida de cartas que no termina nunca."
+   },
+   "detalles": [
+    "En el libro de socios de 1911 hay una página arrancada con limpieza.",
+    "Un retrato de presidente con fecha de 1913 tiene la misma cara que un congresista de 1911.",
+    "El concejal Prats tiene una mesa fija junto a la ventana."
+   ],
+   "anomalias": [
+    "Un camarero que nadie reconoce sirve una copa y se va por una puerta de servicio que no existe."
+   ]
+  },
+  {
+   "id": "teatro",
+   "nombre": "Teatro de las Musas",
+   "corto": "Teatro",
+   "tipo": "teatro",
+   "x": 30,
+   "y": 15,
+   "w": 3,
+   "h": 3,
+   "puerta": [
+    31,
+    14
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "tarde",
+     "crepusculo",
+     "noche"
+    ]
+   },
+   "funcion": "Escena; ensayos por la tarde, funciones viernes y sábado",
+   "gente": "Una compañía local",
+   "temas": [
+    "escena",
+    "riada",
+    "mascara"
+   ],
+   "contemplar": {
+    "alba": "Cartel de la obra sobre la riada de 1874, todavía con la cola fresca.",
+    "dia": "Ensayos: actores que se ahogan de mentira y repiten la misma frase tres veces.",
+    "crepusculo": "El telón pintado de 1909, con una ciudad que se parece a Suer y no es Suer.",
+    "noche": "Butacas vacías y el foso abierto, del que sube un frío de bodega."
+   },
+   "detalles": [
+    "En el telón de 1909, una de las ventanas pintadas está encendida y las demás no.",
+    "El director de la compañía dice que el texto de la obra lo encontró «en una caja del Ateneo».",
+    "En el foso hay una trampilla con candado nuevo."
+   ],
+   "anomalias": [
+    "Durante un ensayo, un actor dice un nombre que no está en el guion; nadie sabe de dónde lo ha sacado."
+   ]
+  },
+  {
+   "id": "estacion",
+   "nombre": "Estación del Norte y solar del Continental",
+   "corto": "Estación",
+   "tipo": "estacion",
+   "x": 19,
+   "y": 1,
+   "w": 13,
+   "h": 2,
+   "puerta": [
+    24,
+    3
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Tránsito, llegadas; parada de taxis toda la noche",
+   "gente": "Viajeros, taxistas",
+   "temas": [
+    "transito",
+    "continental",
+    "1911",
+    "tren"
+   ],
+   "contemplar": {
+    "alba": "Primer tren de las 5:40; taxis en fila con el motor apagado.",
+    "dia": "Andén con bancos de hierro; al lado, el aparcamiento asfaltado donde estuvo el Hotel Continental.",
+    "crepusculo": "Llegan los estudiantes; las vías brillan como dos líneas de tinta.",
+    "noche": "Reloj de la estación iluminado; el aparcamiento vacío con las rayas blancas de las plazas."
+   },
+   "detalles": [
+    "En el aparcamiento, la plaza 23 tiene el número pintado a mano y las demás con plantilla.",
+    "El reloj de la estación marca las 3:14 cuando se para por las heladas.",
+    "Un bordillo de piedra noble, distinto del resto, es lo único que queda del Continental."
+   ],
+   "anomalias": [
+    "A las 3:14 se oye un tren entrar en la estación, pero en las vías no hay nada.",
+    "En la plaza 23 del aparcamiento, durante un momento, hay luz como de una ventana encendida a la altura de un primer piso."
+   ]
+  },
+  {
+   "id": "sanatorio",
+   "nombre": "Sanatorio de San Rafael",
+   "corto": "Sanatorio",
+   "tipo": "sanatorio",
+   "x": 40,
+   "y": 9,
+   "w": 7,
+   "h": 11,
+   "puerta": [
+    39,
+    14
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "manana",
+     "mediodia",
+     "tarde"
+    ]
+   },
+   "funcion": "Mente, umbral; jardines abiertos, pabellones cerrados",
+   "gente": "Personal sanitario, jardineros",
+   "temas": [
+    "mente",
+    "pabellon 6",
+    "jardin",
+    "1911"
+   ],
+   "contemplar": {
+    "alba": "Pabellones de ladrillo y cerámica verde entre pinos; la ronda de enfermeros que sale del turno de noche.",
+    "dia": "Jardines ordenados, el invernadero, bancos donde nadie se sienta; seis pabellones con las ventanas tapiadas.",
+    "crepusculo": "La sombra de la torre central cruza el jardín como una aguja de reloj.",
+    "noche": "Solo los pabellones en uso tienen luz; el 6, al fondo, debería estar a oscuras."
+   },
+   "detalles": [
+    "El romero junto al pabellón 6 está en flor en una estación que no le toca.",
+    "Sobre la puerta del pabellón 6, un azulejo con el número y una fecha: 1909.",
+    "En el invernadero hay una planta etiquetada con letra de otra época: «no regar».",
+    "Una galería acristalada une el pabellón 6 con el central; tiene un cristal nuevo entre los viejos."
+   ],
+   "anomalias": [
+    "Una ventana del pabellón 6 se enciende y se apaga, aunque el pabellón no tiene electricidad.",
+    "En la galería acristalada se ve una figura que camina en la misma dirección que quien mira."
+   ]
+  },
+  {
+   "id": "cementerio",
+   "nombre": "Cementerio de San Fructuoso",
+   "corto": "Cementerio",
+   "tipo": "cementerio",
+   "x": 1,
+   "y": 7,
+   "w": 4,
+   "h": 6,
+   "puerta": [
+    5,
+    10
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "manana",
+     "mediodia",
+     "comida",
+     "tarde"
+    ]
+   },
+   "funcion": "Los muertos, la memoria",
+   "gente": "La señora que cuida las flores",
+   "temas": [
+    "muerte",
+    "memoria",
+    "indianos",
+    "1811",
+    "riada"
+   ],
+   "contemplar": {
+    "alba": "Cerrado; cipreses negros contra un cielo color hueso de sepia.",
+    "dia": "Panteones de indianos con ángeles importados, nichos en filas, la cruz de hierro de 1811 sin nombres.",
+    "crepusculo": "Los gatos salen de entre los nichos; el sol se va primero de los ángeles.",
+    "noche": "Muro blanco y la verja cerrada."
+   },
+   "detalles": [
+    "Un nicho con la fecha de defunción 15 de abril de 1911 y un nombre ilegible.",
+    "Treinta y un nichos seguidos con la misma fecha de 1874.",
+    "En el panteón de los Quer, un ángel sostiene un libro abierto con letras que no son latinas."
+   ],
+   "anomalias": [
+    "La señora de las flores deja un ramo en un nicho que, cuando se mira de nuevo, no tiene nombre ni fecha."
+   ]
+  },
+  {
+   "id": "santuario",
+   "nombre": "Santuario de Nuestra Señora de la Piedad",
+   "corto": "La Piedad",
+   "tipo": "santuario",
+   "x": 16,
+   "y": 26,
+   "w": 7,
+   "h": 4,
+   "puerta": [
+    19,
+    25
+   ],
+   "publico": true,
+   "horario": {
+    "bloques": [
+     "manana",
+     "mediodia",
+     "comida",
+     "tarde"
+    ]
+   },
+   "funcion": "Devoción, aparición; a dos kilómetros, por el barranco",
+   "gente": "Teresa, la santera",
+   "temas": [
+    "devocion",
+    "aparicion",
+    "peste",
+    "pastora"
+   ],
+   "contemplar": {
+    "alba": "El barranco en sombra; la cúpula ya tocada por el sol.",
+    "dia": "Exvotos de cera y de plata, trenzas cortadas, fotografías de soldados; cipreses alineados como centinelas.",
+    "crepusculo": "Teresa cierra y la cúpula se queda sola con los pájaros.",
+    "noche": "Nadie sube de noche; desde la ciudad se ve una lucecita en lo alto."
+   },
+   "detalles": [
+    "Una piedra en el barranco con una huella que la tradición atribuye a la Virgen; parece más bien un pie pequeño.",
+    "Un exvoto de 1911: un corazón de plata con las iniciales E. R.",
+    "Teresa cuenta que su abuela decía 1594 y no 1592."
+   ],
+   "anomalias": [
+    "En el barranco huele de pronto a romero quemado, como en las hogueras contra la peste."
+   ]
+  },
+  {
+   "id": "sanmiguel",
+   "nombre": "San Miguel del Arenal",
+   "corto": "San Miguel",
+   "tipo": "montana",
+   "x": 0,
+   "y": 24,
+   "w": 5,
+   "h": 6,
+   "puerta": [
+    5,
+    27
+   ],
+   "publico": true,
+   "excursion": true,
+   "horario": {
+    "bloques": [
+     "alba",
+     "manana",
+     "mediodia",
+     "comida",
+     "tarde"
+    ]
+   },
+   "funcion": "Montaña, ruina; excursión de día entero (12 km)",
+   "gente": "Senderistas, nadie de noche",
+   "temas": [
+    "montana",
+    "quer",
+    "biblioteca",
+    "egipto",
+    "sierra"
+   ],
+   "contemplar": {
+    "alba": "Subida por la Sierra del Arenal entre pinos y romero, con la llanura todavía en niebla.",
+    "dia": "Claustro restaurado a medias, una biblioteca sin libros, y la vista de toda la llanura hasta el mar.",
+    "crepusculo": "Hay que bajar ya; las sombras de los pinos se alargan hacia Suer.",
+    "noche": "Nadie."
+   },
+   "detalles": [
+    "En el claustro, un capitel nuevo de 1913 imita uno románico con un escarabajo egipcio escondido.",
+    "En la biblioteca vacía, las marcas de las estanterías dibujan en la pared una planta de ciudad.",
+    "Desde el mirador, Suer se ve entera y la torre de Santa María apunta exactamente al Sanatorio."
+   ],
+   "anomalias": [
+    "El viento en el claustro suena como páginas que pasan."
+   ]
+  },
+  {
+   "id": "registro",
+   "nombre": "Registro de la Propiedad",
+   "corto": "Registro",
+   "tipo": "oficina",
+   "x": 22,
+   "y": 8,
+   "w": 2,
+   "h": 2,
+   "puerta": [
+    23,
+    10
+   ],
+   "publico": false,
+   "trabajo": [
+    "jordi"
+   ],
+   "horario": {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "bloques": [
+     "manana",
+     "mediodia"
+    ]
+   },
+   "funcion": "Trabajo de Jordi Mas",
+   "gente": "Jordi y dos oficiales",
+   "temas": [
+    "archivo",
+    "propiedad"
+   ],
+   "contemplar": {
+    "alba": "Cerrado.",
+    "dia": "Estanterías de libros registrales con lomos de colores por décadas.",
+    "crepusculo": "Cerrado.",
+    "noche": "Cerrado."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_elisenda",
+   "nombre": "Casa de Elisenda (calle de la Bóveda)",
+   "corto": "Casa de Elisenda",
+   "tipo": "casa",
+   "x": 27,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    27,
+    10
+   ],
+   "publico": false,
+   "dueno": "elisenda",
+   "horario": "siempre",
+   "temas": [],
+   "contemplar": {
+    "alba": "Un tercer piso sobre una mercería cerrada.",
+    "dia": "Libros apilados, una gata, plantas en el balcón.",
+    "crepusculo": "La luz baja entre los libros.",
+    "noche": "La lámpara de escribir encendida."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_tomas",
+   "nombre": "Taller de Tomàs (Arrabal de San Pedro)",
+   "corto": "Taller de Tomàs",
+   "tipo": "taller",
+   "x": 13,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    13,
+    10
+   ],
+   "publico": false,
+   "dueno": "tomas",
+   "tienda": {
+    "bloques": [
+     "manana",
+     "tarde"
+    ]
+   },
+   "horario": "siempre",
+   "temas": [
+    "grabado"
+   ],
+   "contemplar": {
+    "alba": "Prensas, cobre, olor a tinta y aguarrás.",
+    "dia": "Mercè encuaderna junto a la ventana; estampas secándose en cuerdas.",
+    "crepusculo": "Tomàs dibuja en la mesa grande.",
+    "noche": "Una plancha cubierta con un trapo."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_marta",
+   "nombre": "Piso de Marta (junto a la estación)",
+   "corto": "Casa de Marta",
+   "tipo": "casa",
+   "x": 25,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    24,
+    5
+   ],
+   "publico": false,
+   "dueno": "marta",
+   "horario": "siempre",
+   "temas": [],
+   "contemplar": {
+    "alba": "Persianas bajadas: duerme después del turno.",
+    "dia": "Mapas con chinchetas, cajas de cuadernos.",
+    "crepusculo": "Café antes del turno.",
+    "noche": "Vacío: está en el taxi."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_gabriel",
+   "nombre": "La Madriguera de las Ideas (calle Mayor)",
+   "corto": "La Madriguera",
+   "tipo": "libreria",
+   "x": 16,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    15,
+    11
+   ],
+   "publico": false,
+   "dueno": "gabriel",
+   "tienda": {
+    "bloques": [
+     "manana",
+     "tarde"
+    ]
+   },
+   "horario": "siempre",
+   "temas": [
+    "libros",
+    "magia"
+   ],
+   "contemplar": {
+    "alba": "Persiana con un ojo pintado.",
+    "dia": "Libros viejos hasta el techo, cómics, velas, un gato de escayola.",
+    "crepusculo": "Gabriel lee en voz alta para nadie.",
+    "noche": "Luz en el altillo."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_anselm",
+   "nombre": "Casa de Anselm (calle de las Columnas)",
+   "corto": "Casa de Anselm",
+   "tipo": "casa",
+   "x": 17,
+   "y": 13,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    17,
+    14
+   ],
+   "publico": false,
+   "dueno": "anselm",
+   "horario": "siempre",
+   "temas": [],
+   "contemplar": {
+    "alba": "Casa familiar de tres plantas frente a la Concordia.",
+    "dia": "Biblioteca de suelo a techo, olor a papel y a cera.",
+    "crepusculo": "Anselm en su butaca, con la lámpara.",
+    "noche": "Una luz en la biblioteca hasta muy tarde."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_clara",
+   "nombre": "Masía de Clara (camino de la Piedad)",
+   "corto": "Masía de Clara",
+   "tipo": "masia",
+   "x": 20,
+   "y": 25,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    19,
+    25
+   ],
+   "publico": false,
+   "dueno": "clara",
+   "horario": "siempre",
+   "temas": [],
+   "contemplar": {
+    "alba": "Avellanos, un perro, la sierra detrás.",
+    "dia": "Huerto y semilleros; Laia duerme si ha tenido guardia.",
+    "crepusculo": "Cena en el porche.",
+    "noche": "Estrellas; ningún ruido de la ciudad."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_jordi",
+   "nombre": "Casa de Jordi",
+   "corto": "Casa de Jordi",
+   "tipo": "casa",
+   "x": 31,
+   "y": 19,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    31,
+    18
+   ],
+   "publico": false,
+   "dueno": "jordi",
+   "horario": "siempre",
+   "temas": [],
+   "contemplar": {
+    "alba": "Piso burgués, ordenado.",
+    "dia": "Ficheros de madera y un gabinete de bestiarios.",
+    "crepusculo": "Cena con Anna.",
+    "noche": "Jordi escribe el Bestiario a escondidas."
+   },
+   "detalles": [],
+   "anomalias": []
+  },
+  {
+   "id": "casa_adria",
+   "nombre": "Ático de Adrià (la Judería)",
+   "corto": "Ático de Adrià",
+   "tipo": "casa",
+   "x": 20,
+   "y": 20,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    20,
+    21
+   ],
+   "publico": false,
+   "dueno": "adria",
+   "horario": "siempre",
+   "temas": [],
+   "contemplar": {
+    "alba": "Duerme tras el turno; el campanario en la ventana.",
+    "dia": "Una guitarra, cuadernos, ropa de enfermero colgada.",
+    "crepusculo": "Escribe con la ventana abierta.",
+    "noche": "Vacío: está en el Sanatorio."
+   },
+   "detalles": [],
+   "anomalias": []
+  }
+ ]
+}

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suer · la ciudad en directo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Paleta luminosa inspirada en la luz y el modernismo de Reus:
+   cielo mediterráneo, ocre de la piedra al sol, cerámica verde y azul, rosa de mosaico, rojo de acento. */
+:root{
+  --cielo:#2f86d1;--cielo2:#bfe3fa;--ocre:#e7a92f;--piedra:#f7ecd2;--papel:#fffaf0;--ceramica:#1f9e7a;--azulejo:#2b62b8;
+  --rosa:#e9708f;--rojo:#d9432c;--tinta:#1d2742;--suave:#5b6680;--linea:#ead9b0;--win:#1e3f93;--win2:#16307a;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--piedra);color:var(--tinta);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--azulejo)}
+.top{background:linear-gradient(180deg,#5bb0ec 0%,#9fd3f6 100%);padding:14px max(2.5vw,14px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-bottom:4px solid var(--ocre)}
+.marca{display:flex;gap:12px;align-items:center;margin-right:auto}
+.logo{flex:none;font:700 30px/1 "Pixelify Sans",monospace;color:#fff;background:var(--rojo);padding:8px 12px;border-radius:10px;box-shadow:0 4px 0 #a92f1c;letter-spacing:2px}
+.marca b{display:block;font-size:26px;line-height:1.05;color:#123}
+.marca span{font-size:14px;color:#1d3d5e}
+.ahora{text-align:right}
+.live{display:inline-block;font:700 13px "Pixelify Sans",monospace;color:#fff;background:var(--rojo);padding:4px 10px;border-radius:999px}
+.live.rep{background:var(--azulejo)}
+#momento{font:800 24px/1.1 Nunito;color:#102a4c}
+#momento2{display:block;color:#1d3d5e;font-size:14px}
+.tira{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:12px;padding:14px max(2.5vw,14px) 0}
+.tarjeta{background:var(--papel);border:2px solid var(--linea);border-radius:14px;padding:10px 14px}
+.tarjeta small{display:block;font:600 12px "Pixelify Sans",monospace;color:var(--suave);letter-spacing:.5px}
+.tarjeta b{font-size:22px;line-height:1.2}
+.tiempo{display:flex;gap:12px;align-items:center}
+.tiempo .ico{width:46px;height:46px;border-radius:50%;background:var(--cielo2);display:grid;place-items:center;font:700 22px "Pixelify Sans"}
+.banner{margin:12px max(2.5vw,14px) 0;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#efe3ff;border:2px solid #c9b2f2}
+.banner.abierta{background:linear-gradient(90deg,#4b3aa8,#7a4fc7);color:#fff;border-color:#4b3aa8}
+.banner p{margin:0;flex:1 1 300px}
+.btn{border:2px solid var(--tinta);background:#fff;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700}
+.btn:hover{background:#fff3d0}
+.btn.on{background:var(--tinta);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.claro{border-color:#fff;color:#4b3aa8}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.95fr);gap:14px;padding:14px max(2.5vw,14px);align-items:start}
+.panel{background:var(--papel);border:2px solid var(--linea);border-radius:16px;padding:14px}
+.panel h2{margin:0 0 8px;font-size:22px;line-height:1.1}
+.panel h2 em{font-style:normal;font:700 12px "Pixelify Sans";color:var(--rojo);margin-left:6px}
+.cronica{max-height:1080px;display:flex;flex-direction:column}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:14px;min-height:34px}
+.chip.on{background:var(--ceramica);border-color:var(--ceramica);color:#fff}
+.buscar{width:100%;border:1.5px solid var(--linea);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff;font-size:16px}
+#lista{overflow:auto;flex:1;padding-right:4px}
+.ev{border-top:1px dashed var(--linea);padding:10px 2px}
+.ev .cab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--suave)}
+.tag{font:700 11px "Pixelify Sans";padding:2px 7px;border-radius:6px;background:#eef3fb;color:var(--azulejo);letter-spacing:.4px}
+.tag.conv{background:#e5f6ef;color:var(--ceramica)}.tag.tert{background:#fde9ee;color:#b23c5c}.tag.arch{background:#fff2d6;color:#9a6a08}.tag.sue{background:#ece6ff;color:#5b3fb0}.tag.ano{background:#ffe3dd;color:var(--rojo)}
+.ev p{margin:4px 0}
+.ev .quien{font-weight:800}
+.ev details summary{cursor:pointer;color:var(--azulejo);font-weight:700;font-size:14px}
+.ev .lin{margin:3px 0 3px 4px;font-size:15px}
+.mini{width:22px;height:22px;image-rendering:pixelated;border-radius:4px;vertical-align:middle;margin-right:2px}
+.centro{display:flex;flex-direction:column;gap:12px}
+.pantalla{position:relative;aspect-ratio:48/30;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px var(--linea)}
+.pantalla canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-100%);font:700 9px/1 "Pixelify Sans";background:rgba(255,250,240,.92);color:var(--tinta);border:1.5px solid var(--tinta);border-radius:5px;padding:2px 5px;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.lab i{font-style:normal;background:var(--ceramica);color:#fff;border-radius:4px;padding:0 4px;margin-left:4px}
+.controles{display:grid;gap:6px;margin-top:10px}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fila>span{font:700 12px "Pixelify Sans";color:var(--suave);width:52px}
+.dia{min-width:40px}
+.dlg{background:linear-gradient(180deg,var(--win),var(--win2));color:#fff;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 3px var(--win2),0 6px 0 rgba(0,0,0,.12);padding:14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;min-height:150px;cursor:pointer}
+.dlg img{width:92px;height:92px;image-rendering:pixelated;border:3px solid #fff;border-radius:8px;background:#2a4fa8}
+.dlg .nm{font:700 20px "Pixelify Sans"}
+.dlg .meta{font-size:13px;opacity:.85}
+.dlg .tx{font:24px/1.15 VT323,monospace;margin-top:4px;min-height:2.4em}
+.dlg .nx{float:right;animation:par 1s steps(2) infinite}
+.dlg .acc{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dlg .acc button{background:transparent;border:2px solid #fff;color:#fff;border-radius:8px;padding:2px 10px;cursor:pointer;min-height:34px}
+@keyframes par{50%{opacity:0}}
+.hab{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 4px;border-top:1px dashed var(--linea);cursor:pointer}
+.hab:hover{background:#fff6e0}
+.hab img{width:52px;height:52px;image-rendering:pixelated;border-radius:8px;background:var(--cielo2)}
+.hab b{display:block;line-height:1.15}
+.hab .of{font:600 12px "Pixelify Sans";color:var(--ocre)}
+.hab .donde{font-size:13px;color:var(--suave)}
+.barras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;margin-top:4px}
+.bar{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--suave)}
+.bar .t{flex:1;height:6px;background:#efe2c4;border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:4px}
+.banda{padding:6px max(2.5vw,14px) 14px}
+.banda>h2{text-align:center;font-size:30px;line-height:1.1;margin:18px 0 4px}
+.banda>.sub{text-align:center;color:var(--suave);margin:0 0 14px}
+.eyebrow{text-align:center;font:700 13px "Pixelify Sans";color:var(--ceramica);letter-spacing:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--papel);border:2px solid var(--linea);border-radius:16px;padding:16px}
+.card .sec{font:700 12px "Pixelify Sans";color:var(--rojo);letter-spacing:1px}
+.card h3{margin:6px 0;font-size:19px;line-height:1.2}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.agenda .it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px;border-radius:12px;border:2px solid var(--linea);margin-bottom:8px;background:#fff}
+.agenda .it.ya{opacity:.6}.agenda .it.ahora{border-color:var(--ocre);background:#fff5dc}
+.agenda .hora{font:700 14px "Pixelify Sans";color:var(--azulejo);white-space:nowrap}
+.corr{border-left:4px solid var(--rosa);padding:6px 10px;margin-bottom:10px;background:#fff;border-radius:0 10px 10px 0}
+.corr small{color:var(--suave)}
+.libro .ent{background:#fff;border:2px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:10px}
+.libro .ent h3{margin:0 0 6px;font-size:18px}
+.vacio{color:var(--suave);font-size:15px}
+footer{padding:20px max(2.5vw,14px) 40px;color:var(--suave);font-size:14px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(16,24,48,.55);display:none;place-items:center;padding:16px;z-index:10}
+.modal.on{display:grid}
+.modal .caja{background:var(--papel);border-radius:18px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:20px;border:3px solid var(--ocre)}
+.ficha-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.ficha-top img{width:120px;height:120px;image-rendering:pixelated;border-radius:12px;background:var(--cielo2)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.caja h2{margin:0;font-size:26px;line-height:1.1}
+.caja .cerrar{float:right}
+.texto{white-space:pre-wrap}
+textarea{width:100%;min-height:110px;border:2px solid var(--linea);border-radius:12px;padding:10px;font-size:16px}
+select{border:2px solid var(--linea);border-radius:10px;padding:8px;min-height:40px;background:#fff}
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.centro{grid-column:1/-1;order:-1}.tira{grid-template-columns:repeat(2,minmax(0,1fr))}.tira .tiempo{grid-column:1/-1}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.marca b{font-size:22px}.dlg{grid-template-columns:60px minmax(0,1fr)}.dlg img{width:60px;height:60px}.dlg .tx{font-size:21px}.lab:not(.sel){display:none}.ficha-top{grid-template-columns:80px minmax(0,1fr)}.ficha-top img{width:80px;height:80px}}
+@media(prefers-reduced-motion:reduce){.dlg .nx{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="marca"><div class="logo">SUER</div><div><b>Suer</b><span>Ciudad imaginaria del norte de la costa mediterránea · ocho psicogeógrafos, una semana</span></div></div>
+  <div class="ahora"><span class="live" id="live">● EN DIRECTO</span><div id="momento">Cargando…</div><small id="momento2"></small></div>
+</header>
+<section class="tira">
+  <div class="tarjeta tiempo"><div class="ico" id="tIco">☁</div><div><small>EL TIEMPO EN SUER</small><b id="tTemp">–</b> <span id="tDesc"></span><div id="tMas" style="font-size:13px;color:var(--suave)"></div></div></div>
+  <div class="tarjeta"><small>CONVERSACIONES</small><b id="sConv">0</b></div>
+  <div class="tarjeta"><small>PASEOS</small><b id="sPas">0</b></div>
+  <div class="tarjeta"><small>DOCUMENTOS LEÍDOS</small><b id="sDoc">0</b></div>
+  <div class="tarjeta"><small>LUGAR MÁS CONCURRIDO</small><b id="sLug" style="font-size:18px">–</b></div>
+</section>
+<div class="banner" id="banner"></div>
+
+<main class="grid">
+  <section class="panel cronica">
+    <h2>Crónica <em id="cronEnDirecto">● en directo</em></h2>
+    <div class="filtros" id="filtros"></div>
+    <select id="selPersona" aria-label="Filtrar por persona" style="margin-bottom:8px"></select>
+    <input class="buscar" id="buscar" placeholder="Buscar en la crónica: un nombre, un lugar, una palabra…">
+    <div id="lista"></div>
+  </section>
+  <section class="centro">
+    <div class="panel">
+      <div class="pantalla"><canvas id="map" width="768" height="480" aria-label="Plano de Suer con los habitantes"></canvas><div id="labs"></div></div>
+      <div class="controles">
+        <div class="fila"><span>DÍA</span><div id="dias" class="fila"></div></div>
+        <div class="fila"><span>HORA</span><div id="bloques" class="fila"></div><button class="btn" id="bDirecto" style="margin-left:auto">Ver en directo</button></div>
+      </div>
+    </div>
+    <div class="dlg" id="dlg">
+      <img id="dP" alt="">
+      <div><div class="nm" id="dN">Suer</div><div class="meta" id="dM"></div><div class="tx" id="dT">Cargando la ciudad…</div>
+        <div class="acc"><button id="dPrev">◀ Anterior</button><button id="dNext">Siguiente ▶</button><button id="dSkip">Saltar escena</button></div></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Habitantes</h2>
+    <div style="font-size:14px;color:var(--suave);margin:-4px 0 6px">Pulsa en un habitante para ver su vida por dentro.</div>
+    <div id="habitantes"></div>
+  </section>
+</main>
+
+<section class="banda">
+  <div class="eyebrow">LO QUE SE COMENTA HOY</div>
+  <h2 id="dTit">Suer Digital</h2>
+  <p class="sub">Cada mañana los vecinos leen el diario local. Esto es lo que les llega y condiciona su día.</p>
+  <div class="cards" id="noticias"></div>
+</section>
+<section class="banda">
+  <div class="dos">
+    <div class="panel agenda"><h2>Agenda del día</h2><div id="agenda"></div></div>
+    <div class="panel"><h2>Mapa secreto</h2><p style="margin:0 0 10px;color:var(--suave);font-size:14px">Correspondencias entre lugares que alguien ha creído ver. Se dibujan en el plano.</p><div id="mapaSecreto"></div></div>
+  </div>
+</section>
+<section class="banda libro">
+  <div class="eyebrow">CAFÉ DEL ATENEO · 19:00</div>
+  <h2>Libro de la tertulia</h2>
+  <p class="sub">La nota del escribano de cada tarde, lo que se aceptó y lo que quedó abierto.</p>
+  <div id="libro"></div>
+</section>
+<footer>
+  Suer y sus vecinos son ficción. Los personajes son generados por inteligencia artificial a partir de sus fichas; sus palabras no son evidencia de nada.
+  <br><span id="coste"></span>
+</footer>
+
+<div class="modal" id="mFicha"><div class="caja" id="fichaCaja"></div></div>
+<div class="modal" id="mSus"><div class="caja">
+  <button class="btn cerrar" data-cierra="mSus">Cerrar</button>
+  <h2>Susurrar al oído</h2>
+  <p>Escribe una frase. Entrará en el sueño de quien elijas esta noche; al despertar, decidirá si le hace caso. Se envía como una nota en GitHub (necesitas una cuenta).</p>
+  <p><select id="susQuien"></select></p>
+  <textarea id="susTexto" maxlength="200" placeholder="Por ejemplo: la puerta que da abajo sigue abierta"></textarea>
+  <p><a class="btn" id="susEnviar" target="_blank" rel="noopener">Enviar el susurro en GitHub</a></p>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ORD=['alba','manana','mediodia','comida','tarde','crepusculo','noche','sueno'];
+const NB={alba:'Alba',manana:'Mañana',mediodia:'Mediodía',comida:'Comida',tarde:'Tarde',crepusculo:'Crepúsculo',noche:'Noche',sueno:'Sueño'};
+const HB={alba:'07:00',manana:'09:30',mediodia:'12:00',comida:'14:00',tarde:'16:30',crepusculo:'19:00',noche:'21:30',sueno:'00:00'};
+const DS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const T=16,COLS=48,ROWS=30,W=COLS*T,H=ROWS*T;
+const S={L:{},P:{},SEC:{},CAL:null,DOC:{},E:null,ev:[],porT:{},dia:1,bloque:'alba',live:true,filtro:'todo',persona:'',q:'',hechos:[]};
+
+/* ---------------- datos ---------------- */
+async function jget(u){const r=await fetch(u+'?v='+Date.now());if(!r.ok)throw new Error(u);return r.json()}
+async function tget(u){const r=await fetch(u+'?v='+Date.now());if(!r.ok)throw new Error(u);return r.text()}
+async function cargarMundo(){
+  const [l,p,s,c,f]=await Promise.all(['mundo/lugares.json','mundo/personajes.json','mundo/secundarios.json','mundo/calendario.json','mundo/fondo.json'].map(jget));
+  l.lugares.forEach(x=>S.L[x.id]=x);p.personajes.forEach(x=>S.P[x.id]=x);s.secundarios.forEach(x=>S.SEC[x.id]=x);S.CAL=c;f.documentos.forEach(x=>S.DOC[x.sig]=x);
+}
+async function cargarRegistro(){
+  let E=null,ev=[];
+  try{E=await jget('registro/estado.json')}catch(e){}
+  try{ev=(await tget('registro/eventos.jsonl')).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean)}catch(e){}
+  S.E=E;S.ev=ev;S.porT={};ev.forEach(e=>(S.porT[e.t]=S.porT[e.t]||[]).push(e));
+  S.hechos=(E&&E.hechos)||[];
+}
+const clave=(d,b)=>`D${d}-${b}`;
+const idx=(d,b)=>(d-1)*8+ORD.indexOf(b);
+function ultimoHecho(){let best=null;S.hechos.forEach(h=>{const m=/^D(\d+)-(\w+)$/.exec(h);if(!m)return;const d=+m[1],b=m[2];if(!best||idx(d,b)>idx(best[0],best[1]))best=[d,b]});return best}
+function hecho(d,b){return S.hechos.includes(clave(d,b))}
+function nombre(id){return S.P[id]?.nombre||S.SEC[id]?.nombre||S.L[id]?.nombre||id}
+function corto(l){return S.L[l]?.corto||l}
+
+/* ---------------- retratos ---------------- */
+function shade(hex,a){const n=parseInt(hex.slice(1),16),c=v=>Math.max(0,Math.min(255,v));return'#'+((1<<24)+(c((n>>16)+a)<<16)+(c((n>>8&255)+a)<<8)+c((n&255)+a)).toString(16).slice(1)}
+function aspecto(id){const p=S.P[id];if(p)return p.aspecto;const s=S.SEC[id];return {capa:s?.aspecto?.capa||'#888',pelo:s?.aspecto?.pelo||'#555',piel:s?.aspecto?.piel||'#e0b090',estilo:'corto',sombrero:null,extras:[]}}
+const PORT={};
+function retrato(id){
+  if(PORT[id])return PORT[id];
+  const a=aspecto(id),cv=document.createElement('canvas');cv.width=cv.height=32;const g=cv.getContext('2d'),r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  r(0,0,32,32,'#bfe3fa');for(let i=0;i<32;i+=4)r(0,i,32,2,'#b3dbf6');
+  if(['largo','trenza','recogido'].includes(a.estilo))r(7,8,18,a.estilo==='largo'?19:12,a.pelo);
+  r(5,25,22,7,a.capa);r(5,25,22,1,shade(a.capa,40));r(14,23,4,3,shade(a.piel,-20));
+  r(10,9,12,15,a.piel);r(9,11,1,10,a.piel);r(22,11,1,10,a.piel);r(20,10,2,13,shade(a.piel,-18));
+  r(12,15,2,2,'#1a1210');r(18,15,2,2,'#1a1210');r(12,13,3,1,shade(a.pelo,-30));r(17,13,3,1,shade(a.pelo,-30));r(16,17,1,3,shade(a.piel,-35));r(14,21,4,1,'#b0453a');
+  r(11,18,2,1,'#f2a3a3');r(19,18,2,1,'#f2a3a3');
+  if(a.estilo!=='calvo'){r(9,6,14,4,a.pelo);r(9,9,2,3,a.pelo);r(21,9,2,3,a.pelo)}
+  if(a.estilo==='rizos'){for(let i=0;i<7;i++)r(8+i*2,5+(i%2),3,3,a.pelo);r(7,8,3,6,a.pelo);r(22,8,3,6,a.pelo)}
+  if(a.estilo==='calvo'){r(8,12,2,6,a.pelo);r(22,12,2,6,a.pelo);r(12,8,6,1,shade(a.piel,25))}
+  if(a.estilo==='recogido'){r(13,3,6,4,a.pelo)}
+  if(a.estilo==='trenza'){r(23,12,3,14,a.pelo);r(23,26,3,2,'#2fa3a0')}
+  const ex=a.extras||[];
+  if(ex.includes('barba')){r(10,19,12,7,a.pelo);r(14,21,4,1,'#3a2420')}
+  if(ex.includes('bigote'))r(13,19,6,2,a.pelo);
+  if(ex.includes('gafas')){const o=x=>{r(x,14,5,1,'#333');r(x,18,5,1,'#333');r(x,14,1,5,'#333');r(x+4,14,1,5,'#333')};o(10);o(17);r(15,15,2,1,'#333')}
+  if(ex.includes('bufanda'))r(9,23,14,3,'#c23b3b');
+  if(ex.includes('delantal'))r(11,26,10,6,'#d8c7a3');
+  if(a.sombrero==='fieltro'){r(7,8,18,2,'#3b2f2a');r(10,2,12,7,'#4a3b33');r(10,7,12,1,'#c9a46a')}
+  if(a.sombrero==='gorra'){r(9,5,14,4,'#2b4a7a');r(8,9,10,2,'#1f3a63')}
+  if(a.sombrero==='chal'){r(7,5,18,6,a.capa);r(6,9,3,18,a.capa);r(23,9,3,18,a.capa);r(8,6,14,1,shade(a.capa,40))}
+  return PORT[id]=cv.toDataURL();
+}
+
+/* ---------------- plano ---------------- */
+const grid=Array.from({length:ROWS},()=>Array(COLS).fill('campo'));
+const owner=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+function road(x1,y1,x2,y2){if(y1===y2)for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)grid[y1][x]='calle';else for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++)grid[y][x1]='calle'}
+function R(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=R(1911);
+function construirPlano(){
+  for(let x=0;x<COLS;x++){grid[22][x]='agua';grid[23][x]='agua'}
+  [15,19,24,29,33].forEach(x=>road(x,7,x,21));[7,10,14,18,21].forEach(y=>road(15,y,33,y));
+  road(24,3,24,7);road(33,14,39,14);road(19,21,19,26);road(5,10,15,10);road(6,18,15,18);road(6,18,6,27);road(5,27,6,27);road(33,21,47,21);road(17,21,17,21);
+  [[6,22],[6,23],[19,22],[19,23],[17,22],[17,23]].forEach(([x,y])=>grid[y][x]='puente');
+  for(const l of Object.values(S.L)){
+    for(let y=l.y;y<l.y+l.h;y++)for(let x=l.x;x<l.x+l.w;x++){
+      owner[y][x]=l.id;
+      if(l.tipo==='plaza')grid[y][x]='plaza';
+      else if(l.tipo==='puente'){/* deja agua y puente */}
+      else grid[y][x]='lugar';
+    }
+  }
+  for(let y=8;y<=20;y++)for(let x=16;x<=32;x++)if(grid[y][x]==='campo')grid[y][x]='casa';
+  [[34,13],[35,13],[36,13],[34,15],[35,15],[23,4],[25,6],[23,6],[18,22],[20,21],[14,9],[12,9],[14,11],[12,11],[14,17],[13,19],[34,20],[35,22],[36,20],[37,13],[37,15],[22,26],[23,25],[8,9],[9,11]].forEach(([x,y])=>{if(grid[y]&&grid[y][x]==='campo')grid[y][x]='casa'});
+  for(let y=1;y<ROWS;y++)for(let x=0;x<COLS;x++)if(grid[y][x]==='campo'&&rnd()<.17)grid[y][x]=rnd()<.5?'olivo':'avellano';
+}
+const andable=(x,y)=>x>=0&&y>=0&&x<COLS&&y<ROWS&&['calle','plaza','puente'].includes(grid[y][x]);
+function bfs(a,b){const k=(x,y)=>y*COLS+x,prev=new Map([[k(...a),-1]]),q=[a];while(q.length){const[x,y]=q.shift();if(x===b[0]&&y===b[1]){const p=[];let c=k(x,y);while(c!==-1){p.unshift([c%COLS,Math.floor(c/COLS)]);c=prev.get(c)}return p}for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(andable(nx,ny)&&!prev.has(k(nx,ny))){prev.set(k(nx,ny),k(x,y));q.push([nx,ny])}}}return[b]}
+function puestos(lid){
+  const l=S.L[lid];if(!l)return[[24,12]];if(l._p)return l._p;
+  if(l.tipo==='plaza'){const p=[];for(let y=l.y;y<l.y+l.h;y++)for(let x=l.x;x<l.x+l.w;x++)p.push([x,y]);return l._p=p}
+  const seen=new Set([l.puerta+'']),q=[[...l.puerta,0]],p=[];
+  while(q.length){const[x,y,d]=q.shift();p.push([x,y]);if(d>=2)continue;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=[x+dx,y+dy]+'';if(!seen.has(k)&&andable(x+dx,y+dy)){seen.add(k);q.push([x+dx,y+dy,d+1])}}}
+  return l._p=p;
+}
+const base=document.createElement('canvas');base.width=W;base.height=H;
+function pintarBase(){
+  const g=base.getContext('2d'),r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},circ=(x,y,rr,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,rr,0,7);g.fill()},poly=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
+  const rr=R(7);const tejas=['#e7774f','#e0683f','#ee8a5f','#d95f3a'];
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const px=x*T,py=y*T,t=grid[y][x];
+    if(['campo','olivo','avellano','lugar'].includes(t)){r(px,py,T,T,(x+y)%7===0?'#b9cc6e':'#aec466');for(let i=0;i<4;i++)r(px+rr()*15|0,py+rr()*15|0,1,1,rr()<.5?'#c8d985':'#97b157');if(rr()<.25)r(px,py+(rr()*16|0),T,1,'#a3bb5e')}
+    if(t==='olivo'){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(px+9,py+13,6,2.5,0,0,7);g.fill();r(px+7,py+10,2,4,'#6b4a2e');circ(px+8,py+7,5.5,'#6f9a4a');circ(px+6,py+5,2.5,'#9cc26d')}
+    if(t==='avellano'){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(px+8,py+13,5,2,0,0,7);g.fill();r(px+7,py+10,2,4,'#6b4a2e');circ(px+8,py+8,5,'#4f8a3a');circ(px+6,py+6,2,'#7dbb5b')}
+    if(t==='calle'){r(px,py,T,T,'#efdcae');for(let i=0;i<3;i++)r(px+rr()*14|0,py+rr()*14|0,2,1,'#e2cb95');if(!andable(x,y-1))r(px,py,T,1,'#d7bd85');if(!andable(x,y+1))r(px,py+15,T,1,'#d7bd85');if(!andable(x-1,y))r(px,py,1,T,'#d7bd85');if(!andable(x+1,y))r(px+15,py,1,T,'#d7bd85')}
+    if(t==='plaza'){for(let i=0;i<4;i++)for(let j=0;j<4;j++)r(px+i*4,py+j*4,4,4,(i+j)%2?'#f6e9c7':'#ecdcb2')}
+    if(t==='agua'){r(px,py,T,T,'#4fb3d9');r(px+(x*5%11),py+4,5,1,'#a8e0f5');r(px+((x*3+7)%13),py+11,4,1,'#8fd3ee')}
+    if(t==='puente'){r(px,py,T,T,'#4fb3d9');r(px+1,py,T-2,T,'#d9c39a');r(px+1,py,1,T,'#b59c70');r(px+T-2,py,1,T,'#b59c70');r(px+3,py+3,T-6,1,'#e8d6b0');r(px+3,py+10,T-6,1,'#e8d6b0')}
+    if(t==='casa'){const c=tejas[rr()*4|0];r(px,py,T,T,c);for(let j=2;j<T;j+=3)r(px,py+j,T,1,shade(c,-22));r(px,py,T,1,shade(c,40));r(px,py+14,T,2,shade(c,-55));if(rr()<.18)r(px+3+(rr()*8|0),py+2,3,5,'#8a6d5c')}
+  }
+  for(let i=0;i<W;i+=5)r(i,3,2,10,'#8a6a46');r(0,5,W,1,'#6b6b70');r(0,10,W,1,'#6b6b70');
+  const D={
+    plaza(x,y,w,h){r(x,y,w,7,'#f0c86a');for(let i=0;i<8;i++)r(x+2+i*8,y+2,5,5,'#a66a3a');r(x,y+7,w,1,'#c99a3a');for(let i=0;i<14;i+=2){r(x+6+i,y+24,2,8,i%4?'#fff':'#d9432c');r(x+40+i,y+30,2,8,i%4?'#fff':'#2b62b8')}r(x+31,y+16,2,12,'#2d3a5a');circ(x+32,y+15,3,'#ffe08a')},
+    iglesia(x,y,w,h){r(x,y+8,w,h-8,'#f2d9a6');r(x,y+8,w,2,'#fff1cf');r(x,y+h-3,w,3,'#c9a56a');r(x+20,y,w-20,10,'#d27a4a');r(x+20,y,w-20,1,'#ee9c6a');for(let i=0;i<4;i++)r(x+22+i*11,y+10,3,h-13,'#e3c58c');circ(x+42,y+24,6,'#2b62b8');circ(x+42,y+24,3,'#e9708f');r(x+38,y+h-14,9,11,'#6a3b2a');const tx=x+3,tw=15,ty=y-40;r(tx,ty,tw,h+40,'#f4dca8');r(tx+tw-5,ty,5,h+40,'#d9bb80');r(tx,ty,1,h+40,'#fff3d6');r(tx+4,ty+8,3,8,'#4a2f2a');r(tx+9,ty+8,2,8,'#4a2f2a');r(tx+4,ty+26,3,6,'#4a2f2a');for(let i=0;i<tw;i+=3)r(tx+i,ty-3,2,3,'#f4dca8');r(tx-1,ty+4,tw+2,2,'#e0a93b');r(tx-1,ty+20,tw+2,1,'#e0a93b');circ(tx+7,ty+15,2.5,'#fff')},
+    modernista(x,y,w,h){r(x,y,w,h,'#fbe6c4');r(x,y,w,2,'#fff6e2');r(x,y+h-2,w,2,'#d8b98a');for(let j=0;j<w;j+=3)r(x+j,y+3,2,2,['#2b62b8','#e9708f','#1f9e7a','#e7a92f'][j/3%4|0]);for(let i=0;i<3;i++){r(x,y+6+i*8,w,1,'#e0c08a');for(let j=0;j<3;j++){r(x+2+j*7,y+8+i*8,4,5,'#2b62b8');r(x+2+j*7,y+8+i*8,4,1,'#9fd3f6')}}r(x+w-9,y-6,9,h+6,'#fdf0d8');r(x+w-2,y-6,2,h+6,'#e5c99a');circ(x+w-4.5,y-6,4,'#1f9e7a')},
+    ateneo(x,y,w,h){r(x,y,w,h,'#f0c070');r(x,y,w,2,'#ffe1a0');r(x,y+5,w,2,'#b9832e');for(let row=0;row<2;row++)for(let c=0;c<7;c++){r(x+4+c*8.5|0,y+11+row*13,5,8,'#3b4f8a');r(x+4+c*8.5|0,y+11+row*13,5,1,'#fff')}r(x+14,y+30,36,2,'#5a3b2a');r(x+27,y+h-12,10,12,'#5a3b2a');r(x+26,y+h-13,12,1,'#b9832e');r(x+30,y-6,1,8,'#5a3b2a');r(x+31,y-6,7,4,'#d9432c')},
+    cafe(x,y,w,h){r(x,y,w,h,'#fff3dc');r(x,y,w,5,'#1f9e7a');for(let i=0;i<w;i+=4)r(x+i,y+5,2,3,'#fff');r(x+4,y+12,8,10,'#5a3b2a');r(x+18,y+12,9,8,'#9fd3f6');circ(x+8,y+28,2,'#d9432c');circ(x+24,y+28,2,'#d9432c')},
+    oficina(x,y,w,h){r(x,y,w,h,'#e9dcc6');r(x,y,w,3,'#8a7a64');for(let i=0;i<4;i++)r(x+3+i*7,y+8,4,6,'#4a5a7a');r(x+12,y+20,8,12,'#5a3b2a')},
+    templo(x,y,w,h){r(x,y,w,h,'#f6ecd6');r(x+8,y+19,32,22,'#3d3550');poly([[x+5,y+17],[x+24,y+3],[x+43,y+17]],'#cdbd98');poly([[x+8,y+16],[x+24,y+6],[x+40,y+16]],'#fff6e2');r(x+6,y+16,36,3,'#e0d0ac');for(let i=0;i<4;i++){r(x+9+i*9,y+19,4,22,'#fffaf0');r(x+12+i*9,y+19,1,22,'#d8c9a6')}r(x+4,y+41,40,2,'#eadfc4');r(x+2,y+43,44,2,'#dccfb1');r(x,y+45,48,3,'#cfbf9c')},
+    casino(x,y,w,h){r(x,y+8,w,h-8,'#fbe9d4');r(x,y,w,9,'#2b62b8');r(x,y,w,1,'#6fa0e0');for(let i=0;i<5;i++)r(x+6+i*12,y+2,5,5,'#fff');for(let i=0;i<6;i++){r(x+4+i*10,y+13,6,13,'#3b4f8a');r(x+4+i*10,y+13,6,1,'#fff')}r(x+2,y+28,w-4,1,'#2d3a5a');for(let i=2;i<w-2;i+=3)r(x+i,y+26,1,2,'#2d3a5a');r(x+28,y+36,8,12,'#5a3b2a')},
+    teatro(x,y,w,h){r(x,y+6,w,h-6,'#e9708f');r(x,y+6,w,2,'#f6a3b8');poly([[x,y+8],[x+w/2,y-2],[x+w,y+8]],'#f09ab0');for(let i=0;i<5;i++)r(x+2+i*10,y+10,3,h-12,'#fbd0db');r(x+16,y+26,16,22,'#5a1f3a');circ(x+24,y+26,8,'#5a1f3a');r(x+7,y+14,5,5,'#fff');r(x+36,y+14,5,5,'#ffe08a')},
+    estacion(x,y,w,h){const sw=48;r(x+10,y+6,w-sw-20,h-6,'#e07a4f');r(x+10,y+6,w-sw-20,2,'#f5a37a');r(x,y,w-sw,7,'#2b62b8');r(x,y,w-sw,1,'#6fa0e0');for(let i=0;i<7;i++){r(x+16+i*14,y+14,6,10,'#3b4f8a');r(x+16+i*14,y+13,6,1,'#fff')}circ(x+(w-sw)/2,y+13,4,'#fff');r(x+(w-sw)/2,y+10,1,3,'#333');r(x+w-sw+2,y,sw-2,h,'#8c8f99');for(let i=0;i<5;i++)r(x+w-sw+6+i*9,y+4,1,h-8,'#fff')},
+    sanatorio(x,y,w,h){r(x,y,w,h,'#f0dcb4');r(x+3,y+3,w-6,h-6,'#8fc46a');r(x+w/2-3,y+3,6,h-6,'#f4e2bc');r(x+3,y+h/2-3,w-6,6,'#f4e2bc');r(x,y+77,3,10,'#f4e2bc');const pav=(px,py,pw,ph,c)=>{g.fillStyle='rgba(0,0,0,.18)';g.fillRect(px+2,py+ph,pw,3);r(px,py,pw,ph,c||'#e07a4f');r(px,py,pw,6,'#1f9e7a');for(let i=0;i<pw;i+=4)r(px+i,py,2,6,'#5fc4a2');r(px,py+6,pw,1,'#fff3d6');for(let i=3;i<pw-3;i+=6)r(px+i,py+10,3,5,'#3b4f8a')};pav(x+8,y+14,36,22);pav(x+68,y+14,36,22);pav(x+8,y+120,36,22);pav(x+68,y+120,36,22);pav(x+8,y+150,36,18);pav(x+68,y+150,36,18,'#c9a58a');pav(x+36,y+60,40,32);r(x+52,y+44,8,20,'#e07a4f');r(x+51,y+42,10,4,'#1f9e7a');for(const[tx,ty]of[[20,50],[90,50],[20,100],[92,100]])circ(x+tx,y+ty,5,'#4f8a3a')},
+    cementerio(x,y,w,h){r(x,y,w,h,'#fbf4e4');r(x+3,y+3,w-6,h-6,'#a8c070');r(x+3,y+3,w-6,10,'#efe4cc');for(let i=0;i<11;i++)r(x+5+i*5,y+5,3,3,'#c9b994');for(let row=0;row<5;row++)for(let c=0;c<5;c++){const cx=x+10+c*10,cy=y+20+row*14;r(cx,cy,1,6,'#fff');r(cx-2,cy+1,5,1,'#fff')}for(const[cx,cy]of[[8,60],[54,30],[54,80]]){g.fillStyle='#3d6b34';g.beginPath();g.ellipse(x+cx,y+cy,3,10,0,0,7);g.fill()}},
+    santuario(x,y,w,h){r(x,y,w,h,'#f4e2bc');r(x+34,y+12,44,40,'#fff3dc');r(x+34,y+12,44,2,'#fff');r(x+74,y+12,4,40,'#e9d3a6');circ(x+56,y+14,11,'#2b62b8');circ(x+53,y+11,4,'#6fa0e0');r(x+54,y,4,5,'#fff3dc');r(x+51,y+38,10,14,'#6a3b2a');for(const cx of[10,20,92,102]){g.fillStyle='#3d6b34';g.beginPath();g.ellipse(x+cx,y+28,4,16,0,0,7);g.fill();r(x+cx-2,y+16,1,20,'#5a8f4a')}},
+    montana(x,y,w,h){poly([[0,480],[0,430],[16,404],[30,420],[50,392],[66,412],[80,428],[80,480]],'#8a7fb8');poly([[16,404],[22,414],[30,420],[24,412]],'#b3a9dc');poly([[50,392],[58,404],[66,412],[56,400]],'#b3a9dc');poly([[0,480],[0,455],[30,440],[60,452],[80,446],[80,480]],'#7aa356');r(44,384,14,9,'#e7a92f');r(54,377,5,8,'#e7a92f');for(let i=0;i<14;i+=3)r(44+i,382,2,2,'#e7a92f');r(47,387,2,3,'#5a3b2a')},
+    juderia(x,y,w,h){for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8){r(x+i,y+j,8,8,['#f2d9a6','#eccb92','#f6e3bb'][(i+j)/8%3|0]);r(x+i,y+j,8,1,'#fff3d6')}r(x+20,y+6,3,10,'#6a3b2a');r(x+2,y+20,w-4,1,'#4fb3d9')},
+    casa(x,y){r(x,y,T,T,'#f6a35f');r(x,y,T,4,'#d9432c');r(x+5,y+8,6,8,'#5a3b2a');r(x+1,y+6,3,3,'#9fd3f6');r(x+12,y+6,3,3,'#9fd3f6')},
+    masia(x,y){r(x,y,T,T,'#f4dca8');r(x,y,T,5,'#e07a4f');r(x+6,y+8,4,8,'#5a3b2a')},
+    taller(x,y){r(x,y,T,T,'#fbe6c4');r(x,y,T,4,'#d9432c');r(x+2,y+7,12,5,'#2b62b8');r(x+3,y+8,10,3,'#fff')},
+    libreria(x,y){r(x,y,T,T,'#f4d36a');r(x,y,T,4,'#8a4fc2');r(x+2,y+7,12,7,'#8a4fc2');circ(x+8,y+10,2,'#fff')},
+    puente(){}
+  };
+  for(const l of Object.values(S.L))(D[l.tipo]||D.casa)(l.x*T,l.y*T,l.w*T,l.h*T);
+}
+function sprite(g,id,x,y,t,anda){
+  const a=aspecto(id),r=(px,py,w,h,c)=>{g.fillStyle=c;g.fillRect(x+px,y+py,w,h)};const st=anda?(Math.floor(t*7+id.length)%2):0,b=st?-1:0;
+  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(x+8,y+16,5,2,0,0,7);g.fill();
+  r(5,12+(st?0:1),2,3-(st?0:1),'#33303a');r(9,12+(st?1:0),2,3-(st?1:0),'#33303a');
+  r(4,6+b,8,7,a.capa);r(4,6+b,1,7,shade(a.capa,40));r(11,6+b,1,7,shade(a.capa,-35));
+  if(['largo','trenza','recogido'].includes(a.estilo))r(4,1+b,8,6,a.pelo);
+  r(5,1+b,6,5,a.piel);r(6,3+b,1,1,'#1a1210');r(9,3+b,1,1,'#1a1210');
+  if(a.estilo!=='calvo')r(5,0+b,6,2,a.pelo);else{r(5,2+b,1,2,a.pelo);r(10,2+b,1,2,a.pelo)}
+  const ex=a.extras||[];if(ex.includes('barba'))r(5,4+b,6,3,a.pelo);if(ex.includes('gafas'))r(5,3+b,6,1,'#333');
+  if(a.sombrero==='fieltro'){r(4,0+b,8,1,'#3b2f2a');r(5,-2+b,6,2,'#4a3b33')}if(a.sombrero==='gorra'){r(5,-1+b,6,2,'#2b4a7a');r(4,1+b,4,1,'#1f3a63')}if(a.sombrero==='chal'){r(4,-1+b,8,3,a.capa);r(4,1+b,1,6,a.capa);r(11,1+b,1,6,a.capa)}
+}
+
+/* ---------------- estado de la escena ---------------- */
+const actores={};// id -> {fx,fy,path,lugar}
+function posicionesEn(d,b){
+  // última instantánea en o antes del bloque
+  let best=null;for(const e of S.ev){if(e.tipo!=='posiciones')continue;if(idx(e.dia,e.bloque)<=idx(d,b)&&(!best||idx(e.dia,e.bloque)>=idx(best.dia,best.bloque)))best=e}
+  if(best)return best;
+  const ag={};Object.values(S.P).forEach(p=>ag[p.id]={lugar:p.casa,accion:'duerme',estado:p.estado});return{agentes:ag,secundarios:{}};
+}
+function colocar(d,b,animar){
+  const pos=posicionesEn(d,b);const todos={...Object.fromEntries(Object.entries(pos.agentes).map(([k,v])=>[k,v.lugar])),...pos.secundarios};
+  const usados={};
+  for(const[id,lugar]of Object.entries(todos)){
+    const ps=puestos(lugar);usados[lugar]=(usados[lugar]||0);const sp=ps[usados[lugar]%ps.length];usados[lugar]++;
+    const a=actores[id];
+    if(a&&animar&&a.lugar!==lugar){a.path=bfs([Math.round(a.fx),Math.round(a.fy)],sp).slice(1);a.lugar=lugar}
+    else if(!a||!animar){actores[id]={fx:sp[0],fy:sp[1],path:[],lugar}}
+  }
+  for(const id of Object.keys(actores))if(!(id in todos))delete actores[id];
+  S.pos=pos;
+}
+
+/* ---------------- dibujo ---------------- */
+const cv=$('#map'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const TINTE={alba:['255,170,140',.16],manana:['0,0,0',0],mediodia:['0,0,0',0],comida:['0,0,0',0],tarde:['255,200,90',.08],crepusculo:['240,110,90',.2],noche:['20,30,90',.5],sueno:['12,18,60',.62]};
+function frame(now){
+  const t=now/1000;g.drawImage(base,0,0);
+  // mapa secreto
+  const corr=(S.E?.correspondencias||[]).filter(c=>c.dia<S.dia||(c.dia===S.dia&&ORD.indexOf(c.bloque)<=ORD.indexOf(S.bloque)));
+  corr.forEach((c,i)=>{const pts=c.lugares.map(l=>S.L[l]).filter(Boolean).map(l=>[(l.x+l.w/2)*T,(l.y+l.h/2)*T]);if(pts.length<2)return;g.save();g.strokeStyle=['#e9708f','#2b62b8','#1f9e7a','#e7a92f','#8a4fc2'][i%5];g.lineWidth=2;g.setLineDash([5,4]);g.lineDashOffset=-t*14;g.globalAlpha=.85;g.beginPath();pts.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.restore()});
+  // actores
+  const v=2.6;
+  const lista=Object.entries(actores).sort((a,b)=>a[1].fy-b[1].fy);
+  for(const[id,a]of lista){let anda=false;if(a.path.length){anda=true;let step=v*(1/60);const[tx,ty]=a.path[0],dx=tx-a.fx,dy=ty-a.fy,dd=Math.hypot(dx,dy);if(dd<=step){a.fx=tx;a.fy=ty;a.path.shift()}else{a.fx+=dx/dd*step;a.fy+=dy/dd*step}}
+    const ac=S.pos?.agentes?.[id]?.accion;if(ac==='duerme'&&!a.path.length)continue;
+    sprite(g,id,Math.round(a.fx*T),Math.round(a.fy*T)-3,t,anda);
+    if(S.P[id]&&S.hablando?.includes(id)){g.fillStyle='#fff';g.fillRect(Math.round(a.fx*T)+9,Math.round(a.fy*T)-12,9,6);g.fillRect(Math.round(a.fx*T)+10,Math.round(a.fy*T)-6,2,2);g.fillStyle='#1d2742';const k=Math.floor(t*3)%4;for(let i=0;i<Math.min(3,k);i++)g.fillRect(Math.round(a.fx*T)+11+i*2,Math.round(a.fy*T)-10,1,1)}
+  }
+  // luz
+  const[c,al]=TINTE[S.bloque]||TINTE.manana;let alpha=al;const cat=S.tiempo?.categoria;
+  if(alpha>0){g.fillStyle=`rgba(${c},${alpha})`;g.fillRect(0,0,W,H)}
+  if(cat==='nubes'||cat==='lluvia'||cat==='tormenta'){g.fillStyle='rgba(120,130,150,.12)';g.fillRect(0,0,W,H)}
+  if(cat==='niebla'){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,0,W,H)}
+  if(alpha>.3&&!S.apagon){g.save();g.globalCompositeOperation='lighter';for(const l of Object.values(S.L)){const[dx,dy]=l.puerta,x=dx*T+8,y=dy*T+8,gr=g.createRadialGradient(x,y,0,x,y,22);gr.addColorStop(0,'rgba(255,200,110,.35)');gr.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gr;g.fillRect(x-22,y-22,44,44)}g.restore()}
+  if(cat==='lluvia'||cat==='tormenta'){g.strokeStyle='rgba(200,225,255,.5)';g.lineWidth=1;g.beginPath();for(let i=0;i<120;i++){const x=(i*73+t*240)%W,y=(i*131+t*480)%H;g.moveTo(x,y);g.lineTo(x-2,y+7)}g.stroke()}
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- etiquetas ---------------- */
+function pintarEtiquetas(){
+  const cuenta={};if(S.pos)Object.values(S.pos.agentes).forEach(a=>{if(a.accion!=='duerme')cuenta[a.lugar]=(cuenta[a.lugar]||0)+1});
+  const LAB={mercado:'Plaza',campanario:'Santa María',casa_ferran:'Casa Ferrán',ateneo:'Ateneo',cafe:'Café',juderia:'Judería',puente:'Puente',concordia:'Concordia',casino:'Casino',teatro:'Teatro',estacion:'Estación',sanatorio:'Sanatorio',cementerio:'Cementerio',santuario:'La Piedad',sanmiguel:'San Miguel',registro:'Registro',casa_gabriel:'Librería',casa_tomas:'Taller'};
+  const menor=l=>['casa','masia','taller','libreria','oficina'].includes(l.tipo);
+  $('#labs').innerHTML=Object.values(S.L).filter(l=>l.id!=='registro'&&(!menor(l)||cuenta[l.id])).map(l=>{
+    const top=l.id==='campanario'?l.y-2.6:l.id==='sanmiguel'?l.y+.6:l.y;
+    const txt=LAB[l.id]||(l.dueno?(S.P[l.dueno]?.nombre.split(' ')[0]||l.corto):l.corto);
+    return `<div class="lab" data-l="${esc(l.id)}" style="left:${(l.x+l.w/2)/COLS*100}%;top:${Math.max(1.4,top)/ROWS*100}%">${esc(txt)}${cuenta[l.id]?`<i>${cuenta[l.id]}</i>`:''}</div>`}).join('');
+}
+/* ---------------- diálogo ---------------- */
+let DQ=[],DI=0,shown=0,hold=0;
+function escenaDeBloque(d,b){
+  const q=[];const evs=S.porT[clave(d,b)]||[];
+  for(const e of evs){
+    if(e.tipo==='conversacion'){const presentes=[...e.quienes,...(e.secundario?[e.secundario]:[])];e.lineas.forEach((l,i)=>q.push({quien:l.quien,texto:l.texto,meta:`${corto(e.lugar)} · conversación ${i+1}/${e.lineas.length}`,hablan:presentes}))}
+    if(e.tipo==='tertulia'&&e.lineas)e.lineas.forEach((l,i)=>q.push({quien:l.quien,texto:l.texto,meta:`Tertulia del Ateneo · ${i+1}/${e.lineas.length}`,hablan:e.asistentes}));
+    if(e.tipo==='nota')q.push({quien:e.quien,texto:e.texto,meta:`Cuaderno · ${corto(e.lugar)}`,hablan:[e.quien]});
+    if(e.tipo==='obra')q.push({quien:e.quien,texto:`«${e.titulo}» — ${e.texto}`,meta:'Su obra',hablan:[e.quien]});
+    if(e.tipo==='archivo'&&e.notas?.length)q.push({quien:e.quien,texto:e.notas.map(n=>`${n.sig}: ${n.nota}`).join('  ·  '),meta:'Notas de archivo, Ateneo',hablan:[e.quien]});
+    if(e.tipo==='anomalia')q.push({quien:null,texto:e.descripcion,meta:`Algo ocurre en ${corto(e.lugar)}`,hablan:e.presentes});
+    if(e.tipo==='sueno'&&e.texto)q.push({quien:e.quien,texto:e.texto,meta:'Sueño',hablan:[]});
+  }
+  return q;
+}
+function ponerEscena(d,b){DQ=escenaDeBloque(d,b);DI=0;shown=0;hold=0;
+  if(!DQ.length){$('#dP').src=retrato('remei');$('#dN').textContent=`${NB[b]} en Suer`;$('#dM').textContent=hecho(d,b)?'Sin conversaciones en este bloque':'Este bloque todavía no ha ocurrido';$('#dT').textContent=hecho(d,b)?'La ciudad sigue a lo suyo. Mira la crónica para ver qué ha hecho cada uno.':'Vuelve más tarde.';S.hablando=[];return}
+  pintarLinea(true)}
+function pintarLinea(full){const L=DQ[DI];if(!L)return;
+  if(full){$('#dP').src=L.quien?retrato(L.quien):retrato('pep');$('#dN').textContent=L.quien?nombre(L.quien):'Suer';$('#dM').textContent=L.meta;S.hablando=L.hablan||[]}
+  $('#dT').textContent=L.texto.slice(0,Math.floor(shown));if(shown>=L.texto.length){const n=document.createElement('span');n.className='nx';n.textContent='▼';$('#dT').appendChild(n)}}
+function sigLinea(dir=1){if(!DQ.length)return;DI=Math.max(0,Math.min(DQ.length-1,DI+dir));shown=0;hold=0;pintarLinea(true)}
+$('#dlg').addEventListener('click',e=>{if(e.target.closest('button'))return;const L=DQ[DI];if(!L)return;if(shown<L.texto.length){shown=L.texto.length;pintarLinea()}else sigLinea(1)});
+$('#dNext').onclick=()=>sigLinea(1);$('#dPrev').onclick=()=>sigLinea(-1);
+$('#dSkip').onclick=()=>{let i=DI;const m=(DQ[i]||{}).meta?.split(' · ')[0];while(i<DQ.length-1&&(DQ[i].meta||'').startsWith(m))i++;DI=i;shown=0;pintarLinea(true)};
+let ult=performance.now();
+function tick(now){const dt=Math.min(.1,(now-ult)/1000);ult=now;const L=DQ[DI];if(L){if(shown<L.texto.length){const b=Math.floor(shown);shown=Math.min(L.texto.length,shown+dt*40);if(Math.floor(shown)!==b)pintarLinea()}else{hold+=dt;if(hold>2.5+L.texto.length*.035&&DI<DQ.length-1)sigLinea(1)}}requestAnimationFrame(tick)}
+
+/* ---------------- crónica ---------------- */
+const FILTROS=[['todo','Todo'],['conv','Conversaciones'],['viaje','Paseos'],['arch','Archivo'],['tert','Tertulias'],['sue','Diarios y sueños'],['mundo','Ciudad']];
+function cat(e){return{conversacion:'conv',movimiento:'viaje',accion:'viaje',archivo:'arch',tertulia:'tert',diario:'sue',sueno:'sue',nota:'conv',obra:'conv',anomalia:'mundo',evento:'mundo',correspondencia:'tert',noticias:'mundo',arbitro:'mundo',susurro:'sue',susurro_decision:'sue',conviccion:'sue'}[e.tipo]}
+function quienes(e){return e.quienes||e.asistentes||e.presentes||(e.quien?[e.quien]:[])}
+const chip=id=>`<img class="mini" src="${retrato(id)}" alt="">`;
+function htmlEvento(e){
+  const ts=`<span>${esc(e.hora)}</span> <span>D${e.dia}</span>`;const q=quienes(e);
+  const cabeza=(tag,cls,txt)=>`<div class="cab">${ts}<span class="tag ${cls}">${tag}</span>${q.filter(i=>S.P[i]||S.SEC[i]).slice(0,5).map(chip).join('')}${txt||''}</div>`;
+  switch(e.tipo){
+    case'conversacion':return`<div class="ev">${cabeza('CONVERSACIÓN','conv',' '+esc(corto(e.lugar)))}<p><b>${esc(q.map(nombre).join(', '))}${e.secundario?' y '+esc(nombre(e.secundario)):''}</b>: ${esc(e.resumen)}</p><details><summary>Leer la conversación</summary>${e.lineas.map(l=>`<p class="lin"><span class="quien">${esc(nombre(l.quien))}</span>: ${esc(l.texto)}${l.conjetura?' <span class="tag ano">conjetura</span>':''}</p>`).join('')}</details></div>`;
+    case'tertulia':return`<div class="ev">${cabeza('TERTULIA','tert')}<p><b>${esc(e.cuestion||'')}</b></p><p>${esc(e.nota||'')}</p>${e.lineas?`<details><summary>Leer la tertulia</summary>${e.lineas.map(l=>`<p class="lin"><span class="quien">${esc(nombre(l.quien))}</span>: ${esc(l.texto)}</p>`).join('')}</details>`:''}</div>`;
+    case'nota':return`<div class="ev">${cabeza('CUADERNO','',' '+esc(corto(e.lugar)))}<p><span class="quien">${esc(nombre(e.quien))}</span>: <i>${esc(e.texto)}</i></p></div>`;
+    case'obra':return`<div class="ev">${cabeza('OBRA','')}<p><span class="quien">${esc(nombre(e.quien))}</span> · «${esc(e.titulo)}»: <i>${esc(e.texto)}</i></p></div>`;
+    case'archivo':return`<div class="ev">${cabeza('ARCHIVO','arch')}<p><span class="quien">${esc(nombre(e.quien))}</span> consulta «${esc(e.consulta||'')}» y lee ${esc((e.leidos||[]).join(', ')||'nada')}.</p>${(e.notas||[]).map(n=>`<p class="lin"><b>${esc(n.sig)}</b> ${esc(S.DOC[n.sig]?.titulo||'')}: ${esc(n.nota)}</p>`).join('')}${e.pregunta?`<p class="lin"><i>Se queda con: ${esc(e.pregunta)}</i></p>`:''}${e.remei?`<p class="lin">Remei: ${esc(e.remei)}</p>`:''}</div>`;
+    case'movimiento':return`<div class="ev">${cabeza('PASEO','')}<p>${esc(nombre(e.quien))} va de ${esc(corto(e.de))} a ${esc(corto(e.a))}.</p></div>`;
+    case'accion':return e.pensamiento?`<div class="ev">${cabeza('PIENSA','')}<p><span class="quien">${esc(nombre(e.quien))}</span>: «${esc(e.pensamiento)}»</p></div>`:'';
+    case'diario':return`<div class="ev">${cabeza('DIARIO','sue')}<details><summary>${esc(nombre(e.quien))} escribe su diario</summary><p class="texto">${esc(e.texto)}</p></details></div>`;
+    case'sueno':return e.texto?`<div class="ev">${cabeza('SUEÑO','sue')}<p><span class="quien">${esc(nombre(e.quien))}</span> sueña: <i>${esc(e.texto)}</i>${e.susurro?' <span class="tag sue">con susurro</span>':''}</p></div>`:'';
+    case'susurro':return`<div class="ev">${cabeza('SUSURRO','sue')}<p>Alguien susurra a ${esc(nombre(e.quien))}: «${esc(e.texto)}»</p></div>`;
+    case'susurro_decision':return`<div class="ev">${cabeza('AL DESPERTAR','sue')}<p>${esc(nombre(e.quien))} decide ${esc(e.decision)} la frase «${esc(e.susurro)}».</p></div>`;
+    case'conviccion':return`<div class="ev">${cabeza('CONVICCIÓN','sue')}<p>${esc(nombre(e.quien))} · ${esc(e.cambio)}: «${esc(e.texto)}». ${esc(e.motivo||'')}</p></div>`;
+    case'anomalia':return`<div class="ev">${cabeza('ALGO OCURRE','ano',' '+esc(corto(e.lugar)))}<p>${esc(e.descripcion)}</p>${Object.entries(e.percepciones||{}).map(([k,v])=>`<p class="lin"><span class="quien">${esc(nombre(k))}</span>: ${esc(v)}</p>`).join('')}</div>`;
+    case'evento':return`<div class="ev">${cabeza(e.aleatorio?'SUCESO':'EVENTO','ano')}<p><b>${esc(e.titulo)}</b> ${esc(e.texto)}</p></div>`;
+    case'correspondencia':{const c=e.correspondencia||e;return`<div class="ev">${cabeza('MAPA SECRETO','tert')}<p>${esc(nombre(c.propone))} propone: «${esc(c.afirma)}» (${esc((c.lugares||[]).map(corto).join(' ↔ '))})</p></div>`}
+    case'arbitro':return`<div class="ev">${cabeza('ÁRBITRO','')}<p>${esc(e.quien?nombre(e.quien)+': ':'')}${esc(e.texto)}</p></div>`;
+    default:return'';
+  }
+}
+function pintarCronica(){
+  const lim=idx(S.dia,S.bloque);const q=S.q.toLowerCase();
+  const evs=S.ev.filter(e=>idx(e.dia,e.bloque)<=lim&&cat(e)&&(S.filtro==='todo'||cat(e)===S.filtro)&&(!S.persona||quienes(e).includes(S.persona))).reverse();
+  const html=[];for(const e of evs){if(html.length>220)break;const h=htmlEvento(e);if(!h)continue;if(q&&!h.toLowerCase().includes(q))continue;html.push(h)}
+  $('#lista').innerHTML=html.join('')||'<p class="vacio">Todavía no hay nada que contar.</p>';
+}
+$('#filtros').innerHTML=FILTROS.map(([k,v])=>`<button class="chip${k==='todo'?' on':''}" data-f="${k}">${v}</button>`).join('');
+$('#filtros').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;S.filtro=b.dataset.f;document.querySelectorAll('#filtros .chip').forEach(x=>x.classList.toggle('on',x===b));pintarCronica()};
+$('#buscar').oninput=e=>{S.q=e.target.value;pintarCronica()};
+$('#selPersona').onchange=e=>{S.persona=e.target.value;pintarCronica()};
+
+/* ---------------- paneles ---------------- */
+const COLB={energia:'#1f9e7a',animo:'#e7a92f',inquietud:'#e9708f',apertura:'#2b62b8',soledad:'#8a4fc2'};
+const NOMB={energia:'Energía',animo:'Ánimo',inquietud:'Inquietud',apertura:'Apertura',soledad:'Soledad'};
+function pintarHabitantes(){
+  const pos=S.pos?.agentes||{};
+  $('#habitantes').innerHTML=Object.values(S.P).map(p=>{const a=pos[p.id]||{};const est=a.estado||p.estado;const acc=a.accion==='duerme'?'Duerme':a.accion?({trabajar:'Trabajando',tertulia:'En la tertulia',archivo:'En el archivo',contemplar:'Contemplando',caminar:'Paseando',buscar:'Buscando a alguien',visitar:'De visita',obra:'En su obra',retirarse:'Retirado',excursion:'De excursión',faltar:'Falta al trabajo'}[a.accion]||a.accion):'En casa';
+    return`<div class="hab" data-p="${p.id}"><img src="${retrato(p.id)}" alt=""><div><b>${esc(p.nombre)}</b><div class="of">${esc(p.apodo)} · ${esc(p.oficio)}</div><div class="donde">${esc(acc)} · ${esc(corto(a.lugar||p.casa))}</div><div class="barras">${['energia','animo','inquietud','apertura'].map(k=>`<div class="bar">${NOMB[k]}<span class="t"><i style="width:${(est[k]||0)*10}%;background:${COLB[k]}"></i></span></div>`).join('')}</div></div></div>`}).join('');
+}
+$('#habitantes').onclick=e=>{const h=e.target.closest('[data-p]');if(h)abrirFicha(h.dataset.p)};
+function pintarNoticias(){
+  const ev=(S.porT[clave(S.dia,'alba')]||[]).find(e=>e.tipo==='noticias');
+  $('#dTit').textContent=`Suer Digital · Día ${S.dia}`;
+  $('#noticias').innerHTML=ev?ev.noticias.map(n=>`<div class="card"><div class="sec">${esc((n.seccion||'Ciudad').toUpperCase())}</div><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`).join(''):'<p class="vacio" style="text-align:center">El diario de este día todavía no ha salido.</p>';
+}
+function pintarAgenda(){
+  const evs=(S.CAL?.eventos||[]).filter(e=>e.dia===S.dia);const ahora=idx(S.dia,S.bloque);
+  $('#agenda').innerHTML=evs.length?evs.map(e=>{const i=idx(e.dia,e.bloque);const cls=i<ahora?'ya':i===ahora?'ahora':'';return`<div class="it ${cls}"><div class="hora">${HB[e.bloque]}<br>${esc(corto(e.lugar))}</div><div><b>${esc(e.titulo)}</b> ${cls==='ya'?'<span class="tag">TERMINADO</span>':cls==='ahora'?'<span class="tag ano">EN MARCHA</span>':''}<div>${esc(e.texto)}</div></div></div>`}).join(''):'<p class="vacio">Hoy no hay nada programado. La ciudad decide sola.</p>';
+}
+function pintarMapaSecreto(){
+  const cs=(S.E?.correspondencias||[]).filter(c=>idx(c.dia,c.bloque)<=idx(S.dia,S.bloque));
+  $('#mapaSecreto').innerHTML=cs.length?cs.slice().reverse().map(c=>`<div class="corr"><b>${esc(c.afirma)}</b><br><small>${esc(c.lugares.map(corto).join(' ↔ '))} · propuesta por ${esc(nombre(c.propone))}, día ${c.dia}</small>${c.apoyo?`<div style="font-size:14px">Se apoya en: ${esc(c.apoyo)}</div>`:''}${Object.keys(c.adhesiones||{}).length?`<div style="font-size:14px">${Object.entries(c.adhesiones).map(([k,v])=>`${esc(nombre(k))}: ${esc(v)}`).join(' · ')}</div>`:''}</div>`).join(''):'<p class="vacio">Nadie ha propuesto todavía una correspondencia.</p>';
+}
+function pintarLibro(){
+  const ts=S.ev.filter(e=>e.tipo==='tertulia'&&idx(e.dia,e.bloque)<=idx(S.dia,S.bloque)).reverse();
+  $('#libro').innerHTML=ts.length?ts.map(e=>`<div class="ent"><h3>Día ${e.dia} · ${esc(e.cuestion||'')}</h3>${e.vacia?`<p>${esc(e.nota)}</p>`:`<p style="font-size:14px;color:var(--suave)">Asisten: ${esc(e.asistentes.map(nombre).join(', '))}. Objetor: ${esc(nombre(e.objetor))}. Escribano: ${esc(nombre(e.escribano))}.</p><p>${esc(e.nota)}</p>${Object.keys(e.valoraciones||{}).length?`<p style="font-size:14px">${Object.entries(e.valoraciones).map(([k,v])=>`<b>${esc(nombre(k))}</b>: ${esc(v)}`).join('<br>')}</p>`:''}${(e.desacuerdos||[]).length?`<p><b>Queda abierto:</b> ${esc(e.desacuerdos.join(' · '))}</p>`:''}${e.cuestion_manana?`<p style="font-size:14px">Cuestión para mañana: <i>${esc(e.cuestion_manana)}</i></p>`:''}`}</div>`).join(''):'<p class="vacio" style="text-align:center">Todavía no se ha celebrado ninguna tertulia.</p>';
+}
+function pintarTira(){
+  const lim=idx(S.dia,S.bloque);const evs=S.ev.filter(e=>idx(e.dia,e.bloque)<=lim);
+  $('#sConv').textContent=evs.filter(e=>e.tipo==='conversacion').length;
+  $('#sPas').textContent=evs.filter(e=>e.tipo==='movimiento').length;
+  $('#sDoc').textContent=evs.filter(e=>e.tipo==='archivo').reduce((s,e)=>s+(e.leidos||[]).length,0);
+  const vis={};evs.filter(e=>e.tipo==='movimiento').forEach(e=>{if(S.L[e.a]&&!['casa','masia','taller','libreria','oficina'].includes(S.L[e.a].tipo))vis[e.a]=(vis[e.a]||0)+1});
+  const top=Object.entries(vis).sort((a,b)=>b[1]-a[1])[0];$('#sLug').textContent=top?`${corto(top[0])} · ${top[1]}`:'–';
+  const bl=(S.porT[clave(S.dia,S.bloque)]||[]).find(e=>e.tipo==='bloque')||[...evs].reverse().find(e=>e.tipo==='bloque');
+  const t=bl?.tiempo;S.tiempo=t;
+  if(t){$('#tTemp').textContent=`${t.temp} °C`;$('#tDesc').textContent=t.descripcion;$('#tMas').textContent=`Sensación ${t.sensacion} °C · viento ${t.viento} km/h${bl.luna?' · '+bl.luna:''}`;$('#tIco').textContent={sol:'☀',nubes:'☁',lluvia:'☂',niebla:'≋',tormenta:'⚡',viento:'≈',nieve:'❄'}[t.categoria]||'☁'}
+  const coste=S.E?.coste?.usd;$('#coste').textContent=coste!=null?`Gasto de la API hasta ahora: ${coste.toFixed(2)} $`:'';
+}
+function pintarMomento(){
+  const inicio=S.E?.inicio;let ds='';if(inicio){const f=new Date(inicio+'T12:00:00');f.setDate(f.getDate()+S.dia-1);ds=DS[(f.getDay()+6)%7]+' '+f.getDate()}
+  $('#momento').textContent=`Día ${S.dia} · ${NB[S.bloque]}`;
+  const u=ultimoHecho();
+  if(!u){$('#momento2').textContent=inicio?`La semana empieza el ${inicio} a las 07:00`:'La simulación todavía no ha empezado';}
+  else $('#momento2').textContent=`${ds} · ${HB[S.bloque]}${S.E?.ensayo?' · ENSAYO':''}`;
+  $('#live').textContent=S.live?'● EN DIRECTO':'⟲ REPETICIÓN';$('#live').classList.toggle('rep',!S.live);
+  $('#cronEnDirecto').style.display=S.live?'':'none';
+}
+function pintarSelectores(){
+  $('#dias').innerHTML=Array.from({length:7},(_,i)=>i+1).map(d=>`<button class="btn dia${d===S.dia?' on':''}" data-d="${d}" ${hecho(d,'alba')?'':'disabled'}>${d}</button>`).join('');
+  $('#bloques').innerHTML=ORD.map(b=>`<button class="btn${b===S.bloque?' on':''}" data-b="${b}" ${hecho(S.dia,b)?'':'disabled'}>${NB[b]}</button>`).join('');
+}
+$('#dias').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;S.live=false;S.dia=+b.dataset.d;S.bloque=ORD.filter(x=>hecho(S.dia,x)).pop()||'alba';ir(true)};
+$('#bloques').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;S.live=false;S.bloque=b.dataset.b;ir(true)};
+$('#bDirecto').onclick=()=>{S.live=true;const u=ultimoHecho();if(u){S.dia=u[0];S.bloque=u[1]}ir(true)};
+function ir(animar){colocar(S.dia,S.bloque,animar);S.apagon=(S.porT[clave(S.dia,S.bloque)]||[]).some(e=>e.id==='apagon');pintarSelectores();pintarMomento();pintarTira();pintarEtiquetas();pintarHabitantes();pintarCronica();pintarNoticias();pintarAgenda();pintarMapaSecreto();pintarLibro();ponerEscena(S.dia,S.bloque)}
+
+/* ---------------- ficha ---------------- */
+function abrirFicha(id){
+  const p=S.P[id];const a=S.E?.agentes?.[id];const lim=idx(S.dia,S.bloque);
+  const diarios=S.ev.filter(e=>e.tipo==='diario'&&e.quien===id&&idx(e.dia,e.bloque)<=lim);
+  const suenos=S.ev.filter(e=>e.tipo==='sueno'&&e.quien===id&&e.texto&&idx(e.dia,e.bloque)<=lim);
+  const arch=S.ev.filter(e=>e.tipo==='archivo'&&e.quien===id&&idx(e.dia,e.bloque)<=lim);
+  const conv=(a?.convicciones||p.convicciones.map(t=>({texto:t,historial:[]})));
+  const rel=a?.relaciones||{};
+  const tabs={vida:`<p><b>${esc(p.frase)}</b></p><p>${esc(p.vida)}</p><p><b>Linaje:</b> ${esc(p.linaje)} · <b>Formación:</b> ${esc(p.formacion.join('; '))}</p><p><b>Rutina:</b> ${esc(p.rutina)}</p><p><b>Su manera de mirar:</b> ${esc(p.practica)}</p><p><b>Dudas:</b> ${esc(p.dudas.join(' '))}</p><p><b>Voz:</b> ${esc(p.voz)}</p>`,
+    diario:diarios.length?diarios.reverse().map(e=>`<h3>Día ${e.dia}</h3><p class="texto">${esc(e.texto)}</p>`).join(''):'<p class="vacio">Todavía no ha escrito nada.</p>',
+    suenos:suenos.length?suenos.reverse().map(e=>`<h3>Noche del día ${e.dia}${e.susurro?' · con susurro':''}</h3><p class="texto"><i>${esc(e.texto)}</i></p>`).join(''):'<p class="vacio">Ningún sueño todavía.</p>',
+    archivo:arch.length?arch.reverse().map(e=>(e.notas||[]).map(n=>`<details><summary>${esc(n.sig)} · ${esc(S.DOC[n.sig]?.titulo||'')} (día ${e.dia})</summary><p><i>Su nota:</i> ${esc(n.nota)}</p><p class="texto" style="font-size:14px;background:#fff;padding:10px;border-radius:10px">${esc(S.DOC[n.sig]?.texto||'')}</p></details>`).join('')).join(''):'<p class="vacio">No ha pisado el archivo.</p>',
+    relaciones:Object.keys(rel).length?Object.entries(rel).map(([k,v])=>`<p><b>${esc(nombre(k))}</b>: ${esc(v.hecho||'')} ${v.opinion?`<br><i>Lo que piensa ahora: ${esc(v.opinion)}</i>`:''}</p>`).join(''):'<p class="vacio">Todavía no ha tratado a nadie.</p>',
+    convicciones:conv.map(c=>`<p>${c.abandonada?'<s>':''}${esc(c.texto)}${c.abandonada?'</s>':''}${(c.historial||[]).map(h=>`<br><small>Día ${h.dia}: ${esc(h.cambio)} — ${esc(h.motivo)}</small>`).join('')}</p>`).join('')};
+  const nombres={vida:'Su vida',diario:'Diario',suenos:'Sueños',archivo:'Cuaderno de archivo',relaciones:'Relaciones',convicciones:'Convicciones'};
+  $('#fichaCaja').innerHTML=`<button class="btn cerrar" data-cierra="mFicha">Cerrar</button><div class="ficha-top"><img src="${retrato(id)}" alt=""><div><h2>${esc(p.nombre)}</h2><div style="font:700 14px 'Pixelify Sans';color:var(--ocre)">${esc(p.apodo)} · ${esc(p.oficio)} · ${p.edad} años</div><div class="barras" style="max-width:420px">${Object.keys(NOMB).map(k=>`<div class="bar">${NOMB[k]}<span class="t"><i style="width:${((a?.estado||p.estado)[k]||0)*10}%;background:${COLB[k]}"></i></span></div>`).join('')}</div></div></div><div class="tabs">${Object.keys(tabs).map((k,i)=>`<button class="chip${i?'':' on'}" data-tab="${k}">${nombres[k]}</button>`).join('')}</div><div id="tabCont">${tabs.vida}</div>`;
+  $('#fichaCaja').querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('#fichaCaja').querySelectorAll('.tabs .chip').forEach(x=>x.classList.toggle('on',x===b));$('#tabCont').innerHTML=tabs[b.dataset.tab]};
+  $('#mFicha').classList.add('on');
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cierra]');if(c)$('#'+c.dataset.cierra).classList.remove('on');if(e.target.classList.contains('modal'))e.target.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))});
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*COLS,y=(e.clientY-b.top)/b.height*ROWS;let hit=null,bd=1;for(const[id,a]of Object.entries(actores)){const d=Math.hypot(a.fx+.5-x,a.fy+.4-y);if(d<bd&&S.P[id]){bd=d;hit=id}}if(hit)abrirFicha(hit)});
+
+/* ---------------- susurros ---------------- */
+function repoGitHub(){const h=location.hostname;if(!h.endsWith('github.io'))return null;const u=h.split('.')[0];const r=location.pathname.split('/').filter(Boolean)[0]||(u+'.github.io');return`https://github.com/${u}/${r}`}
+function pintarBanner(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'}));const h=now.getHours();const abierta=h>=22||h<6;
+  const b=$('#banner');b.classList.toggle('abierta',abierta);
+  b.innerHTML=abierta?`<p><b>Ventana de susurros abierta</b> · los habitantes duermen: es el momento de susurrarles al oído. Al despertar decidirán si te hacen caso.</p><button class="btn claro" id="bSus">Susurrar →</button>`:`<p><b>Ventana de susurros</b> · se abre cada noche de 22:00 a 06:00 (hora de Madrid). Tu frase entrará en el sueño de un habitante.</p><button class="btn" id="bSus">Preparar un susurro</button>`;
+  $('#bSus').onclick=()=>{$('#mSus').classList.add('on');actualizarSus()};
+}
+$('#susQuien').innerHTML='';
+function actualizarSus(){const quien=$('#susQuien').value;const t=$('#susTexto').value.trim();const repo=repoGitHub();const p=S.P[quien];
+  const url=repo?`${repo}/issues/new?title=${encodeURIComponent('Susurro para '+(p?p.nombre:''))}&body=${encodeURIComponent(t)}`:'#';
+  const a=$('#susEnviar');a.href=url;a.style.pointerEvents=t&&repo?'':'none';a.style.opacity=t&&repo?1:.4;a.textContent=repo?'Enviar el susurro en GitHub':'Disponible cuando la web esté publicada en GitHub';}
+$('#susTexto').oninput=actualizarSus;$('#susQuien').onchange=actualizarSus;
+
+/* ---------------- arranque ---------------- */
+async function refrescar(){
+  const antes=S.hechos.length;await cargarRegistro();
+  if(S.hechos.length!==antes&&S.live){const u=ultimoHecho();if(u){S.dia=u[0];S.bloque=u[1]}ir(true)}
+  pintarBanner();
+}
+(async()=>{
+  await cargarMundo();construirPlano();pintarBase();
+  $('#selPersona').innerHTML='<option value="">Todos los habitantes</option>'+Object.values(S.P).map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+  $('#susQuien').innerHTML=Object.values(S.P).map(p=>`<option value="${p.id}">${esc(p.nombre)}, ${esc(p.apodo)}</option>`).join('');
+  await cargarRegistro();
+  const u=ultimoHecho();if(u){S.dia=u[0];S.bloque=u[1]}
+  ir(false);pintarBanner();
+  requestAnimationFrame(frame);requestAnimationFrame(tick);
+  setInterval(refrescar,60000);
+})();
+}
+</script>
+</body>
+</html>
