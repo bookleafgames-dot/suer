@@ -117,12 +117,12 @@ class Sim:
                 ayer += f"- Se ha visto por Suer a {n['nombre']}, {n['papel']}. {n.get('motivo', '')}\n"
         try:
             sis, usu = prompts.noticias(M, E, ctx, eventos_dia, ayer)
-            r = llamar("rapido", sis, usu, "noticias", 900, pista={"eventos": eventos_dia})
+            r = llamar("rapido", sis, usu, "noticias", 1600, pista={"eventos": eventos_dia})
             items = [n for n in r.get("noticias", []) if n.get("titulo")][:4]
         except Exception as e:
             items = [{"seccion": "Ciudad", "titulo": x.split(":")[0], "texto": x} for x in eventos_dia] or \
                     [{"seccion": "Ciudad", "titulo": "Un día tranquilo en Suer", "texto": "Sin novedades en la ciudad."}]
-            self.log(dia, "alba", "aviso", texto=f"Noticias por defecto ({type(e).__name__})")
+            self.log(dia, "alba", "aviso", texto=f"Noticias por defecto ({type(e).__name__}: {str(e)[:120]})")
         E["noticias"][str(dia)] = items
         ctx["noticias"] = items
         self.log(dia, "alba", "noticias", noticias=items)
@@ -172,7 +172,7 @@ class Sim:
     def _decidir_uno(self, pid, ctx):
         sis, usu = prompts.decision(self.M, self.E, pid, ctx)
         abiertos = [l for l in self.M.lugares if self.M.accesible(l, pid, ctx["weekday"], ctx["bloque"], self.E["flags"])[0]]
-        return llamar("rapido", sis, usu, "decision", 500,
+        return llamar("rapido", sis, usu, "decision", 700,
                       pista={"pid": pid, "abiertos": abiertos, "bloque": ctx["bloque"], "personajes": list(self.M.personajes),
                              "obligacion": ctx["obligaciones"].get(pid), "archivo": ctx["archivo_abierto"]})
 
@@ -372,10 +372,10 @@ class Sim:
             detalle = self.rng.choice(l["detalles"])
         try:
             sis, usu = prompts.contemplacion(M, E, pid, lugar, detalle, ctx)
-            r = llamar("literario", sis, usu, "contemplacion", 600, pista={"pid": pid, "lugar": lugar, "detalle": detalle})
+            r = llamar("literario", sis, usu, "contemplacion", 900, pista={"pid": pid, "lugar": lugar, "detalle": detalle})
             nota = str(r.get("nota", ""))[:1200]
         except Exception as e:
-            self.log(dia, bloque, "aviso", quien=pid, texto=f"Nota no generada ({type(e).__name__})")
+            self.log(dia, bloque, "aviso", quien=pid, texto=f"Nota no generada ({type(e).__name__}: {str(e)[:120]})")
             return
         a["estado"]["inquietud"] = _clamp(a["estado"]["inquietud"] + _clamp(r.get("inquietud", 0), -1, 2))
         E["lugares"][lugar]["carga"] += 2
@@ -386,9 +386,9 @@ class Sim:
         M, E = self.M, self.E
         try:
             sis, usu = prompts.obra(M, E, pid, ctx)
-            r = llamar("literario", sis, usu, "obra", 500, pista={"pid": pid})
+            r = llamar("literario", sis, usu, "obra", 900, pista={"pid": pid})
         except Exception as e:
-            self.log(dia, bloque, "aviso", quien=pid, texto=f"Obra no generada ({type(e).__name__})")
+            self.log(dia, bloque, "aviso", quien=pid, texto=f"Obra no generada ({type(e).__name__}: {str(e)[:120]})")
             return
         self.log(dia, bloque, "obra", quien=pid, lugar=E["agentes"][pid]["lugar"], titulo=r.get("titulo", ""), texto=str(r.get("texto", ""))[:900])
         self.hoy(pid, f"Trabajas en tu obra: «{r.get('titulo', '')}».", ctx)
@@ -419,7 +419,7 @@ class Sim:
             return
         try:
             sis, usu = prompts.archivo(M, E, pid, leer, fichas, remei, ctx, consulta)
-            r = llamar("literario", sis, usu, "archivo", 1100, pista={"pid": pid, "sigs": [d["sig"] for d in leer]})
+            r = llamar("literario", sis, usu, "archivo", 1600, pista={"pid": pid, "sigs": [d["sig"] for d in leer]})
         except Exception as e:
             self.log(dia, bloque, "aviso", quien=pid, texto=f"Lectura no generada ({type(e).__name__})")
             return
@@ -512,7 +512,7 @@ class Sim:
 
     # Cada intervención la decide quien habla, con su memoria y nada más.
     def _hablar(self, sis, usu, tipo, quien, pista):
-        r = llamar("literario", sis, usu, tipo, 500, pista=pista)
+        r = llamar("literario", sis, usu, tipo, 700, pista=pista)
         texto = str(r.get("texto") or "").strip()
         gesto = str(r.get("gesto") or "").strip()
         if gesto.lower() in ("null", "none", "ninguno", "-"):
@@ -612,7 +612,7 @@ class Sim:
 
         def pensar(pid):
             sis, usu = prompts.tras_conversacion(M, E, pid, hablantes, lugar, lineas)
-            return llamar("literario", sis, usu, "conversacion", 600, pista={"pid": pid, "otros": [x for x in hablantes if x != pid], "tras": True})
+            return llamar("literario", sis, usu, "conversacion", 900, pista={"pid": pid, "otros": [x for x in hablantes if x != pid], "tras": True})
         with cf.ThreadPoolExecutor(max_workers=3) as ex:
             futuros = {ex.submit(pensar, pid): pid for pid in ids}
             reflexiones = {}
@@ -780,7 +780,7 @@ class Sim:
         # 5. cada uno, por su cuenta, valora el resumen y lo que ha oído
         def valorar(pid):
             sis, usu = prompts.valoracion(M, E, pid, asistentes, lineas, nota, escribano)
-            return llamar("literario", sis, usu, "tertulia", 700,
+            return llamar("literario", sis, usu, "tertulia", 1000,
                           pista={"pid": pid, "valoracion": True, "correspondencias": [c["id"] for c in E["correspondencias"]],
                                  "otros": [x for x in asistentes if x != pid]})
         vals = {}
@@ -833,7 +833,7 @@ class Sim:
                 continue
             try:
                 sis, usu = prompts.anomalia(M, E, lugar, presentes, rep, ctx)
-                r = llamar("literario", sis, usu, "anomalia", 900, pista={"ids": presentes, "rep": rep})
+                r = llamar("literario", sis, usu, "anomalia", 1300, pista={"ids": presentes, "rep": rep})
             except Exception:
                 return
             E["anomalias"] += 1
@@ -851,7 +851,7 @@ class Sim:
     # ------------------------------------------------------------------ noche
     def _noche_uno(self, pid, ctx):
         sis, usu = prompts.noche(self.M, self.E, pid, ctx)
-        return llamar("literario", sis, usu, "noche", 2000, pista={"pid": pid, "personajes": list(self.M.personajes)})
+        return llamar("literario", sis, usu, "noche", 2800, pista={"pid": pid, "personajes": list(self.M.personajes)})
 
     def fase_nocturna(self, dia, ctx):
         M, E = self.M, self.E
@@ -946,7 +946,7 @@ class Sim:
         previas = [v["titulo"] for v in log_v]
         try:
             sis, usu = prompts.vision(M, E, pid, lugar, ctx, previas)
-            r = llamar("literario", sis, usu, "vision", 1000, pista={"pid": pid})
+            r = llamar("literario", sis, usu, "vision", 1400, pista={"pid": pid})
         except Exception as e:
             self.log(dia, bloque, "aviso", quien=pid, texto=f"Visión no generada ({type(e).__name__})")
             return
@@ -994,7 +994,7 @@ class Sim:
         publicos = [l["id"] for l in M.lugares.values() if l.get("publico") and l["tipo"] not in ("casa", "masia", "montana")]
         try:
             sis, usu = prompts.llegada(M, E, dia, "\n".join(partes[-25:]) or "Un día tranquilo.", publicos)
-            r = llamar("literario", sis, usu, "llegada", 900, pista={})
+            r = llamar("literario", sis, usu, "llegada", 1300, pista={})
         except Exception as e:
             self.log(dia, "sueno", "aviso", texto=f"Sin decisión sobre llegadas ({type(e).__name__})")
             return

@@ -123,6 +123,12 @@ def llamar(nivel, sistema, usuario, tipo, max_tokens=1200, pista=None, crudo=Fal
             r = _post(payload, clave)
             CONTADOR.sumar(modelo, tipo, r.get("usage", {}))
             texto = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
+            if r.get("stop_reason") == "max_tokens" and max_tokens < 8000:
+                # la respuesta se cortó: se repite con más margen en vez de pedir que arregle un JSON a medias
+                max_tokens = min(8000, max_tokens * 2)
+                mensajes = [{"role": "user", "content": usuario}]
+                ultimo_error = "respuesta cortada por longitud"
+                continue
             if crudo:
                 if texto.strip():
                     return {"_texto": texto.strip()}
