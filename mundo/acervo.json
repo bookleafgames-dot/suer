@@ -1,0 +1,1688 @@
+{
+ "fuentes": {
+  "C": "Diccionario de los símbolos (Chevalier y Gheerbrant)",
+  "G": "Diccionario de gnosis y esoterismo occidental (Hanegraaff, dir.)",
+  "U": "Glosario de filosofía y teúrgia platónica (Uždavinys)",
+  "T": "Tradición popular y erudición local"
+ },
+ "nota": "Notas de lectura redactadas para Suer a partir de obras de consulta; no reproducen los textos originales.",
+ "notas": [
+  {
+   "id": "torre",
+   "voz": "Torre",
+   "fuente": "C",
+   "idea": "La torre une la tierra con el cielo: es eje y escalera. También es la soberbia de Babel, y en el tarot, la torre que parte el rayo es lo construido por orgullo que se viene abajo.",
+   "lugares": [
+    "campanario"
+   ],
+   "de": [
+    "tomas"
+   ],
+   "claves": [
+    "torre",
+    "campanario",
+    "babel",
+    "rayo"
+   ]
+  },
+  {
+   "id": "seis",
+   "voz": "Seis",
+   "fuente": "C",
+   "idea": "El seis reúne dos ternarios que se oponen y se equilibran: puede inclinarse a la unión o a la rebeldía. Número de la creación en seis días y del destino puesto a prueba; perfección en potencia, no cumplida.",
+   "lugares": [
+    "campanario",
+    "casa_ferran"
+   ],
+   "de": [
+    "gabriel",
+    "elisenda"
+   ],
+   "claves": [
+    "seis",
+    "hexagonal",
+    "sexta",
+    "cara"
+   ]
+  },
+  {
+   "id": "hexagrama",
+   "voz": "Hexagrama / sello de Salomón",
+   "fuente": "C",
+   "idea": "Dos triángulos cruzados, uno hacia arriba y otro hacia abajo: fuego y agua, lo que sube y lo que baja. Aparece en la India, entre judíos, cristianos y musulmanes; se grababa en amuletos y dinteles como protección.",
+   "lugares": [
+    "juderia",
+    "campanario"
+   ],
+   "de": [
+    "gabriel",
+    "anselm"
+   ],
+   "claves": [
+    "estrella",
+    "sello",
+    "salomon",
+    "seis"
+   ]
+  },
+  {
+   "id": "roseta",
+   "voz": "Rosa de seis pétalos",
+   "fuente": "T",
+   "idea": "La flor de seis pétalos trazada a compás se talló durante siglos en dinteles, cunas, arcones y vigas de toda la costa: un signo solar y de protección de la casa. Nadie que la tallaba sabía explicarla; se hacía porque se había hecho siempre.",
+   "lugares": [
+    "casa_ferran",
+    "juderia"
+   ],
+   "de": [
+    "jordi",
+    "elisenda"
+   ],
+   "claves": [
+    "rosa",
+    "petalos",
+    "seis",
+    "dintel",
+    "compas"
+   ]
+  },
+  {
+   "id": "campana",
+   "voz": "Campana",
+   "fuente": "C",
+   "idea": "El sonido de la campana es llamada y frontera: avisa, convoca, separa el tiempo sagrado del profano. Las campanas se bautizaban y se tocaban contra tormentas y malos espíritus; en muchas tradiciones su tañido es la voz de lo divino.",
+   "lugares": [
+    "campanario",
+    "santuario"
+   ],
+   "de": [
+    "adria",
+    "elisenda"
+   ],
+   "claves": [
+    "campana",
+    "campanadas",
+    "tocar"
+   ]
+  },
+  {
+   "id": "trece",
+   "voz": "Trece",
+   "fuente": "C",
+   "idea": "Mal agüero desde antiguo: trece a la mesa en la última cena, el capítulo trece del Apocalipsis. Pero también el que se añade a un círculo de doce y lo preside. Un trece es siempre algo que sobra o algo que manda.",
+   "lugares": [
+    "campanario"
+   ],
+   "de": [
+    "gabriel"
+   ],
+   "claves": [
+    "trece",
+    "campanadas"
+   ]
+  },
+  {
+   "id": "agua",
+   "voz": "Agua",
+   "fuente": "C",
+   "idea": "El agua es origen y disolución: da vida, purifica y también se lleva. Las aguas desatadas son el retorno al caos; las aguas quietas, el espejo donde algo mira desde abajo.",
+   "lugares": [
+    "puente"
+   ],
+   "de": [
+    "clara",
+    "adria"
+   ],
+   "claves": [
+    "agua",
+    "riada",
+    "rambla"
+   ]
+  },
+  {
+   "id": "rio",
+   "voz": "Río",
+   "fuente": "C",
+   "idea": "El río es el tiempo que pasa y la frontera entre dos mundos; en muchas mitologías hay que cruzarlo para llegar al de los muertos. Una ciudad partida por un río vive con una orilla de más.",
+   "lugares": [
+    "puente"
+   ],
+   "de": [
+    "marta"
+   ],
+   "claves": [
+    "rio",
+    "rambla",
+    "orilla"
+   ]
+  },
+  {
+   "id": "puente",
+   "voz": "Puente",
+   "fuente": "C",
+   "idea": "Pasar de una orilla a otra es pasar de un estado a otro. Hay puentes estrechos como un filo en el más allá persa y en las leyendas artúricas; y hay leyendas de puentes que piden un sacrificio para mantenerse en pie.",
+   "lugares": [
+    "puente"
+   ],
+   "de": [
+    "adria",
+    "elisenda"
+   ],
+   "claves": [
+    "puente",
+    "cruzar",
+    "orilla"
+   ]
+  },
+  {
+   "id": "ondinas",
+   "voz": "Ondinas",
+   "fuente": "C",
+   "idea": "Hadas del agua emparentadas con las ninfas: bellas, burlonas y a veces crueles; atraen al que pasa junto al agua y lo llevan al fondo. Paracelso las hizo espíritus elementales; los románticos, amores imposibles.",
+   "lugares": [
+    "puente"
+   ],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "ondina",
+    "agua",
+    "voces",
+    "ojos"
+   ]
+  },
+  {
+   "id": "eco",
+   "voz": "Eco",
+   "fuente": "C",
+   "idea": "La ninfa castigada a no tener más que la voz de los otros. La voz sin cuerpo, que repite y no explica, es una de las formas más antiguas de la presencia.",
+   "lugares": [
+    "puente"
+   ],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "voz",
+    "voces",
+    "eco"
+   ]
+  },
+  {
+   "id": "laberinto",
+   "voz": "Laberinto",
+   "fuente": "C",
+   "idea": "Un laberinto protege un centro: complica el camino para que solo llegue quien debe. Recorrerlo es una prueba; perderse en él, parte del método. Las juderías y los cascos viejos se han leído así.",
+   "lugares": [
+    "juderia"
+   ],
+   "de": [
+    "elisenda",
+    "marta"
+   ],
+   "claves": [
+    "laberinto",
+    "perderse",
+    "calles",
+    "centro"
+   ]
+  },
+  {
+   "id": "llave",
+   "voz": "Llave",
+   "fuente": "C",
+   "idea": "Abrir y cerrar, atar y desatar: la llave es iniciación y secreto. Las familias judías expulsadas en 1492 se llevaron las llaves de sus casas y algunas las guardaron durante siglos.",
+   "lugares": [
+    "juderia",
+    "registro"
+   ],
+   "de": [
+    "jordi",
+    "anselm"
+   ],
+   "claves": [
+    "llave",
+    "puerta",
+    "1492",
+    "abenafia"
+   ]
+  },
+  {
+   "id": "pozo",
+   "voz": "Pozo",
+   "fuente": "C",
+   "idea": "El pozo junta los tres pisos del mundo: el cielo que se refleja, la tierra que lo rodea y lo de abajo. Comunica con los muertos; su eco espesa el misterio en vez de aclararlo.",
+   "lugares": [
+    "juderia"
+   ],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "pozo",
+    "abajo",
+    "subterraneo"
+   ]
+  },
+  {
+   "id": "pez",
+   "voz": "Pez",
+   "fuente": "C",
+   "idea": "Signo de los primeros cristianos por el acrónimo griego ICHTHYS, y antes símbolo de fecundidad y de las aguas. Un suelo con peces es un suelo que ha estado bajo agua o que habla de ella.",
+   "lugares": [
+    "mercado"
+   ],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "pez",
+    "peces",
+    "mosaico"
+   ]
+  },
+  {
+   "id": "centro",
+   "voz": "Centro / ombligo",
+   "fuente": "C",
+   "idea": "Toda ciudad tradicional tiene un centro, un ombligo donde se toca lo de abajo y lo de arriba: el omphalos de Delfos. Las plazas mayores heredan a veces ese papel sin saberlo.",
+   "lugares": [
+    "mercado"
+   ],
+   "de": [
+    "marta",
+    "gabriel"
+   ],
+   "claves": [
+    "centro",
+    "plaza",
+    "ombligo"
+   ]
+  },
+  {
+   "id": "ciudad",
+   "voz": "Ciudad",
+   "fuente": "C",
+   "idea": "La ciudad antigua se fundaba con un rito: un surco, un centro, cuatro puertas. Era una imagen del cosmos ordenado o de la Jerusalén celeste, y sus murallas separaban el orden del caos de fuera.",
+   "lugares": [
+    "mercado"
+   ],
+   "de": [
+    "marta",
+    "jordi"
+   ],
+   "claves": [
+    "ciudad",
+    "murallas",
+    "rondas",
+    "fundacion"
+   ]
+  },
+  {
+   "id": "columnas",
+   "voz": "Columnas del templo",
+   "fuente": "C",
+   "idea": "Jakin y Boaz, las dos columnas del templo de Salomón, pasaron a todas las logias: fuerza y estabilidad, y entre ellas la entrada a lo sagrado.",
+   "lugares": [
+    "concordia"
+   ],
+   "de": [
+    "marta",
+    "anselm"
+   ],
+   "claves": [
+    "columnas",
+    "templo",
+    "logia"
+   ]
+  },
+  {
+   "id": "escuadra",
+   "voz": "Escuadra y compás",
+   "fuente": "C",
+   "idea": "La escuadra mide la tierra y el compás traza el círculo del cielo. Juntos son el oficio de construir convertido en moral: rectitud y medida.",
+   "lugares": [
+    "concordia"
+   ],
+   "de": [
+    "marta"
+   ],
+   "claves": [
+    "escuadra",
+    "compas",
+    "masoneria"
+   ]
+  },
+  {
+   "id": "damero",
+   "voz": "Pavimento ajedrezado",
+   "fuente": "C",
+   "idea": "El suelo blanco y negro de las logias es la alternancia de luz y sombra, de bien y mal, por la que se camina. No se elige baldosa: se pisan las dos.",
+   "lugares": [
+    "concordia"
+   ],
+   "de": [
+    "gabriel"
+   ],
+   "claves": [
+    "ajedrez",
+    "suelo",
+    "blanco",
+    "negro"
+   ]
+  },
+  {
+   "id": "masoneria",
+   "voz": "Francmasonería",
+   "fuente": "G",
+   "idea": "Nacida de las logias de canteros y transformada en el siglo XVIII en sociedad iniciática de grados, símbolos y secreto. En España tuvo templos propios en muchas ciudades y fue perseguida con saña después de 1939.",
+   "lugares": [
+    "concordia"
+   ],
+   "de": [
+    "marta",
+    "gabriel"
+   ],
+   "claves": [
+    "masoneria",
+    "logia",
+    "concordia",
+    "grado"
+   ]
+  },
+  {
+   "id": "hiram",
+   "voz": "Hiram",
+   "fuente": "C",
+   "idea": "El maestro constructor del templo de Salomón, asesinado por no revelar la palabra secreta de los maestros. Su muerte y su vuelta simbólica son el corazón del grado de maestro masón.",
+   "lugares": [
+    "concordia",
+    "campanario"
+   ],
+   "de": [
+    "gabriel",
+    "marta"
+   ],
+   "claves": [
+    "hiram",
+    "maestro",
+    "obra",
+    "arteaga"
+   ]
+  },
+  {
+   "id": "geometria",
+   "voz": "Geometría",
+   "fuente": "C",
+   "idea": "Dios como geómetra que mide el mundo con un compás: la arquitectura sagrada copia ese orden. Los maestros de obras guardaban sus trazas como un secreto de oficio.",
+   "lugares": [
+    "campanario",
+    "concordia"
+   ],
+   "de": [
+    "tomas",
+    "anselm"
+   ],
+   "claves": [
+    "geometria",
+    "traza",
+    "maestro"
+   ]
+  },
+  {
+   "id": "cipres",
+   "voz": "Ciprés",
+   "fuente": "C",
+   "idea": "Árbol de los cementerios desde los romanos, ligado a los dioses de abajo, pero por su resina incorruptible y su hoja perenne también de la inmortalidad. Duelo y permanencia en el mismo árbol.",
+   "lugares": [
+    "cementerio"
+   ],
+   "de": [
+    "clara"
+   ],
+   "claves": [
+    "cipres",
+    "cementerio",
+    "arbol"
+   ]
+  },
+  {
+   "id": "aparecido",
+   "voz": "Aparecido, fantasma",
+   "fuente": "C",
+   "idea": "Muertos que vuelven porque murieron mal o dejaron algo pendiente: una deuda, una sepultura sin hacer, una injusticia. Vuelven al sitio, no a la persona.",
+   "lugares": [
+    "cementerio",
+    "sanatorio"
+   ],
+   "de": [
+    "anselm",
+    "adria"
+   ],
+   "claves": [
+    "fantasma",
+    "muertos",
+    "fusilados",
+    "aparecido"
+   ]
+  },
+  {
+   "id": "lemures",
+   "voz": "Lémures",
+   "fuente": "C",
+   "idea": "En Roma, los muertos sin descanso que vagaban por las casas; en mayo, el padre de familia los echaba a medianoche tirando habas negras por encima del hombro sin volverse.",
+   "lugares": [
+    "cementerio"
+   ],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "lemures",
+    "roma",
+    "muertos"
+   ]
+  },
+  {
+   "id": "tren",
+   "voz": "Tren",
+   "fuente": "C",
+   "idea": "En los sueños el tren es la vida que arrastra y el destino colectivo: perderlo, no encontrar el andén, ir en el vagón equivocado. La estación es el lugar de las partidas que no tienen vuelta.",
+   "lugares": [
+    "estacion"
+   ],
+   "de": [
+    "marta",
+    "adria"
+   ],
+   "claves": [
+    "tren",
+    "estacion",
+    "314",
+    "andén"
+   ]
+  },
+  {
+   "id": "puerta",
+   "voz": "Puerta",
+   "fuente": "C",
+   "idea": "Paso de un estado a otro y de fuera a dentro; la puerta cerrada es prohibición y promesa. Las puertas tapiadas de una casa siguen siendo puertas.",
+   "lugares": [
+    "sanatorio",
+    "estacion"
+   ],
+   "de": [
+    "clara",
+    "marta"
+   ],
+   "claves": [
+    "puerta",
+    "tapiada",
+    "cerrada"
+   ]
+  },
+  {
+   "id": "loco",
+   "voz": "El loco",
+   "fuente": "C",
+   "idea": "El loco del tarot va fuera del orden, sin número, y por eso a veces ve lo que los cuerdos no. En la Edad Media se le dejaba decir verdades al rey.",
+   "lugares": [
+    "sanatorio"
+   ],
+   "de": [
+    "adria",
+    "tomas"
+   ],
+   "claves": [
+    "loco",
+    "locura",
+    "tarot",
+    "manicomio"
+   ]
+  },
+  {
+   "id": "ventana",
+   "voz": "Ventana",
+   "fuente": "C",
+   "idea": "La ventana es apertura a la luz y receptividad; una ventana encendida en una casa vacía es lo contrario: algo que mira hacia fuera.",
+   "lugares": [
+    "sanatorio"
+   ],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "ventana",
+    "luz",
+    "encendida"
+   ]
+  },
+  {
+   "id": "jardin",
+   "voz": "Jardín",
+   "fuente": "C",
+   "idea": "El jardín es el paraíso, la naturaleza cercada y cuidada, el mundo con orden. Un jardín abandonado vuelve despacio a ser bosque y se acuerda de que lo fue.",
+   "lugares": [
+    "sanatorio"
+   ],
+   "de": [
+    "clara"
+   ],
+   "claves": [
+    "jardin",
+    "plantas",
+    "romero"
+   ]
+  },
+  {
+   "id": "hierbas",
+   "voz": "Hierbas medicinales",
+   "fuente": "C",
+   "idea": "Las plantas que curan se recogían en días y horas señalados, como la noche de San Juan, porque se creía que su virtud dependía del momento tanto como de la planta.",
+   "lugares": [
+    "sanatorio",
+    "santuario"
+   ],
+   "de": [
+    "clara"
+   ],
+   "claves": [
+    "hierbas",
+    "romero",
+    "curar",
+    "san juan"
+   ]
+  },
+  {
+   "id": "betilo",
+   "voz": "Piedra sagrada (betilo)",
+   "fuente": "C",
+   "idea": "Betilo quiere decir casa de Dios: piedras donde se cree que reside una presencia. Jacob durmió sobre una y soñó la escala; muchos santuarios de la Virgen nacen junto a una piedra o una fuente.",
+   "lugares": [
+    "santuario"
+   ],
+   "de": [
+    "elisenda",
+    "clara"
+   ],
+   "claves": [
+    "piedra",
+    "aparicion",
+    "santuario",
+    "virgen"
+   ]
+  },
+  {
+   "id": "pastor",
+   "voz": "Pastor",
+   "fuente": "C",
+   "idea": "El que vela por el rebaño y conoce los caminos: intermediario entre lo de arriba y lo de abajo. Las apariciones marianas se presentan una y otra vez a pastores, niños o gente sin letras.",
+   "lugares": [
+    "santuario"
+   ],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "pastora",
+    "pastor",
+    "aparicion"
+   ]
+  },
+  {
+   "id": "manto",
+   "voz": "Manto",
+   "fuente": "C",
+   "idea": "El manto protege y oculta a la vez; la Virgen del manto cobija bajo él a todo un pueblo. Quitarse el manto es mostrarse.",
+   "lugares": [
+    "santuario"
+   ],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "manto",
+    "virgen"
+   ]
+  },
+  {
+   "id": "montana",
+   "voz": "Montaña",
+   "fuente": "C",
+   "idea": "La montaña es centro y lugar de encuentro con lo alto; allí se retiran ermitaños y se levantan santuarios. Subir es separarse del mundo de abajo, aunque sea por un día.",
+   "lugares": [
+    "sanmiguel"
+   ],
+   "de": [
+    "clara",
+    "tomas"
+   ],
+   "claves": [
+    "montana",
+    "sierra",
+    "subir",
+    "ermita"
+   ]
+  },
+  {
+   "id": "dragon",
+   "voz": "Dragón y arcángel",
+   "fuente": "C",
+   "idea": "El dragón guarda tesoros y encarna las fuerzas de debajo de la tierra; San Miguel, que lo vence, tiene sus santuarios en alturas y cuevas. Donde hay un San Miguel en un monte, suele haber antes algo que vencer.",
+   "lugares": [
+    "sanmiguel"
+   ],
+   "de": [
+    "elisenda",
+    "jordi"
+   ],
+   "claves": [
+    "dragon",
+    "miguel",
+    "arcangel"
+   ]
+  },
+  {
+   "id": "castillo",
+   "voz": "Castillo",
+   "fuente": "C",
+   "idea": "Lugar cerrado que guarda algo: un tesoro, una doncella, el Grial. En los romances artúricos, el castillo del Grial aparece y desaparece, y solo lo encuentra quien no lo busca.",
+   "lugares": [
+    "sanmiguel"
+   ],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "castillo",
+    "grial"
+   ]
+  },
+  {
+   "id": "egiptomania",
+   "voz": "Egiptomanía",
+   "fuente": "G",
+   "idea": "Desde el siglo XVIII Egipto fue el gran depósito imaginario de la sabiduría oculta: logias con ritos egipcios, coleccionistas, momias en salones. Muchos egiptólogos aficionados fueron también ocultistas.",
+   "lugares": [
+    "sanmiguel"
+   ],
+   "de": [
+    "gabriel",
+    "jordi"
+   ],
+   "claves": [
+    "egipto",
+    "quer",
+    "egiptologo"
+   ]
+  },
+  {
+   "id": "rosa",
+   "voz": "Rosa",
+   "fuente": "C",
+   "idea": "La flor simbólica de Occidente: copa que recibe, amor, alma, perfección cumplida. Con la cruz da la rosacruz; en las catedrales se hace rosetón. Sale de las aguas y se abre.",
+   "lugares": [
+    "casa_ferran"
+   ],
+   "de": [
+    "tomas",
+    "elisenda"
+   ],
+   "claves": [
+    "rosa",
+    "roseton",
+    "rosacruz"
+   ]
+  },
+  {
+   "id": "rosacruces",
+   "voz": "Rosacrucismo",
+   "fuente": "G",
+   "idea": "Hacia 1614 unos manifiestos anunciaron una fraternidad secreta de sabios reformadores; quizá nunca existió, pero la idea fundó siglos de sociedades. En el fin de siglo, los salones de la Rosa+Cruz de Péladan unieron arte y ocultismo.",
+   "lugares": [
+    "casa_ferran"
+   ],
+   "de": [
+    "gabriel"
+   ],
+   "claves": [
+    "rosacruz",
+    "rosa",
+    "fraternidad"
+   ]
+  },
+  {
+   "id": "mascara",
+   "voz": "Máscara",
+   "fuente": "C",
+   "idea": "La máscara oculta y revela: quien la lleva se convierte en otro y a la vez dice algo que con su cara no diría. El teatro nació de ritos con máscaras.",
+   "lugares": [
+    "teatro"
+   ],
+   "de": [
+    "gabriel",
+    "adria"
+   ],
+   "claves": [
+    "mascara",
+    "teatro",
+    "disfraz"
+   ]
+  },
+  {
+   "id": "teatro_memoria",
+   "voz": "Teatro de la memoria",
+   "fuente": "G",
+   "idea": "Giulio Camillo construyó en el siglo XVI un teatro de madera donde, sentado en el escenario, se veía el saber del mundo ordenado en gradas de imágenes: memoria y cosmos en un edificio.",
+   "lugares": [
+    "teatro",
+    "ateneo"
+   ],
+   "de": [
+    "gabriel",
+    "anselm"
+   ],
+   "claves": [
+    "teatro",
+    "memoria",
+    "camillo"
+   ]
+  },
+  {
+   "id": "arte_memoria",
+   "voz": "Arte de la memoria",
+   "fuente": "G",
+   "idea": "Desde la retórica antigua se recordaba poniendo imágenes en los lugares de un edificio imaginado y recorriéndolo. En el Renacimiento se volvió arte hermético: ordenar la memoria era ordenar el mundo.",
+   "lugares": [
+    "ateneo",
+    "teatro"
+   ],
+   "de": [
+    "anselm",
+    "jordi",
+    "marta"
+   ],
+   "claves": [
+    "memoria",
+    "lugares",
+    "recordar"
+   ]
+  },
+  {
+   "id": "libro",
+   "voz": "Libro",
+   "fuente": "C",
+   "idea": "El libro es el universo escrito; el libro sellado del Apocalipsis solo se abre al final de los tiempos. Una página que falta en un libro es un hueco con forma.",
+   "lugares": [
+    "ateneo"
+   ],
+   "de": [
+    "anselm",
+    "jordi"
+   ],
+   "claves": [
+    "libro",
+    "pagina",
+    "actas",
+    "pliego"
+   ]
+  },
+  {
+   "id": "secreto",
+   "voz": "Secreto",
+   "fuente": "G",
+   "idea": "El esoterismo se define muchas veces por lo que calla: una sociedad, un texto, un grado se sostienen sobre algo que no se dice. A veces el secreto es solo que no hay secreto, y eso también se guarda.",
+   "lugares": [
+    "ateneo",
+    "concordia"
+   ],
+   "de": [
+    "anselm",
+    "marta"
+   ],
+   "claves": [
+    "secreto",
+    "callar",
+    "oculto"
+   ]
+  },
+  {
+   "id": "espiritismo",
+   "voz": "Espiritismo",
+   "fuente": "G",
+   "idea": "Desde mediados del XIX las mesas giratorias y las sesiones con médium se extendieron por Europa; en España hubo centros espiritistas en casi todas las ciudades, revistas y congresos, y muchos ateneos les abrieron sus salas.",
+   "lugares": [
+    "ateneo"
+   ],
+   "de": [
+    "adria",
+    "gabriel"
+   ],
+   "claves": [
+    "espiritismo",
+    "sesion",
+    "medium",
+    "1911"
+   ]
+  },
+  {
+   "id": "fortuna",
+   "voz": "Rueda de la fortuna",
+   "fuente": "C",
+   "idea": "La rueda que sube a unos y baja a otros sin mirar a quién: el azar como ley. En los casinos se le rinde culto sin saberlo.",
+   "lugares": [
+    "casino"
+   ],
+   "de": [
+    "jordi"
+   ],
+   "claves": [
+    "azar",
+    "juego",
+    "casino",
+    "fortuna"
+   ]
+  },
+  {
+   "id": "sello",
+   "voz": "Sello",
+   "fuente": "C",
+   "idea": "El sello es autoridad, propiedad y secreto: lo que está sellado pertenece a alguien y no se abre sin permiso. El sello de Salomón ataba a los demonios.",
+   "lugares": [
+    "registro"
+   ],
+   "de": [
+    "jordi",
+    "anselm"
+   ],
+   "claves": [
+    "sello",
+    "registro",
+    "propiedad"
+   ]
+  },
+  {
+   "id": "correspondencias",
+   "voz": "Correspondencias",
+   "fuente": "G",
+   "idea": "La idea de que los niveles de la realidad se reflejan unos en otros (lo de arriba en lo de abajo, el cielo en el cuerpo, un lugar en otro) recorre el esoterismo occidental desde la Antigüedad. No es causa y efecto: es semejanza y resonancia.",
+   "lugares": [],
+   "de": [
+    "gabriel",
+    "tomas",
+    "marta"
+   ],
+   "claves": [
+    "correspondencia",
+    "relacion",
+    "mapa",
+    "arriba",
+    "abajo"
+   ]
+  },
+  {
+   "id": "genio",
+   "voz": "Genio del lugar",
+   "fuente": "C",
+   "idea": "Para los romanos cada persona y cada lugar tenía su genius, una presencia propia que había que honrar. No es un fantasma: es el carácter de un sitio, lo que hace que se esté de una manera y no de otra.",
+   "lugares": [],
+   "de": [
+    "clara"
+   ],
+   "claves": [
+    "genio",
+    "lugar",
+    "caracter",
+    "presencia"
+   ]
+  },
+  {
+   "id": "pan",
+   "voz": "Pan",
+   "fuente": "C",
+   "idea": "El dios de los pastores y de lo salvaje, mitad cabra; su presencia de pronto en el monte producía el pánico. Los modernos lo convirtieron en la cara aterradora de la naturaleza que sigue ahí debajo.",
+   "lugares": [],
+   "de": [
+    "elisenda",
+    "clara"
+   ],
+   "claves": [
+    "pan",
+    "panico",
+    "salvaje"
+   ]
+  },
+  {
+   "id": "hadas",
+   "voz": "Hadas y pequeño pueblo",
+   "fuente": "C",
+   "idea": "Las hadas no son siempre las de los cuentos: en el folklore antiguo son un pueblo aparte, que vive bajo las colinas, roba niños y castiga la curiosidad. Con ellas no se juega.",
+   "lugares": [],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "hadas",
+    "pueblo",
+    "colinas"
+   ]
+  },
+  {
+   "id": "grial",
+   "voz": "Grial",
+   "fuente": "G",
+   "idea": "El vaso del Grial pasó de los romances medievales al esoterismo moderno: copa de la última cena, piedra caída del cielo, objeto de una búsqueda que importa más que el hallazgo. Arthur Machen escribió sobre él muchos años.",
+   "lugares": [],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "grial",
+    "copa",
+    "busqueda"
+   ]
+  },
+  {
+   "id": "golden_dawn",
+   "voz": "Orden Hermética de la Golden Dawn",
+   "fuente": "G",
+   "idea": "Sociedad mágica fundada en Londres en 1888: ritual, cábala, tarot y astrología en grados. Pasaron por ella Yeats, Machen y Blackwood; casi todo el ocultismo del siglo XX sale de ahí o se pelea con ella.",
+   "lugares": [],
+   "de": [
+    "elisenda",
+    "gabriel",
+    "clara"
+   ],
+   "claves": [
+    "golden dawn",
+    "orden",
+    "ritual"
+   ]
+  },
+  {
+   "id": "anamnesis",
+   "voz": "Anámnesis",
+   "fuente": "U",
+   "idea": "Para los platónicos, conocer es recordar lo que el alma ya sabía antes de nacer. Una calle desconocida que se reconoce sería una forma de anámnesis.",
+   "lugares": [],
+   "de": [
+    "elisenda"
+   ],
+   "claves": [
+    "recordar",
+    "anamnesis",
+    "reconocer"
+   ]
+  },
+  {
+   "id": "misterios",
+   "voz": "Misterios",
+   "fuente": "U",
+   "idea": "Los misterios antiguos (Eleusis, Mitra) eran ritos de iniciación que no se podían contar; se salía de ellos cambiado. Lo que se veía allí no era una doctrina sino una experiencia.",
+   "lugares": [],
+   "de": [
+    "elisenda",
+    "tomas"
+   ],
+   "claves": [
+    "misterios",
+    "iniciacion",
+    "eleusis",
+    "mitra"
+   ]
+  },
+  {
+   "id": "blake",
+   "voz": "William Blake",
+   "fuente": "G",
+   "idea": "Grabador y poeta londinense que veía ángeles en los árboles y conversaba con profetas. Construyó una mitología propia contra la razón que todo lo mide (Urizen) y a favor de la imaginación, que para él era la forma más alta de ver.",
+   "lugares": [],
+   "de": [
+    "tomas"
+   ],
+   "claves": [
+    "blake",
+    "imaginacion",
+    "urizen",
+    "los"
+   ]
+  },
+  {
+   "id": "imaginacion",
+   "voz": "Imaginación",
+   "fuente": "G",
+   "idea": "En la tradición esotérica la imaginación no es fantasía: es una facultad que percibe un mundo intermedio real, entre lo sensible y lo espiritual. Paracelso distinguía la imaginación verdadera de la ocurrencia.",
+   "lugares": [],
+   "de": [
+    "tomas",
+    "gabriel"
+   ],
+   "claves": [
+    "imaginacion",
+    "ver",
+    "vision"
+   ]
+  },
+  {
+   "id": "swedenborg",
+   "voz": "Swedenborg",
+   "fuente": "G",
+   "idea": "Científico sueco que a los cincuenta y seis años empezó a visitar el cielo y el infierno y a describirlos con frialdad de ingeniero. Blake lo leyó, lo admiró y acabó burlándose de él.",
+   "lugares": [],
+   "de": [
+    "tomas"
+   ],
+   "claves": [
+    "swedenborg",
+    "cielo",
+    "infierno",
+    "angeles"
+   ]
+  },
+  {
+   "id": "boehme",
+   "voz": "Jakob Böhme",
+   "fuente": "G",
+   "idea": "Zapatero de Görlitz que, mirando un plato de peltre brillar al sol, creyó ver el fondo de todas las cosas. Escribió de Dios como un abismo sin fondo que quiere conocerse; lo leyeron filósofos, místicos y Blake.",
+   "lugares": [],
+   "de": [
+    "tomas",
+    "clara"
+   ],
+   "claves": [
+    "boehme",
+    "abismo",
+    "zapatero"
+   ]
+  },
+  {
+   "id": "angeles",
+   "voz": "Ángeles",
+   "fuente": "C",
+   "idea": "Mensajeros entre Dios y el mundo, ordenados en coros por el Pseudo Dionisio. En la imaginación popular velan, avisan y a veces castigan; en las visiones, nunca se parecen a las estampas.",
+   "lugares": [],
+   "de": [
+    "tomas",
+    "elisenda"
+   ],
+   "claves": [
+    "angel",
+    "angeles",
+    "figura",
+    "cornisa"
+   ]
+  },
+  {
+   "id": "herrero",
+   "voz": "Herrero",
+   "fuente": "C",
+   "idea": "El que domina el fuego y el metal tiene algo de mago y de sospechoso en casi todas las culturas. Blake hizo de Los, el herrero, la figura de la imaginación que forja el mundo.",
+   "lugares": [],
+   "de": [
+    "tomas"
+   ],
+   "claves": [
+    "herrero",
+    "forja",
+    "fuego",
+    "los"
+   ]
+  },
+  {
+   "id": "politica",
+   "voz": "Política y esoterismo",
+   "fuente": "G",
+   "idea": "Sociedades secretas, logias y órdenes han servido de refugio, de red de poder y de chivo expiatorio. La sospecha de que alguien mueve los hilos desde una logia es tan vieja como las logias.",
+   "lugares": [],
+   "de": [
+    "marta"
+   ],
+   "claves": [
+    "politica",
+    "poder",
+    "conspiracion"
+   ]
+  },
+  {
+   "id": "lineas",
+   "voz": "Alineaciones",
+   "fuente": "T",
+   "idea": "En 1921 un comerciante inglés, Alfred Watkins, creyó ver que iglesias, mojones y túmulos se alineaban en rectas por el paisaje. Hoy media Inglaterra camina sus líneas; otros dicen que con suficientes puntos todo se alinea.",
+   "lugares": [],
+   "de": [
+    "marta",
+    "gabriel"
+   ],
+   "claves": [
+    "linea",
+    "alineacion",
+    "recta",
+    "ley"
+   ]
+  },
+  {
+   "id": "geomancia",
+   "voz": "Geomancia",
+   "fuente": "C",
+   "idea": "Adivinar por la tierra: puntos al azar en la arena, figuras que se leen. En China, el arte de situar casas y tumbas según las corrientes del terreno.",
+   "lugares": [],
+   "de": [
+    "marta",
+    "clara"
+   ],
+   "claves": [
+    "geomancia",
+    "tierra",
+    "situar"
+   ]
+  },
+  {
+   "id": "piramides",
+   "voz": "Pirámides y obeliscos",
+   "fuente": "C",
+   "idea": "La forma que sube a un punto es rayo de sol petrificado. Las ciudades modernas siguen levantando obeliscos en sus plazas, y casi nadie se pregunta por qué.",
+   "lugares": [],
+   "de": [
+    "marta"
+   ],
+   "claves": [
+    "obelisco",
+    "piramide",
+    "plaza"
+   ]
+  },
+  {
+   "id": "cabala",
+   "voz": "Cábala",
+   "fuente": "G",
+   "idea": "La tradición mística judía de la Edad Media, nacida en Provenza y Girona: Dios se manifiesta en diez emanaciones, las sefirot, y las letras hebreas son la materia del mundo. Los cristianos del Renacimiento y los ocultistas modernos la adoptaron a su manera.",
+   "lugares": [
+    "juderia"
+   ],
+   "de": [
+    "gabriel",
+    "anselm"
+   ],
+   "claves": [
+    "cabala",
+    "sefirot",
+    "letras",
+    "girona"
+   ]
+  },
+  {
+   "id": "sefirot",
+   "voz": "Sefirot",
+   "fuente": "C",
+   "idea": "Las diez sefirot forman el árbol de la vida: un mapa de cómo lo infinito baja al mundo y de cómo se puede subir. Cada una tiene nombre, color, número y planeta.",
+   "lugares": [],
+   "de": [
+    "gabriel"
+   ],
+   "claves": [
+    "sefirot",
+    "arbol",
+    "diez"
+   ]
+  },
+  {
+   "id": "crowley",
+   "voz": "Aleister Crowley",
+   "fuente": "G",
+   "idea": "Mago inglés que se llamó a sí mismo la Gran Bestia. Montañero, poeta, escandaloso y serio a la vez; definió la magia como el arte de causar cambios de acuerdo con la voluntad.",
+   "lugares": [],
+   "de": [
+    "gabriel"
+   ],
+   "claves": [
+    "crowley",
+    "magia",
+    "voluntad"
+   ]
+  },
+  {
+   "id": "magia",
+   "voz": "Magia",
+   "fuente": "G",
+   "idea": "Para muchos magos modernos la magia es un lenguaje: nombres, símbolos e imágenes que cambian la conciencia de quien los usa. Por eso hay quien dice que escribir ya es un acto mágico.",
+   "lugares": [],
+   "de": [
+    "gabriel",
+    "tomas"
+   ],
+   "claves": [
+    "magia",
+    "lenguaje",
+    "escribir",
+    "ritual"
+   ]
+  },
+  {
+   "id": "tarot",
+   "voz": "Tarot",
+   "fuente": "G",
+   "idea": "Juego de cartas italiano del siglo XV que en el XVIII Court de Gébelin declaró libro egipcio de sabiduría. Desde entonces los arcanos mayores se leen como un camino del alma.",
+   "lugares": [
+    "casino"
+   ],
+   "de": [
+    "gabriel",
+    "adria"
+   ],
+   "claves": [
+    "tarot",
+    "cartas",
+    "arcano"
+   ]
+  },
+  {
+   "id": "dee",
+   "voz": "John Dee",
+   "fuente": "G",
+   "idea": "Matemático de la reina Isabel I, astrólogo y coleccionista de libros, que con el médium Edward Kelley habló durante años con ángeles en un espejo de obsidiana y apuntó su lengua.",
+   "lugares": [],
+   "de": [
+    "gabriel",
+    "anselm"
+   ],
+   "claves": [
+    "dee",
+    "angeles",
+    "espejo",
+    "enoquiano"
+   ]
+  },
+  {
+   "id": "nombre",
+   "voz": "Nombre",
+   "fuente": "U",
+   "idea": "Para los antiguos el nombre no es una etiqueta: participa de la cosa. Conocer el nombre verdadero de algo es tener poder sobre ello.",
+   "lugares": [],
+   "de": [
+    "gabriel",
+    "jordi"
+   ],
+   "claves": [
+    "nombre",
+    "calle",
+    "llamar"
+   ]
+  },
+  {
+   "id": "serpiente",
+   "voz": "Serpiente",
+   "fuente": "C",
+   "idea": "Muda de piel y vuelve: renovación, sabiduría y peligro a la vez; también la serpiente que se muerde la cola, el tiempo que gira. Hay cultos antiguos a serpientes con cara humana.",
+   "lugares": [],
+   "de": [
+    "gabriel"
+   ],
+   "claves": [
+    "serpiente",
+    "ouroboros"
+   ]
+  },
+  {
+   "id": "brujeria",
+   "voz": "Brujería (siglos XV–XVII)",
+   "fuente": "G",
+   "idea": "La gran caza de brujas no fue medieval sino moderna: la impulsaron tratados eruditos y tribunales. La Inquisición española, curiosamente, fue de las más escépticas y frenó los procesos tras el caso de Zugarramurdi.",
+   "lugares": [],
+   "de": [
+    "anselm"
+   ],
+   "claves": [
+    "brujas",
+    "inquisicion",
+    "proceso"
+   ]
+  },
+  {
+   "id": "grimorios",
+   "voz": "Magia medieval y grimorios",
+   "fuente": "G",
+   "idea": "Los grimorios medievales mezclaban oraciones, nombres de demonios, círculos y sellos; los copiaban clérigos. La línea entre devoción y nigromancia era más fina de lo que gustaba admitir.",
+   "lugares": [],
+   "de": [
+    "anselm",
+    "gabriel"
+   ],
+   "claves": [
+    "grimorio",
+    "demonios",
+    "circulo",
+    "nigromancia"
+   ]
+  },
+  {
+   "id": "amuletos",
+   "voz": "Amuletos",
+   "fuente": "G",
+   "idea": "Desde los papiros griegos hasta las medallas de hoy, el amuleto es una protección que se lleva encima: una palabra, una figura, una piedra. Muchos se escribían en láminas de metal y se escondían en muros.",
+   "lugares": [],
+   "de": [
+    "anselm",
+    "jordi"
+   ],
+   "claves": [
+    "amuleto",
+    "proteccion",
+    "lamina"
+   ]
+  },
+  {
+   "id": "trithemius",
+   "voz": "Tritemio y la criptografía",
+   "fuente": "G",
+   "idea": "El abad Tritemio escribió hacia 1500 un tratado sobre cómo enviar mensajes por medio de espíritus que resultó ser un manual de cifrado. Lo secreto y lo cifrado se confunden desde siempre.",
+   "lugares": [],
+   "de": [
+    "anselm",
+    "jordi"
+   ],
+   "claves": [
+    "cifra",
+    "codigo",
+    "cripto",
+    "tritemio"
+   ]
+  },
+  {
+   "id": "demonio",
+   "voz": "Demonio",
+   "fuente": "C",
+   "idea": "En griego, daimon era una fuerza intermedia, ni buena ni mala; el cristianismo la volvió enemiga. Los demonios de los libros eruditos tienen nombres, rangos y oficios, como una administración.",
+   "lugares": [],
+   "de": [
+    "anselm"
+   ],
+   "claves": [
+    "demonio",
+    "daimon"
+   ]
+  },
+  {
+   "id": "naturphilosophie",
+   "voz": "Filosofía de la naturaleza",
+   "fuente": "G",
+   "idea": "Los románticos alemanes vieron la naturaleza como un organismo vivo con alma, del que el ser humano es parte y no dueño. Las plantas, las piedras y los imanes tenían algo que decir.",
+   "lugares": [],
+   "de": [
+    "clara"
+   ],
+   "claves": [
+    "naturaleza",
+    "alma",
+    "organismo"
+   ]
+  },
+  {
+   "id": "arbol",
+   "voz": "Árbol",
+   "fuente": "C",
+   "idea": "El árbol une las raíces bajo tierra con las ramas en el cielo: eje del mundo y vida que se renueva. Hay árboles que se plantan al fundar algo y árboles que no se cortan.",
+   "lugares": [],
+   "de": [
+    "clara",
+    "elisenda"
+   ],
+   "claves": [
+    "arbol",
+    "raices",
+    "olivo",
+    "algarrobo"
+   ]
+  },
+  {
+   "id": "viento",
+   "voz": "Viento",
+   "fuente": "C",
+   "idea": "El viento es soplo, espíritu y mensajero; trae y se lleva. Cada viento tenía su carácter y su nombre, y hay lugares que solo dicen algo cuando sopla uno concreto.",
+   "lugares": [],
+   "de": [
+    "clara",
+    "adria"
+   ],
+   "claves": [
+    "viento",
+    "poniente",
+    "soplo"
+   ]
+  },
+  {
+   "id": "elementales",
+   "voz": "Espíritus elementales",
+   "fuente": "G",
+   "idea": "Paracelso pobló los cuatro elementos de seres: ondinas en el agua, silfos en el aire, gnomos en la tierra, salamandras en el fuego. No son ángeles ni demonios: son naturaleza con alma.",
+   "lugares": [],
+   "de": [
+    "clara",
+    "adria"
+   ],
+   "claves": [
+    "elemental",
+    "gnomo",
+    "silfo",
+    "salamandra"
+   ]
+  },
+  {
+   "id": "phusis",
+   "voz": "Physis",
+   "fuente": "U",
+   "idea": "La naturaleza para los griegos: lo que brota y crece por sí mismo, con su propio orden. No algo que se usa, sino algo que se manifiesta.",
+   "lugares": [],
+   "de": [
+    "clara"
+   ],
+   "claves": [
+    "naturaleza",
+    "crecer",
+    "brotar"
+   ]
+  },
+  {
+   "id": "llull",
+   "voz": "Ramon Llull",
+   "fuente": "G",
+   "idea": "El mallorquín que quiso convertir a todos con un arte combinatorio de ruedas y letras que demostrara la verdad. Mil leyendas alquímicas se le atribuyeron después, ninguna suya.",
+   "lugares": [],
+   "de": [
+    "jordi",
+    "gabriel"
+   ],
+   "claves": [
+    "llull",
+    "ruedas",
+    "arte",
+    "combinatoria"
+   ]
+  },
+  {
+   "id": "arnau",
+   "voz": "Arnau de Vilanova",
+   "fuente": "G",
+   "idea": "Médico de reyes y papas, nacido hacia 1240, que escribió de medicina, de reforma de la Iglesia y del fin del mundo. Le atribuyeron tratados de alquimia que no escribió; la fama elige.",
+   "lugares": [],
+   "de": [
+    "jordi"
+   ],
+   "claves": [
+    "arnau",
+    "medico",
+    "alquimia"
+   ]
+  },
+  {
+   "id": "alquimia",
+   "voz": "Alquimia",
+   "fuente": "G",
+   "idea": "Transformar la materia (el plomo en oro) y, según algunos, transformarse uno mismo. Mezclaba laboratorio, símbolos y oración; de ella salió la química, y la alquimia espiritual es en buena parte invento del XIX.",
+   "lugares": [],
+   "de": [
+    "jordi",
+    "tomas"
+   ],
+   "claves": [
+    "alquimia",
+    "oro",
+    "plomo",
+    "transformar"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "voz": "Vampiro",
+   "fuente": "C",
+   "idea": "El muerto que se alimenta de los vivos: miedo antiguo a lo que no acaba de morirse. Los informes del siglo XVIII sobre vampiros en Serbia los firmaban oficiales con toda seriedad administrativa.",
+   "lugares": [],
+   "de": [
+    "jordi"
+   ],
+   "claves": [
+    "vampiro",
+    "muerto",
+    "informe"
+   ]
+  },
+  {
+   "id": "basilisco",
+   "voz": "Basilisco",
+   "fuente": "C",
+   "idea": "El rey de las serpientes, nacido de un huevo de gallo empollado por un sapo, que mata con la mirada. Se vence con un espejo. Los bestiarios lo daban por cierto con la misma seriedad que al elefante.",
+   "lugares": [],
+   "de": [
+    "jordi"
+   ],
+   "claves": [
+    "basilisco",
+    "mirada",
+    "bestiario"
+   ]
+  },
+  {
+   "id": "mandragora",
+   "voz": "Mandrágora",
+   "fuente": "C",
+   "idea": "Raíz con forma humana que gritaba al arrancarla y volvía loco a quien la oía; se usaba en filtros de amor y de sueño. Se decía que nacía al pie de los ahorcados.",
+   "lugares": [],
+   "de": [
+    "jordi",
+    "clara"
+   ],
+   "claves": [
+    "mandragora",
+    "raiz",
+    "planta"
+   ]
+  },
+  {
+   "id": "rodolfo",
+   "voz": "Rodolfo II",
+   "fuente": "G",
+   "idea": "El emperador de Praga que llenó su palacio de alquimistas, astrólogos, relojes y rarezas: un gabinete de maravillas donde todo lo extraño tenía su ficha y su vitrina.",
+   "lugares": [],
+   "de": [
+    "jordi"
+   ],
+   "claves": [
+    "gabinete",
+    "maravillas",
+    "coleccion",
+    "praga"
+   ]
+  },
+  {
+   "id": "luna",
+   "voz": "Luna",
+   "fuente": "C",
+   "idea": "La luna cambia, muere y vuelve: es el tiempo que se mide, el agua, el sueño y la locura. Su luz no es suya; por eso lo que alumbra parece otra cosa.",
+   "lugares": [],
+   "de": [
+    "adria",
+    "clara"
+   ],
+   "claves": [
+    "luna",
+    "noche",
+    "luz"
+   ]
+  },
+  {
+   "id": "noche",
+   "voz": "Noche",
+   "fuente": "C",
+   "idea": "La noche es el tiempo de la gestación y de los sueños, pero también del miedo y de lo que no se ve. Para los románticos, la hora en que el mundo se deja oír.",
+   "lugares": [],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "noche",
+    "oscuridad"
+   ]
+  },
+  {
+   "id": "ojo",
+   "voz": "Ojo",
+   "fuente": "C",
+   "idea": "El ojo es la percepción y también la mirada que juzga o que hechiza. Unos ojos en el agua son el reflejo de quien mira o de alguien que mira desde abajo.",
+   "lugares": [],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "ojo",
+    "ojos",
+    "mirada"
+   ]
+  },
+  {
+   "id": "romanticismo",
+   "voz": "Romanticismo y esoterismo",
+   "fuente": "G",
+   "idea": "Los románticos buscaron en el sueño, en la noche y en las leyendas un saber que la Ilustración había despreciado. Novalis, Nerval o Bécquer escribieron como quien cruza a otro lado y vuelve a contarlo.",
+   "lugares": [],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "romanticismo",
+    "leyenda",
+    "nerval",
+    "novalis"
+   ]
+  },
+  {
+   "id": "golondrina",
+   "voz": "Golondrina",
+   "fuente": "C",
+   "idea": "Vuelve cada primavera al mismo alero: es el regreso y la fidelidad, pero también lo que se va. Muchos pueblos no tocan un nido de golondrinas.",
+   "lugares": [],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "golondrina",
+    "volver",
+    "primavera"
+   ]
+  },
+  {
+   "id": "arpa",
+   "voz": "Arpa",
+   "fuente": "C",
+   "idea": "El arpa es puente entre cielo y tierra; sus cuerdas tensas son la tensión del que quiere subir. Un arpa que suena sola es un alma que espera que la toquen.",
+   "lugares": [],
+   "de": [
+    "adria"
+   ],
+   "claves": [
+    "arpa",
+    "musica",
+    "cuerdas"
+   ]
+  }
+ ]
+}

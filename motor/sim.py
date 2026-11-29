@@ -27,6 +27,12 @@ class Sim:
     def __init__(self, M, E, log):
         self.M, self.E, self.log = M, E, log
         self.rng = random.Random()
+        # gente que ha aparecido durante la semana
+        for nuevo in E.get("nuevos", {}).values():
+            M.secundarios.setdefault(nuevo["id"], nuevo)
+        for a in E["agentes"].values():
+            a.setdefault("aprendido", [])
+            a.setdefault("saberes", [])
 
     # ------------------------------------------------------------------ contexto
     def contexto(self, dia, bloque):
@@ -106,6 +112,9 @@ class Sim:
             ayer += f"- En la tertulia del Ateneo: {E['libro'][-1]['nota']}\n"
         for c in E["correspondencias"][-2:]:
             ayer += f"- Se habla de una idea: {c['afirma']}\n"
+        for n in E.get("nuevos", {}).values():
+            if n.get("dia_llegada") == dia - 1:
+                ayer += f"- Se ha visto por Suer a {n['nombre']}, {n['papel']}. {n.get('motivo', '')}\n"
         try:
             sis, usu = prompts.noticias(M, E, ctx, eventos_dia, ayer)
             r = llamar("rapido", sis, usu, "noticias", 900, pista={"eventos": eventos_dia})
@@ -342,6 +351,7 @@ class Sim:
             self.tertulia(dia, bloque, ctx, asistentes)
         self.encuentros(dia, bloque, ctx, finales, citas, excluir=set(asistentes))
         self.anomalias(dia, bloque, ctx)
+        self.visiones(dia, bloque, ctx)
 
     @staticmethod
     def _texto_accion(f):
@@ -398,13 +408,17 @@ class Sim:
                 d = sugeridas[0]
                 remei = f"«Si le interesa eso, pida el {d['sig']}, {d['titulo'].lower()}. Poca gente lo pide.»"
                 fichas = [d] + [x for x in fichas if x["sig"] != d["sig"]]
-        if not leer:
+        if not leer and not M.buscar_acervo(a.get("consulta") or "", n=1):
             self.log(dia, bloque, "archivo", quien=pid, consulta=a.get("consulta"), leidos=[], notas=[],
                      impresion="El catálogo no devuelve nada con esas palabras.", remei=remei)
             self.hoy(pid, "En el archivo no encuentras nada con lo que buscabas.", ctx)
             return
+        consulta = M.buscar_acervo(a.get("consulta") or "", excluir=set(a["aprendido"]) | {x["id"] for x in M.acervo_de(pid)}, n=2)
+        if not leer and not consulta:
+            self.hoy(pid, "En el Ateneo no encuentras nada nuevo con lo que buscabas.", ctx)
+            return
         try:
-            sis, usu = prompts.archivo(M, E, pid, leer, fichas, remei, ctx)
+            sis, usu = prompts.archivo(M, E, pid, leer, fichas, remei, ctx, consulta)
             r = llamar("literario", sis, usu, "archivo", 1100, pista={"pid": pid, "sigs": [d["sig"] for d in leer]})
         except Exception as e:
             self.log(dia, bloque, "aviso", quien=pid, texto=f"Lectura no generada ({type(e).__name__})")
@@ -425,10 +439,17 @@ class Sim:
                     E["lugares"][l]["carga"] += 1
         for n in notas:
             a["cuaderno"].append({"sig": n["sig"], "nota": n["nota"], "dia": dia})
+        for x in consulta:
+            if x["id"] not in a["aprendido"]:
+                a["aprendido"].append(x["id"])
         self.log(dia, bloque, "archivo", quien=pid, consulta=a.get("consulta"), leidos=[d["sig"] for d in leer],
                  titulos={d["sig"]: d["titulo"] for d in leer}, fichas_vistas=[d["sig"] for d in fichas], notas=notas,
-                 impresion=r.get("impresion", ""), pregunta=r.get("pregunta", ""), pedira=r.get("pedira", ""), remei=remei)
-        self.hoy(pid, f"Lees en el archivo {', '.join(d['sig'] for d in leer)}. Te quedas con esta pregunta: {r.get('pregunta', '')}", ctx)
+                 impresion=r.get("impresion", ""), pregunta=r.get("pregunta", ""), pedira=r.get("pedira", ""), remei=remei,
+                 consulta_biblioteca=[{"id": x["id"], "voz": x["voz"], "fuente": M.fuentes_acervo.get(x["fuente"], "")} for x in consulta])
+        leido = ", ".join(d["sig"] for d in leer)
+        hojeado = ", ".join(x["voz"] for x in consulta)
+        self.hoy(pid, (f"Lees en el archivo {leido}. " if leido else "") + (f"Hojeas en la biblioteca de consulta: {hojeado}. " if hojeado else "")
+                 + f"Te quedas con esta pregunta: {r.get('pregunta', '')}", ctx)
 
     # ------------------------------------------------------------------ encuentros
     def encuentros(self, dia, bloque, ctx, finales, citas, excluir):
@@ -498,6 +519,34 @@ class Sim:
             gesto = ""
         return r, texto[:700], gesto[:160]
 
+    def _saber(self, pid, texto):
+        t = str(texto or "").strip()
+        if t and t.lower() not in ("null", "none", "nada") and len(t) > 12:
+            s = self.E["agentes"][pid].setdefault("saberes", [])
+            s.append(t[:300])
+            del s[:-14]
+
+    @staticmethod
+    def _leer_libro(r):
+        if "_texto" not in r:
+            return r
+        t = r["_texto"].replace("\r", "")
+        partes, clave = {"NOTA": [], "DESACUERDOS": [], "CUESTION": []}, None
+        for linea in t.splitlines():
+            k = unicodedata.normalize("NFD", linea).encode("ascii", "ignore").decode().strip().upper().strip("*# ")
+            if k.startswith("NOTA:"):
+                clave = "NOTA"; linea = linea.split(":", 1)[1]
+            elif k.startswith("DESACUERDOS:"):
+                clave = "DESACUERDOS"; linea = linea.split(":", 1)[1]
+            elif k.startswith("CUESTION PARA MANANA:"):
+                clave = "CUESTION"; linea = linea.split(":", 1)[1]
+            linea = linea.strip().strip("*").strip()
+            if clave and linea:
+                partes[clave].append(linea)
+        return {"nota": " ".join(partes["NOTA"]).strip(),
+                "desacuerdos": [x.lstrip("-•* ").strip() for x in partes["DESACUERDOS"] if x.lstrip("-•* ").strip()],
+                "cuestion_manana": " ".join(partes["CUESTION"]).strip()}
+
     def _siguiente(self, hablantes, actual, destino, ultimo):
         candidatos = [h for h in hablantes if h != actual]
         if destino in candidatos:
@@ -518,15 +567,22 @@ class Sim:
         maximo = config.MAX_TURNOS_CONVERSACION
         actual, lineas, ultimo, silencios = ids[0], [], {}, 0
         confidencias = []
-        n = 0
+        n = fallos = 0
         while n < maximo:
             try:
                 sis, usu = prompts.turno(M, E, actual, hablantes, lugar, ctx, lineas, n, maximo)
                 r, texto, gesto = self._hablar(sis, usu, "conversacion", actual,
                                                {"pid": actual, "n": n, "muestras": M.personajes.get(actual, {}).get("muestras")})
-            except Exception as e:
-                self.log(dia, bloque, "aviso", texto=f"Conversación cortada ({type(e).__name__}: {str(e)[:100]})")
+            except SinPresupuesto:
                 break
+            except Exception as e:
+                fallos += 1
+                self.log(dia, bloque, "aviso", quien=actual, texto=f"Una intervención no salió ({type(e).__name__}: {str(e)[:100]})")
+                if fallos >= 2:
+                    break
+                n += 1
+                actual = self._siguiente(hablantes, actual, None, ultimo)
+                continue
             linea = self._linea(dia, bloque, actual, texto, gesto)
             if linea:
                 lineas.append(linea)
@@ -574,6 +630,7 @@ class Sim:
             e["soledad"] = _clamp(e["soledad"] - 1)
             if r.get("plan") and str(r["plan"]).lower() not in ("null", "none"):
                 E["agentes"][pid]["plan"] = str(r["plan"])[:200]
+            self._saber(pid, r.get("aprendido"))
             otros = [M.nombre(x) for x in hablantes if x != pid]
             self.hoy(pid, f"Conversación con {', '.join(otros)} en {M.corto(lugar)}. Te quedas con esto: {recuerdos[pid] or 'nada en particular'}", ctx)
             k = "|".join(sorted(ids))
@@ -655,8 +712,15 @@ class Sim:
         def habla(pid, fase, extra=""):
             nonlocal n
             sis, usu = prompts.turno_tertulia(M, E, pid, asistentes, fase, objetor, escribano, ctx, lineas, extra)
-            r, texto, gesto = self._hablar(sis, usu, "tertulia", pid, {"pid": pid, "fase": fase, "muestras": M.personajes[pid]["muestras"],
-                                                                       "otros": [x for x in asistentes if x != pid]})
+            try:
+                r, texto, gesto = self._hablar(sis, usu, "tertulia", pid, {"pid": pid, "fase": fase, "muestras": M.personajes[pid]["muestras"],
+                                                                           "otros": [x for x in asistentes if x != pid]})
+            except SinPresupuesto:
+                raise
+            except Exception as e:
+                self.log(dia, bloque, "aviso", quien=pid, texto=f"Una intervención no salió ({type(e).__name__}: {str(e)[:100]})")
+                n += 1
+                return {}
             linea = self._linea(dia, bloque, pid, texto, gesto)
             if linea:
                 lineas.append(linea)
@@ -682,7 +746,16 @@ class Sim:
                 actual = self._siguiente(asistentes, actual, r.get("a"), ultimo)
             # 4. el escribano escribe y lee el Libro
             sis, usu = prompts.escribano(M, E, escribano, asistentes, ctx, lineas)
-            rl = llamar("literario", sis, usu, "tertulia", 900, pista={"pid": escribano, "escribano": True})
+            rl = {}
+            for _ in range(2):
+                try:
+                    rl = self._leer_libro(llamar("literario", sis, usu, "tertulia", 1200, crudo=True, pista={"pid": escribano, "escribano": True}))
+                except SinPresupuesto:
+                    raise
+                except Exception as e:
+                    self.log(dia, bloque, "aviso", quien=escribano, texto=f"El Libro no salió ({type(e).__name__}: {str(e)[:100]})")
+                if rl.get("nota"):
+                    break
         except SinPresupuesto:
             rl = {}
         except Exception as e:
@@ -690,7 +763,14 @@ class Sim:
             rl = {}
         if len(lineas) < 2:
             return
-        nota = str(rl.get("nota") or "El escribano no llegó a escribir nada en el Libro.")[:1500]
+        if not rl.get("nota"):
+            # sin resumen no se inventa uno: la tertulia queda registrada tal cual
+            self.log(dia, bloque, "tertulia", asistentes=asistentes, cuestion=E["cuestion"], objetor=objetor, escribano=escribano,
+                     lineas=lineas, nota="", valoraciones={}, desacuerdos=[], adhesiones=[], cuestion_manana=E["cuestion"])
+            for pid in asistentes:
+                self.hoy(pid, f"Tertulia en el Ateneo sobre «{E['cuestion']}».", ctx)
+            return
+        nota = str(rl["nota"])[:1500]
         if rl.get("nota"):
             lineas.append({"quien": escribano, "texto": f"(lee en voz alta lo que ha escrito en el Libro) {nota}"})
         desac = [str(x)[:300] for x in (rl.get("desacuerdos") or [])][:5]
@@ -724,6 +804,7 @@ class Sim:
                     c["adhesiones"][pid] = str(x.get("postura", ""))[:40]
                     adh.append({"correspondencia": c["id"], "quien": pid, "postura": c["adhesiones"][pid]})
             self._aplicar_relaciones({pid: v.get("opiniones") or {}}, asistentes)
+            self._saber(pid, v.get("aprendido"))
             prop = v.get("propuesta")
             if isinstance(prop, dict) and prop.get("afirma"):
                 prop["propone"] = pid
@@ -826,6 +907,7 @@ class Sim:
             a["accion"] = "duerme"
             a["lugar"] = M.personajes[pid]["casa"]
             a["ausente_hasta"] = None
+        self.llegadas(dia)
         for info in E["lugares"].values():
             info["carga"] = round(info["carga"] * 0.7, 2)
         for f in ("multitud", "torre_abierta"):
@@ -836,6 +918,115 @@ class Sim:
             self.log(dia, "sueno", "fin", texto="Termina la semana en Suer.")
 
     # ------------------------------------------------------------------ ensayos
+    # ------------------------------------------------------------------ visiones
+    def visiones(self, dia, bloque, ctx):
+        M, E = self.M, self.E
+        log_v = E.setdefault("visiones", [])
+        if len(log_v) >= config.MAX_VISIONES_SEMANA or sum(1 for v in log_v if v["dia"] == dia) >= config.MAX_VISIONES_DIA:
+            return
+        candidatos = []
+        for pid, a in E["agentes"].items():
+            if a.get("accion") == "duerme" or a["lugar"] not in M.lugares:
+                continue
+            if sum(1 for v in log_v if v["quien"] == pid) >= config.MAX_VISIONES_PERSONA or any(v["quien"] == pid and v["dia"] == dia for v in log_v):
+                continue
+            st = a["estado"]
+            prob = config.VISION_PROB * max(0.2, 1 + 0.12 * (st["inquietud"] - 5) + 0.12 * (st["apertura"] - 5))
+            if bloque in ("alba", "crepusculo", "noche"):
+                prob *= 1.6
+            if a.get("accion") in ("contemplar", "excursion"):
+                prob *= 1.5
+            prob *= 1 + min(E["lugares"].get(a["lugar"], {}).get("carga", 0), 20) / 20
+            if self.rng.random() < prob:
+                candidatos.append(pid)
+        if not candidatos:
+            return
+        pid = self.rng.choice(candidatos)
+        lugar = E["agentes"][pid]["lugar"]
+        previas = [v["titulo"] for v in log_v]
+        try:
+            sis, usu = prompts.vision(M, E, pid, lugar, ctx, previas)
+            r = llamar("literario", sis, usu, "vision", 1000, pista={"pid": pid})
+        except Exception as e:
+            self.log(dia, bloque, "aviso", quien=pid, texto=f"Visión no generada ({type(e).__name__})")
+            return
+        texto = str(r.get("texto") or "").strip()
+        if not texto:
+            return
+        titulo, huella = str(r.get("titulo") or "Sin nombre")[:80], str(r.get("huella") or "")[:300]
+        st = E["agentes"][pid]["estado"]
+        ef = r.get("efecto") or {}
+        for k, lo, hi in (("inquietud", -2, 3), ("apertura", -1, 3), ("energia", -3, 1)):
+            st[k] = _clamp(st[k] + _clamp(ef.get(k, 0), lo, hi))
+        log_v.append({"dia": dia, "bloque": bloque, "quien": pid, "titulo": titulo})
+        if lugar in E["lugares"]:
+            E["lugares"][lugar]["carga"] += 2
+        self.log(dia, bloque, "vision", quien=pid, lugar=lugar, titulo=titulo, texto=texto[:2000], huella=huella)
+        self.hoy(pid, f"En {M.corto(lugar)} has vivido algo que nadie más ha visto: {texto[:500]} Te queda esto: {huella} "
+                      "Decides tú si lo cuentas, a quién y cómo.", ctx)
+
+    # ------------------------------------------------------------------ llegadas
+    def llegadas(self, dia):
+        M, E = self.M, self.E
+        nuevos = E.setdefault("nuevos", {})
+        if len(nuevos) >= config.MAX_LLEGADAS or dia >= config.DIAS - 1 or E.get("ensayo") and dia > 1:
+            return
+        partes = []
+        try:
+            eventos = [json.loads(l) for l in F_EVENTOS.read_text(encoding="utf-8").splitlines() if l.strip()]
+        except FileNotFoundError:
+            eventos = []
+        for e in eventos:
+            if e.get("dia") != dia:
+                continue
+            t = e.get("tipo")
+            if t == "conversacion":
+                rec = "; ".join(v for v in (e.get("recuerdos") or {}).values() if v)[:300]
+                partes.append(f"- Conversación en {M.corto(e['lugar'])} entre {', '.join(M.nombre(x) for x in e['quienes'] + ([e['secundario']] if e.get('secundario') else []))}: {rec}")
+            elif t == "tertulia" and e.get("nota"):
+                partes.append(f"- Tertulia: {e['nota']}")
+            elif t in ("anomalia", "vision"):
+                partes.append(f"- Algo extraño en {M.corto(e['lugar'])}: {(e.get('descripcion') or e.get('huella') or '')[:200]}")
+            elif t == "correspondencia":
+                partes.append(f"- Idea que circula: {e['correspondencia']['afirma']}")
+            elif t == "evento":
+                partes.append(f"- {e.get('titulo', '')}: {e.get('texto', '')}")
+        publicos = [l["id"] for l in M.lugares.values() if l.get("publico") and l["tipo"] not in ("casa", "masia", "montana")]
+        try:
+            sis, usu = prompts.llegada(M, E, dia, "\n".join(partes[-25:]) or "Un día tranquilo.", publicos)
+            r = llamar("literario", sis, usu, "llegada", 900, pista={})
+        except Exception as e:
+            self.log(dia, "sueno", "aviso", texto=f"Sin decisión sobre llegadas ({type(e).__name__})")
+            return
+        p = r.get("persona") if r.get("llega") else None
+        if not isinstance(p, dict) or not p.get("nombre"):
+            return
+        bloques = {b[0] for b in config.BLOQUES} - {"sueno"}
+        donde = {}
+        for l, bl in (p.get("donde") or {}).items():
+            if l in publicos and isinstance(bl, list):
+                ok = [b for b in bl if b in bloques]
+                if ok:
+                    donde[l] = ok
+        if not donde:
+            donde = {"cafe": ["manana", "tarde"]}
+        base = unicodedata.normalize("NFD", p["nombre"].split()[0].lower())
+        base = "".join(c for c in base if c.isalnum() and unicodedata.category(c) != "Mn") or "forastero"
+        sid, k = base, 2
+        while sid in M.secundarios or sid in M.personajes or sid in M.lugares:
+            sid, k = f"{base}{k}", k + 1
+        hexa = re.compile(r"^#[0-9a-fA-F]{6}$")
+        asp = p.get("aspecto") or {}
+        por_defecto = {"capa": "#7a6a9a", "pelo": "#4a3a2a", "piel": "#e2b694"}
+        aspecto = {c: (asp.get(c) if isinstance(asp.get(c), str) and hexa.match(asp.get(c)) else por_defecto[c]) for c in por_defecto}
+        nuevo = {"id": sid, "nombre": str(p["nombre"])[:60], "papel": str(p.get("papel") or "")[:140], "motivo": str(p.get("motivo") or "")[:300],
+                 "sabe": str(p.get("sabe") or "")[:500], "voz": str(p.get("voz") or "")[:200], "donde": donde, "aspecto": aspecto,
+                 "dia_llegada": dia, "desde": [dia + 1, "alba"], "nuevo": True}
+        nuevos[sid] = nuevo
+        M.secundarios[sid] = nuevo
+        E["secundarios_activos"].append(sid)
+        self.log(dia, "sueno", "llegada", quien=sid, persona=nuevo)
+
     def _material(self, pid):
         notas, convs, terts, anom = [], [], [], []
         try:
@@ -851,11 +1042,14 @@ class Sim:
             elif t == "conversacion" and pid in e.get("quienes", []):
                 otros = [self.M.nombre(x) for x in e["quienes"] if x != pid] + ([self.M.nombre(e["secundario"])] if e.get("secundario") else [])
                 suyas = [l["texto"] for l in e["lineas"] if l["quien"] == pid][:2]
-                convs.append(f"- Día {e['dia']}, con {', '.join(otros)} en {self.M.corto(e['lugar'])}: {e.get('resumen', '')} (dijo: «{' / '.join(suyas)}»)")
+                rec = (e.get("recuerdos") or {}).get(pid) or e.get("resumen", "")
+                convs.append(f"- Día {e['dia']}, con {', '.join(otros)} en {self.M.corto(e['lugar'])}: {rec} (dijo: «{' / '.join(suyas)}»)")
             elif t == "tertulia" and pid in e.get("asistentes", []) and not e.get("vacia"):
-                terts.append(f"- Día {e['dia']}: «{e.get('cuestion', '')}». {e.get('nota', '')}")
+                terts.append(f"- Día {e['dia']}: «{e.get('cuestion', '')}». {e.get('nota', '')} Se llevó: {(e.get('recuerdos') or {}).get(pid, '')}")
             elif t == "anomalia" and pid in e.get("presentes", []):
                 anom.append(f"- Día {e['dia']}, {self.M.corto(e['lugar'])}: {e.get('percepciones', {}).get(pid) or e.get('descripcion', '')}")
+            elif t == "vision" and e.get("quien") == pid:
+                anom.append(f"- Día {e['dia']}, {self.M.corto(e['lugar'])}, una experiencia que solo vivió {self.M.nombre(pid)}: {e.get('texto', '')} Le quedó: {e.get('huella', '')}")
         return {"notas": "\n".join(notas[-18:]), "conversaciones": "\n".join(convs[-16:]),
                 "tertulias": "\n".join(terts), "anomalias": "\n".join(anom)}
 
@@ -865,9 +1059,41 @@ class Sim:
         s = "".join(c for c in s if unicodedata.category(c) != "Mn")
         return "Suer_ensayo_" + "_".join(s.split())
 
+    @staticmethod
+    def _leer_ensayo(r):
+        if "_texto" not in r:
+            return r
+        t = r["_texto"].replace("\r", "")
+        cab, _, cuerpo = t.partition("\n---")
+        if not cuerpo.strip():
+            cab, cuerpo = "", t
+        d = {"ensayo": cuerpo.strip("-\n ")}
+        for linea in cab.splitlines():
+            k, _, v = linea.partition(":")
+            k = unicodedata.normalize("NFD", k).encode("ascii", "ignore").decode().strip().upper()
+            if k == "TITULO":
+                d["titulo"] = v.strip().strip("«»\"*")
+            elif k == "SUBTITULO":
+                d["subtitulo"] = v.strip().strip("«»\"*")
+            elif k == "LUGARES":
+                d["lugares"] = [x.strip() for x in v.split(",") if x.strip()]
+        return d
+
     def _ensayo_uno(self, pid):
         sis, usu = prompts.ensayo(self.M, self.E, pid, self._material(pid))
-        return llamar("literario", sis, usu, "ensayo", 4000, pista={"pid": pid, "nombre": self.M.personajes[pid]["nombre"]})
+        ultimo = None
+        for _ in range(2):
+            try:
+                r = self._leer_ensayo(llamar("literario", sis, usu, "ensayo", 5000, crudo=True,
+                                              pista={"pid": pid, "nombre": self.M.personajes[pid]["nombre"]}))
+                if len(str(r.get("ensayo", "")).split()) > 150:
+                    return r
+                ultimo = RuntimeError("ensayo demasiado corto")
+            except SinPresupuesto:
+                raise
+            except Exception as e:
+                ultimo = e
+        raise ultimo
 
     def ensayos_finales(self, dia):
         M, E = self.M, self.E
@@ -881,7 +1107,7 @@ class Sim:
                 try:
                     resultados[pid] = f.result()
                 except Exception as e:
-                    self.log(dia, "sueno", "aviso", quien=pid, texto=f"Ensayo no generado ({type(e).__name__})")
+                    self.log(dia, "sueno", "aviso", quien=pid, texto=f"Ensayo no generado ({type(e).__name__}: {str(e)[:120]})")
         todos = [("Title", "Ensayos de Suer", False),
                  ("Subtitle", "Ocho psicogeógrafos escriben la ciudad al final de una semana", False),
                  ("Autor", f"Semana que empezó el {E['inicio']}", False)]

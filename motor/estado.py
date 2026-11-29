@@ -53,6 +53,8 @@ def estado_inicial(mundo, inicio):
             "relaciones": {},
             "cuaderno": [],
             "leidos": [],
+            "aprendido": [],
+            "saberes": [],
             "plan": "",
             "sueno": "",
             "contar_sueno": None,

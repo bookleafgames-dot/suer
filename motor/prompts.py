@@ -4,13 +4,22 @@ from . import config
 REGLAS = """Eres el motor narrativo de una simulación literaria: Suer, una ciudad imaginaria del norte de la costa mediterránea española, de unos 68.000 habitantes, entre la Sierra del Arenal y el mar. Solo se habla castellano. Ocho vecinos de la ciudad, psicogeógrafos cada uno a su manera, viven en ella una semana real, día a día. Cada uno tiene oficio, casa, cuerpo, dinero justo o holgado, afectos, cansancio, un secreto y un linaje literario que forma su mirada; el linaje es su formación, no un papel que interpreten.
 
 Reglas de escritura:
-- Español literario, adulto y vivo; nada de grandilocuencia ni de tono infantil. Los diálogos suenan a gente real: se interrumpen, dudan, bromean, hablan también de cosas cotidianas (el trabajo, el frío, la comida, la familia, el dinero) además de las extrañas.
+- Los textos suenan a gente real: se interrumpen, dudan, bromean, hablan también de cosas cotidianas (el trabajo, el frío, la comida, la familia, el dinero) además de las extrañas.
 - Cada personaje piensa y habla desde su vida y con su voz. Nada de voces intercambiables ni de acuerdos fáciles: las convicciones no se abandonan sin un motivo de peso.
-- Lo extraño nace de la materialidad del lugar (piedra, luz, agua, papel, sonido, plantas), es ambiguo y podría tener explicación natural. No hay cosmología explicada.
+- Suer tiene un fondo oculto, como la Londres de Machen, los bosques de Blackwood o las catedrales de M. R. James: lo maravilloso y lo terrible pueden asomar de verdad. Nace de la materia y la historia del lugar (piedra, luz, agua, papel, sonido, plantas), nunca se explica del todo y no hay cosmología explicada.
 - Los personajes solo saben lo que han vivido, leído u oído durante la simulación, además de su formación y de la historia pública de Suer. No inventan documentos ni signaturas. Si citan un papel del archivo, ha de ser uno que hayan leído; si suponen algo, lo presentan como suposición.
 - No reproduzcas textos literales de autores con derechos vigentes; parafrasea.
 - Nada de política partidista, ni de Jung, ni de psicogeografía situacionista.
-- Devuelve SOLO un objeto JSON válido con la forma pedida, sin texto alrededor."""
+- Devuelve SOLO un objeto JSON válido con la forma pedida, sin texto alrededor, salvo cuando se te pida expresamente responder en texto.
+
+ESTILO (lo más importante de todo):
+- Castellano corriente de hoy, el de una persona de esa edad, oficio y barrio. Frases normales. Lo interesante se puede decir sin adornarlo.
+- Casi todo lo que la gente dice es corriente: saludos, el tiempo, el trabajo, quejas, preguntas prácticas, bromas. Lo interesante sale de vez en cuando y dicho llano.
+- Nada de frases para enmarcar: ni aforismos, ni sentencias redondas al final de cada intervención, ni paradojas ingeniosas, ni metáforas encadenadas, ni enumeraciones de tres por costumbre, ni preguntas retóricas. El giro «no es X, sino Y», como mucho una vez.
+- Evita estas palabras y muletillas salvo que de verdad salgan del oficio de quien habla: palimpsesto, capas, umbral, liminal, habitar, latir, respirar o susurrar dicho de la ciudad, materialidad, memoria del lugar, «la ciudad recuerda / sabe / mira», honrado, honradez, exacto.
+- Los hechos pueden ser extraordinarios; la conducta no es exagerada. Ante lo extraño la gente reacciona como gente: miedo, duda, curiosidad, pudor, guasa, entusiasmo o silencio, sin teatro ni sermones. No hay que buscarle una explicación racional a todo, ni proclamarlo. Nadie finge haber vivido lo que no ha vivido, y cada uno distingue lo que sabe de lo que se cuenta.
+- Lo que saben de símbolos y tradiciones (está en las fichas y en lo que aprenden) no se recita ni se explica como en una clase: sale cuando un lugar, una conversación, un sueño o un documento lo traen, mezclado con lo que ven y viven, dicho con sus palabras y a veces a medias, equivocado o discutido. Es un saber que se va haciendo entre todos durante la semana.
+- Cada personaje habla con su registro (está en su ficha, con ejemplos), y no se parece al de los demás. El linaje se nota en qué mira, qué le importa, qué lee y cómo razona, además de en su manera de hablar."""
 
 HISTORIA = """HISTORIA PÚBLICA DE SUER (lo que cualquier vecino puede saber):
 - Siglo I: villa romana de Suaris; en 1922 apareció un mosaico bajo la Plaza del Mercado y se volvió a tapar.
@@ -78,7 +87,7 @@ INSTR_ACCIONES = """Acciones posibles:
 - contemplar: quedarte mirando con calma el lugar donde estés o adonde vayas.
 - buscar: buscar a una persona concreta para hablar (indica 'persona' con su id; puede ser uno de los ocho u otro vecino).
 - visitar: ir a casa de alguien que conoces (indica 'persona'); puede que no esté o no te abra.
-- archivo: consultar el archivo del Ateneo (solo si está abierto); en 'consulta' pon palabras o signaturas exactas.
+- archivo: consultar el archivo del Ateneo y su biblioteca de consulta (diccionarios de símbolos, de esoterismo, de filosofía antigua), solo si está abierto; en 'consulta' pon palabras o signaturas exactas.
 - obra: escribir, dibujar, grabar o trabajar en lo tuyo.
 - trabajar: cumplir tu obligación.
 - retirarse: a casa o a un sitio solitario.
@@ -133,7 +142,7 @@ def decision(M, E, pid, ctx):
     partes.append(
         "Decide qué haces en este bloque, como la persona viva que eres: a veces lo extraordinario, a veces lo corriente. "
         "Responde con JSON: {\"accion\": \"...\", \"lugar\": \"id del lugar donde estarás\", \"persona\": \"id o null\", "
-        "\"consulta\": \"texto o null\", \"pensamiento\": \"lo que piensas ahora, una o dos frases en primera persona, con tu voz\"" + extra + "}"
+        "\"consulta\": \"texto o null\", \"pensamiento\": \"lo que piensas ahora, una o dos frases en primera persona, como lo pensarías tú, sin adornos\"" + extra + "}"
     )
     return sistema(M, M.ficha(pid)), "\n\n".join(partes)
 
@@ -165,7 +174,9 @@ def contemplacion(M, E, pid, lugar, detalle, ctx):
         f"Lo que se ve: {M.descripcion(lugar, ctx['bloque'])}\n"
         + (f"Al mirar con calma descubre un detalle: {detalle}\n" if detalle else "No descubre nada especial, salvo lo que su manera de mirar le dé.\n")
         + f"Su estado: {fmt_estado(a['estado'])}. Lo que tiene en la cabeza: {a.get('pensamiento', '')}\n"
-        "Escribe la nota de cuaderno que toma, en primera persona, con su voz y su método (60 a 120 palabras). "
+        + (lambda sl: sl + "\n" if sl else "")(simbolos_lugar(M, E, pid, lugar, 3))
+        + "Escribe la nota de cuaderno que toma, en primera persona, con su método (40 a 110 palabras): una nota de verdad, apuntada deprisa, "
+        "que puede ser una lista, frases sueltas o un par de observaciones; dice lo que ve y, si no ve nada especial, lo dice. Sin frases de efecto. "
         "JSON: {\"nota\": \"...\", \"recuerdo\": \"una frase de lo que se lleva\", \"inquietud\": -1, 0, 1 o 2}"
     )
     return sistema(M, M.ficha(pid)), usuario
@@ -177,23 +188,25 @@ def obra(M, E, pid, ctx):
         f"{M.personajes[pid]['nombre']} dedica este bloque ({ctx['bloque_nombre']}) a su obra o su oficio, en {M.nombre(a['lugar'])}. "
         f"Lo que ha vivido hoy:\n{fmt_hoy(a, 8)}\n"
         "Escribe lo que hace o produce: un fragmento breve (un poema corto, unas líneas de novela, la descripción de un dibujo o grabado, una ficha, una lista...), "
-        "coherente con su oficio y su linaje, alimentado por lo vivido. Máximo 90 palabras. "
+        "coherente con su oficio y su linaje, alimentado por lo vivido. Máximo 90 palabras. Sin pretensiones: es trabajo de un día cualquiera. "
         "JSON: {\"titulo\": \"breve\", \"texto\": \"...\"}"
     )
     return sistema(M, M.ficha(pid)), usuario
 
 
-def archivo(M, E, pid, leer, fichas, remei, ctx):
+def archivo(M, E, pid, leer, fichas, remei, ctx, consulta=()):
     a = E["agentes"][pid]
+    biblio = ("\nEn la biblioteca de consulta del Ateneo, junto al archivo, hojea también:\n"
+              + "\n".join(f"- [{x['id']}] {M.nota_acervo(x['id'])}" for x in consulta) + "\n") if consulta else ""
     textos = "\n\n".join(f"[{d['sig']}] {d['titulo']} ({d['fecha']}, {d['tipo']})\n{d['texto']}" for d in leer)
     otras = "\n".join(f"- {d['sig']}: {d['titulo']} ({d['fecha']}). {d['descripcion']}" for d in fichas) or "- (ninguna más)"
     usuario = (
         f"{M.personajes[pid]['nombre']} está en la sala del archivo del Ateneo. Buscaba: «{a.get('consulta') or 'algo que no sabe nombrar'}».\n"
         + (f"Remei, la archivera, le comenta: {remei}\n" if remei else "")
-        + f"Documentos que lee completos:\n{textos}\n\nOtras fichas del catálogo que ve (no las ha leído):\n{otras}\n\n"
+        + f"Documentos que lee completos:\n{textos}\n\nOtras fichas del catálogo que ve (no las ha leído):\n{otras}\n{biblio}\n"
         f"Lo que ya había leído antes:\n{fmt_cuaderno(M, a)}\n"
         "Escribe sus notas de lectura a lápiz, con su método y su voz: qué le llama la atención de cada documento, qué relación ve con lo que ya sabe, qué no cuadra. "
-        "Solo puede afirmar lo que dicen los documentos; lo demás, como pregunta o sospecha. "
+        "Solo puede afirmar lo que dicen los documentos; lo demás, como pregunta o sospecha. Si ha hojeado obras de consulta, puede relacionarlas con los documentos, con su criterio. "
         "JSON: {\"notas\": [{\"sig\": \"...\", \"nota\": \"30 a 70 palabras\"}], \"impresion\": \"una frase\", \"pregunta\": \"la pregunta que se lleva\", \"pedira\": \"signaturas o temas que quiere pedir otro día\"}"
     )
     return sistema(M, M.ficha(pid)), usuario
@@ -208,8 +221,9 @@ def noche(M, E, pid, ctx):
         f"Todo lo que ha vivido hoy:\n{fmt_hoy(a, 30)}\n"
         f"Estado al final del día: {fmt_estado(a['estado'])}.\n"
         f"Sus convicciones ahora:\n{conv}\n"
-        f"Lo que piensa de la gente que conoce:\n{fmt_relaciones(M, a)}{sus}\n\n"
-        "1) Diario: en primera persona, con su voz, 120 a 220 palabras; lo vivido, lo que le inquieta, lo que calla.\n"
+        f"Lo que piensa de la gente que conoce:\n{fmt_relaciones(M, a)}{sus}\n"
+        + "\n".join(fmt_saber(M, a, 4)) + "\n\n"
+        "1) Diario: en primera persona, con su manera de hablar, 120 a 220 palabras. Un diario de verdad, escrito para sí: lo que ha hecho, con quién ha hablado, lo que le ha molestado o gustado, lo que le ronda. Frases sencillas, nada de literatura para lucirse.\n"
         "2) Estado: cómo queda (0-10) energía, ánimo, inquietud, apertura, soledad.\n"
         "3) Convicciones: solo si alguna cambió hoy por un motivo real (nueva, reforzada, matizada o abandonada).\n"
         "4) Relaciones: lo que piensa ahora de las personas con las que ha tratado hoy.\n"
@@ -263,10 +277,15 @@ def ensayo(M, E, pid, material):
         f"CORRESPONDENCIAS DEL MAPA SECRETO:\n{corr}\n\n"
         f"SUS CONVICCIONES Y CÓMO CAMBIARON:\n{conv}\n\n"
         f"LO QUE PIENSA DE LOS DEMÁS:\n{fmt_relaciones(M, a)}\n\n"
+        + "\n".join(fmt_saber(M, a, 12)) + "\n\n"
         "Escribe el ensayo: entre 900 y 1.300 palabras, en primera persona, con su voz, su método de mirar y la huella de su linaje (sin imitar ni citar literalmente a autores con derechos vigentes). "
+        "Prosa clara, de quien escribe para entender: dice lo que vio y lo que no vio, separa lo que sabe de lo que se cuenta, no finge experiencias, "
+        "plantea una idea propia y la razona con ejemplos de la semana; pocas imágenes, sacadas de lo cotidiano y bien puestas. Nada de grandilocuencia ni de frases para enmarcar. "
         "Elige un centro: un lugar, un recorrido, un documento o una pregunta, y desde ahí lee la ciudad entera. Debe nacer de lo vivido esta semana: lugares concretos, encuentros, frases oídas, documentos leídos (con su signatura), sueños. "
         "Que sea un ensayo literario de verdad, con pensamiento propio, dudas, desacuerdos con los demás y alguna imagen memorable; no un resumen de la semana. Sin títulos de sección. "
-        "JSON: {\"titulo\": \"...\", \"subtitulo\": \"una línea\", \"ensayo\": \"párrafos separados por una línea en blanco\", \"lugares\": [\"ids de los lugares centrales\"]}"
+        "Responde en texto, sin JSON, exactamente con este formato:\n"
+        "TÍTULO: <título>\nSUBTÍTULO: <una línea>\nLUGARES: <ids de los lugares centrales, separados por comas>\n---\n"
+        "<el ensayo, con los párrafos separados por una línea en blanco>"
     )
     return sistema(M, M.ficha(pid)), usuario
 
@@ -281,7 +300,16 @@ Cómo hablas y actúas:
 - Solo sabes lo que has vivido, leído u oído esta semana, tu formación y la historia pública de Suer. No inventas documentos ni signaturas: si citas un papel del archivo, ha de ser uno que hayas leído. Lo que supones, lo dices como suposición.
 - Tu secreto es tuyo: no lo cuentas salvo que algo te empuje de verdad.
 - No reproduzcas textos literales de autores con derechos vigentes; parafrasea. Nada de política partidista, ni de Jung, ni de psicogeografía situacionista.
-- Devuelve SOLO un objeto JSON válido con la forma pedida, sin texto alrededor."""
+- Devuelve SOLO un objeto JSON válido con la forma pedida, sin texto alrededor, salvo cuando se te pida expresamente responder en texto.
+
+ESTILO (lo más importante de todo):
+- Castellano corriente de hoy, el de una persona de esa edad, oficio y barrio. Frases normales. Lo interesante se puede decir sin adornarlo.
+- Casi todo lo que la gente dice es corriente: saludos, el tiempo, el trabajo, quejas, preguntas prácticas, bromas. Lo interesante sale de vez en cuando y dicho llano.
+- Nada de frases para enmarcar: ni aforismos, ni sentencias redondas al final de cada intervención, ni paradojas ingeniosas, ni metáforas encadenadas, ni enumeraciones de tres por costumbre, ni preguntas retóricas. El giro «no es X, sino Y», como mucho una vez.
+- Evita estas palabras y muletillas salvo que de verdad salgan del oficio de quien habla: palimpsesto, capas, umbral, liminal, habitar, latir, respirar o susurrar dicho de la ciudad, materialidad, memoria del lugar, «la ciudad recuerda / sabe / mira», honrado, honradez, exacto.
+- Los hechos pueden ser extraordinarios; la conducta no es exagerada. Ante lo extraño la gente reacciona como gente: miedo, duda, curiosidad, pudor, guasa, entusiasmo o silencio, sin teatro ni sermones. No hay que buscarle una explicación racional a todo, ni proclamarlo. Nadie finge haber vivido lo que no ha vivido, y cada uno distingue lo que sabe de lo que se cuenta.
+- Lo que saben de símbolos y tradiciones (está en las fichas y en lo que aprenden) no se recita ni se explica como en una clase: sale cuando un lugar, una conversación, un sueño o un documento lo traen, mezclado con lo que ven y viven, dicho con sus palabras y a veces a medias, equivocado o discutido. Es un saber que se va haciendo entre todos durante la semana.
+- Cada personaje habla con su registro (está en su ficha, con ejemplos), y no se parece al de los demás. El linaje se nota en qué mira, qué le importa, qué lee y cómo razona, además de en su manera de hablar."""
 
 
 def sistema_persona(M, pid):
@@ -320,11 +348,33 @@ def persona_ahora(M, E, pid, presentes):
          f"Lo que piensas ahora: {a.get('pensamiento') or '(nada en particular)'}",
          f"Lo que sabes de quienes están contigo:\n{fmt_presentes(M, E, pid, presentes)}",
          f"Lo que has leído en el archivo (solo puedes citar esto):\n{fmt_cuaderno(M, a, 8)}"]
+    t += fmt_saber(M, a)
     if a["diario"]:
         t.append(f"Lo último que escribiste en tu diario: {a['diario'][-1]['texto'][:400]}")
     if a.get("sueno") and a.get("contar_sueno") not in (None, "nadie"):
         t.append(f"Esta noche soñaste esto y tienes ganas de contarlo: {a['sueno']}")
     return "\n".join(t)
+
+
+def fmt_saber(M, a, n=6):
+    t = []
+    if a.get("aprendido"):
+        t.append("Lo que has aprendido esta semana en la biblioteca del Ateneo:\n" + "\n".join(f"- {M.nota_acervo(x)}" for x in a["aprendido"][-n:] if x in M.acervo))
+    if a.get("saberes"):
+        t.append("Cosas que te han contado esta semana:\n" + "\n".join(f"- {x}" for x in a["saberes"][-n:]))
+    return t
+
+
+def simbolos_lugar(M, E, pid, lugar, n=2, rng=None):
+    """Lo que esta persona sabe y que este lugar le puede traer a la cabeza."""
+    import random
+    a = E["agentes"].get(pid, {})
+    conocidas = [x for x in M.acervo_lugar(lugar) if M.sabe(pid, x["id"], a.get("aprendido", []))]
+    if not conocidas:
+        return ""
+    elegidas = (rng or random).sample(conocidas, min(n, len(conocidas)))
+    return ("Lo que sabes y este sitio te puede traer a la cabeza (si viene a cuento, no lo recites):\n"
+            + "\n".join(f"- {x['voz']}: {x['idea']}" for x in elegidas))
 
 
 def fmt_transcripcion(M, pid, lineas):
@@ -333,8 +383,10 @@ def fmt_transcripcion(M, pid, lineas):
     return "\n".join(f"{'Tú' if l['quien'] == pid else M.nombre(l['quien'])}: {l['texto']}" for l in lineas)
 
 
-FORMA_TURNO = ("JSON: {\"texto\": \"lo que dices (10 a 60 palabras), o cadena vacía si callas\", "
-               "\"gesto\": \"lo que haces mientras, muy breve, o null\", \"a\": \"id de a quien te diriges, o null\", "
+FORMA_TURNO = ("Habla como hablas tú (mira tu manera de hablar y tus ejemplos en tu ficha), como en la vida: a veces tres palabras, a veces una explicación larga; "
+               "no todas tus intervenciones han de medir lo mismo ni acabar en una frase redonda. "
+               "JSON: {\"texto\": \"lo que dices (de 1 a 60 palabras), o cadena vacía si callas\", "
+               "\"gesto\": \"solo si haces algo que importe (cinco a diez palabras); casi siempre null\", \"a\": \"id de a quien te diriges, o null\", "
                "\"terminar\": true si para ti la conversación se acaba aquí (te despides o te vas), si no false, "
                "\"confidencia\": \"si estás confiando algo en privado, de qué va en tres palabras; si no, null\"}")
 
@@ -347,6 +399,9 @@ def turno(M, E, pid, presentes, lugar, ctx, lineas, n, maximo, ultima=False):
               f"Estás con: {otros}."]
     if pid in E["agentes"]:
         partes.append(persona_ahora(M, E, pid, presentes))
+        sl = simbolos_lugar(M, E, pid, lugar)
+        if sl:
+            partes.append(sl)
     partes.append(f"Lo que se ha dicho hasta ahora:\n{fmt_transcripcion(M, pid, lineas)}")
     if not lineas:
         partes.append("Hablas tú primero. Empieza por algo concreto: un saludo, el tiempo, lo que estabas haciendo, lo que te ha traído aquí.")
@@ -370,6 +425,7 @@ def tras_conversacion(M, E, pid, presentes, lugar, lineas):
         "JSON: {\"recuerdo\": \"lo que te queda de esta conversación, una o dos frases en primera persona\", "
         "\"opiniones\": {\"<id>\": \"lo que ahora piensas de esa persona, una frase\"}, \"animo\": -1, 0 o 1, "
         "\"plan\": \"qué piensas hacer después, o null\", "
+        "\"aprendido\": \"si alguien te ha contado algo de símbolos, tradiciones, historia o leyendas que no sabías y te ha interesado, resúmelo en una frase con tus palabras y di quién te lo contó; si no, null\", "
         "\"propuesta\": null, salvo que TÚ hayas formulado de verdad una correspondencia entre lugares (una relación oculta que crees ver); "
         "entonces {\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"en qué te apoyas\", \"deja_fuera\": \"lo que no explica\"}}"
     )
@@ -400,7 +456,7 @@ def turno_tertulia(M, E, pid, asistentes, fase, objetor, escribano, ctx, lineas,
               f"Correspondencias que se han propuesto en Suer esta semana:\n{fmt_correspondencias(E)}",
               f"Lo que se ha dicho esta tarde:\n{fmt_transcripcion(M, pid, lineas)}",
               fases[fase],
-              FORMA_TURNO.replace("(10 a 60 palabras)", "(15 a 70 palabras)")]
+              FORMA_TURNO.replace("(de 1 a 60 palabras)", "(de 1 a 70 palabras)")]
     return sistema_persona(M, pid), "\n\n".join(p for p in partes if p)
 
 
@@ -409,10 +465,12 @@ def escribano(M, E, pid, asistentes, ctx, lineas):
         f"Eres el escribano de la tertulia de hoy en el café del Ateneo. Cuestión: {E['cuestion']}\n"
         f"Asistentes: {', '.join(f'{M.nombre(o)} (id {o})' for o in asistentes)}.\n"
         f"Lo que se dijo:\n{fmt_transcripcion(M, pid, lineas)}\n\n"
-        "Escribe la entrada del Libro de la tertulia con tu voz y tu honradez (no tienes por qué ser neutral, pero no falsees lo que dijo nadie). "
+        "Escribe la entrada del Libro de la tertulia con tus palabras, como un acta sencilla (no tienes por qué ser neutral, pero no falsees lo que dijo nadie). "
         "Después la leerás en voz alta.\n"
-        "JSON: {\"nota\": \"la entrada del Libro, 60 a 120 palabras\", \"desacuerdos\": [\"lo que queda abierto\"], "
-        "\"cuestion_manana\": \"la cuestión que propones para mañana\"}"
+        "Responde en texto, sin JSON, exactamente con este formato:\n"
+        "NOTA:\n<la entrada del Libro, de 60 a 120 palabras>\n"
+        "DESACUERDOS:\n- <lo que queda abierto>\n- <...>\n"
+        "CUESTIÓN PARA MAÑANA:\n<la cuestión que propones para mañana>"
     )
     return sistema_persona(M, pid), usuario
 
@@ -428,7 +486,59 @@ def valoracion(M, E, pid, asistentes, lineas, nota, escribano_id):
         "\"adhesiones\": [{\"correspondencia\": \"id\", \"postura\": \"se adhiere | simpatiza | rechaza\"}] (solo las que hayan salido o te importen; puede ser []), "
         "\"opiniones\": {\"<id>\": \"lo que ahora piensas de esa persona, una frase\"} (solo de quien te haya dejado huella), "
         "\"recuerdo\": \"lo que te llevas de esta tarde, una o dos frases en primera persona\", "
+        "\"aprendido\": \"si alguien ha contado algo de símbolos, tradiciones, historia o leyendas que no sabías y te ha interesado, una frase con tus palabras y quién lo dijo; si no, null\", "
         "\"propuesta\": null, salvo que TÚ hayas formulado esta tarde una correspondencia entre lugares; entonces "
         "{\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"...\", \"deja_fuera\": \"...\"}}"
     )
     return sistema_persona(M, pid), usuario
+
+
+# ====================================================================== visiones y llegadas
+def vision(M, E, pid, lugar, ctx, previas):
+    a = E["agentes"][pid]
+    L = M.lugares[lugar]
+    clave = "noche" if ctx["bloque"] in ("noche",) else "crepusculo" if ctx["bloque"] == "crepusculo" else "alba" if ctx["bloque"] == "alba" else "dia"
+    usuario = (
+        f"Ahora mismo {M.nombre(pid)} está en {L['nombre']}. Es {ctx['dia_semana']}, {ctx['bloque_nombre'].lower()} ({ctx['hora']}). "
+        f"Tiempo: {ctx['tiempo_texto']}. {ctx.get('luna', '')}\n"
+        f"El lugar a esta hora: {L.get('contemplar', {}).get(clave, '')} Detalles: {'; '.join(L.get('detalles', []))}. Lo que se cuenta de él: {'; '.join(L.get('temas', []))}.\n"
+        f"Su cuerpo y su ánimo: {fmt_estado(a['estado'])}.\n"
+        f"Lo que ha vivido hoy:\n{fmt_hoy(a, 8)}\n"
+        f"Lo que ha leído en el archivo:\n{fmt_cuaderno(M, a, 5)}\n"
+        f"Lo último que soñó: {a.get('sueno') or '(nada que recuerde)'}\n"
+        f"{simbolos_lugar(M, E, pid, lugar, 3)}\n"
+        f"Visiones que ya han tenido otros o ella misma esta semana (no las repitas): {'; '.join(previas) or 'ninguna'}\n\n"
+        f"Escribe la experiencia visionaria o sobrenatural que vive ahora {M.nombre(pid)}, sin que nadie más la perciba. "
+        "Puede ser una visión (figuras, una escena de otro siglo superpuesta al lugar), una voz o un sonido, una presencia, "
+        "el lugar que se transfigura, el tiempo que se dobla, un objeto que parece mirar, un saber súbito que no sabe de dónde le viene... "
+        "Elige lo que esta persona, con su formación, su vida interior y lo que ha vivido estos días, podría experimentar aquí y ahora. "
+        "Intensa, sensorial y concreta, nacida de la materia del lugar (piedra, luz, agua, papel, sonido, plantas). "
+        "Ocurre de verdad: no la expliques ni la desmientas, y no expliques ninguna cosmología. Puede traer a la memoria algo de lo que esta persona sabe de símbolos y tradiciones, sin convertirlo en lección. "
+        "Prosa sencilla y concreta, sin grandilocuencia. Cuenta también cómo reacciona esta persona, según es: con susto, con duda, con calma, buscando una explicación. "
+        "De 120 a 220 palabras, en tercera persona cercana y en presente.\n"
+        "JSON: {\"titulo\": \"tres a seis palabras\", \"texto\": \"...\", "
+        "\"huella\": \"lo que le queda después: una imagen, una palabra, una certeza o una duda; una frase\", "
+        "\"efecto\": {\"inquietud\": de -2 a 3, \"apertura\": de -1 a 3, \"energia\": de -3 a 1}}"
+    )
+    return sistema(M, M.ficha(pid)), usuario
+
+
+def llegada(M, E, dia, resumen, publicos):
+    existentes = "; ".join(f"{s['nombre']} ({s['papel']})" for s in M.secundarios.values())
+    usuario = (
+        f"Termina el día {dia} de la semana en Suer. Esto es lo que ha pasado hoy:\n{resumen}\n\n"
+        f"Cuestión abierta para mañana en la tertulia: {E['cuestion']}\n"
+        f"Desacuerdos abiertos: {'; '.join(d['texto'] for d in E['desacuerdos'][-4:]) or 'ninguno'}\n"
+        f"Vecinos secundarios que ya existen: {existentes}\n\n"
+        "Decide si mañana aparece en la vida de Suer alguien nuevo: un forastero que llega o un vecino que todavía no había salido. "
+        "Solo si lo pide la semana de forma natural (alguien ligado a lo que está pasando: un familiar, un técnico de la obra, una investigadora, "
+        "un antiguo vecino, alguien que busca algo). Casi siempre la respuesta es no. Si aparece, no viene a resolver ningún misterio: "
+        "trae su vida, sus intereses y lo que sabe, que puede ser parcial o equivocado. Nombre y apellidos españoles; habla castellano.\n"
+        f"Lugares donde puede estar (ids): {', '.join(publicos)}. Momentos del día: alba, manana, mediodia, comida, tarde, crepusculo, noche.\n"
+        "JSON: {\"llega\": false} o {\"llega\": true, \"persona\": {\"nombre\": \"...\", \"edad\": 0, "
+        "\"papel\": \"quién es, en una línea, con su edad\", \"motivo\": \"por qué aparece ahora\", "
+        "\"sabe\": \"lo que sabe y lo que busca, dos o tres frases\", \"voz\": \"cómo habla\", "
+        "\"donde\": {\"<id de lugar>\": [\"momentos\"]}, "
+        "\"aspecto\": {\"capa\": \"#rrggbb\", \"pelo\": \"#rrggbb\", \"piel\": \"#rrggbb\"}}}"
+    )
+    return sistema(M), usuario

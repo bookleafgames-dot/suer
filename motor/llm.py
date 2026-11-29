@@ -71,8 +71,13 @@ def extraer_json(texto):
             texto = texto[4:]
     i, j = texto.find("{"), texto.rfind("}")
     if i < 0 or j < 0:
-        raise ValueError("sin JSON")
-    return json.loads(texto[i:j + 1])
+        raise ValueError("sin JSON: " + texto[:160].replace("\n", " "))
+    try:
+        # strict=False admite saltos de línea dentro de los textos
+        return json.loads(texto[i:j + 1], strict=False)
+    except json.JSONDecodeError:
+        obj, _ = json.JSONDecoder(strict=False).raw_decode(texto[i:])
+        return obj
 
 
 def _post(payload, clave):
@@ -90,11 +95,12 @@ def _post(payload, clave):
         return json.loads(r.read().decode("utf-8"))
 
 
-def llamar(nivel, sistema, usuario, tipo, max_tokens=1200, pista=None):
+def llamar(nivel, sistema, usuario, tipo, max_tokens=1200, pista=None, crudo=False):
     """Devuelve un dict con la respuesta JSON del modelo.
 
     nivel: 'rapido' o 'literario'. sistema: lista de textos (se cachean). tipo: nombre para el contador.
     pista: datos que usa el modo falso para inventar una respuesta coherente.
+    crudo: devuelve {"_texto": ...} sin pedir JSON (para prosa larga).
     """
     if os.environ.get("SUER_FALSO") == "1":
         from . import falso
@@ -117,6 +123,11 @@ def llamar(nivel, sistema, usuario, tipo, max_tokens=1200, pista=None):
             r = _post(payload, clave)
             CONTADOR.sumar(modelo, tipo, r.get("usage", {}))
             texto = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
+            if crudo:
+                if texto.strip():
+                    return {"_texto": texto.strip()}
+                ultimo_error = "respuesta vacía"
+                continue
             try:
                 return extraer_json(texto)
             except (ValueError, json.JSONDecodeError) as e:

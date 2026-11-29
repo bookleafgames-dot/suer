@@ -28,6 +28,9 @@ class Mundo:
         self.secundarios = {x["id"]: x for x in _leer("secundarios.json")["secundarios"]}
         self.calendario = _leer("calendario.json")
         self.documentos = {d["sig"]: d for d in _leer("fondo.json")["documentos"]}
+        ac = _leer("acervo.json")
+        self.fuentes_acervo = ac["fuentes"]
+        self.acervo = {n["id"]: n for n in ac["notas"]}
 
     # ---------- nombres ----------
     def nombre(self, ident):
@@ -131,9 +134,40 @@ class Mundo:
             f"Convicciones que no cede: {' '.join(p['convicciones'])}\n"
             f"Dudas abiertas: {' '.join(p['dudas'])}\n"
             f"Vida interior: {p['vida_interior']}\n"
-            f"Voz: {p['voz']} Ejemplos de cómo habla: «{'» «'.join(p['muestras'])}»\n"
+            f"Manera de hablar: {p['voz']}\nEjemplos de cómo habla en un día cualquiera: «{'» «'.join(p['muestras'])}»\n"
             f"Ante un posible acuerdo común: {p['ante_emergente']}\n"
+            f"LO QUE SABE DE SÍMBOLOS Y TRADICIONES (de sus lecturas de toda la vida; no lo recita, le sirve para mirar y pensar):\n"
+            + "\n".join(f"- {n['voz']}: {n['idea']}" for n in self.acervo_de(pid)) + "\n"
         )
+
+    # ---------- acervo ----------
+    def acervo_de(self, pid, n=16):
+        propias = [x for x in self.acervo.values() if pid in x["de"]]
+        propias.sort(key=lambda x: (bool(x["lugares"]), x["de"].index(pid)))
+        return propias[:n]
+
+    def sabe(self, pid, nid, aprendido=()):
+        return nid in aprendido or any(x["id"] == nid for x in self.acervo_de(pid))
+
+    def acervo_lugar(self, lugar):
+        return [x for x in self.acervo.values() if lugar in x["lugares"]]
+
+    def nota_acervo(self, nid):
+        x = self.acervo[nid]
+        return f"{x['voz']} ({self.fuentes_acervo.get(x['fuente'], x['fuente'])}): {x['idea']}"
+
+    def buscar_acervo(self, consulta, excluir=(), n=2):
+        palabras = [w for w in re.findall(r"[a-z0-9]+", normal(consulta or "")) if len(w) > 2]
+        res = []
+        for x in self.acervo.values():
+            if x["id"] in excluir:
+                continue
+            claves = " ".join(normal(c) for c in x["claves"] + [x["voz"]])
+            puntos = sum(2 if w in claves.split() else 1 for w in palabras if w in claves)
+            if puntos:
+                res.append((puntos, x))
+        res.sort(key=lambda t: -t[0])
+        return [x for _, x in res[:n]]
 
     # ---------- archivo ----------
     def buscar(self, consulta, desbloqueados, excluir=(), n=6):

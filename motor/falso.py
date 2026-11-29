@@ -31,7 +31,8 @@ def responder(tipo, p):
     if tipo == "conversacion":
         if p.get("tras"):
             out = {"recuerdo": "Me voy pensando en lo que ha dicho del pabellón 6.", "opiniones": {o: "Me ha sorprendido, para bien." for o in p.get("otros", [])},
-                   "animo": 1, "plan": "Volver al archivo.", "propuesta": None}
+                   "animo": 1, "plan": "Volver al archivo.", "propuesta": None,
+                   "aprendido": R.choice([None, "Que las familias judías se llevaron las llaves de sus casas en 1492 (me lo contó Jordi)."])}
             if R.random() < 0.15:
                 out["propuesta"] = {"afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.", "lugares": ["campanario", "sanatorio"],
                                     "apoyo": "Lo que se ve desde la ventana de poniente.", "deja_fuera": "Por qué."}
@@ -50,6 +51,7 @@ def responder(tipo, p):
                 "impresion": "Hay un hueco en 1911.", "pregunta": "¿Quién arrancó el pliego?", "pedira": "AS-2-08"}
     if tipo == "tertulia":
         if p.get("escribano"):
+            return {"_texto": "NOTA:\nSe discutió sin acuerdo; queda abierta la pregunta de quién decide qué se conserva.\nDESACUERDOS:\n- Si lo que se oye en la rambla es memoria o agua.\nCUESTIÓN PARA MAÑANA:\n¿Quién tiene derecho a cerrar una puerta de la ciudad?"}
             return {"nota": "Se discutió sin acuerdo; queda abierta la pregunta de quién decide qué se conserva.",
                     "desacuerdos": ["Si lo que se oye en la rambla es memoria o agua."],
                     "cuestion_manana": "¿Quién tiene derecho a cerrar una puerta de la ciudad?"}
@@ -73,5 +75,15 @@ def responder(tipo, p):
         return {"descripcion": "Por un momento, la luz cambia y parece oírse algo bajo el suelo.", "percepciones": {i: "Lo percibe a su manera." for i in p["ids"]}}
     if tipo == "ensayo":
         par = ["La ciudad no se deja leer de una vez. " * 12, "Esta semana caminé por la Judería y por la rambla. " * 10, "Al final, lo que queda es una pregunta. " * 10]
-        return {"titulo": f"La puerta que da abajo", "subtitulo": f"Ensayo de {p.get('nombre', '')}", "ensayo": "\n\n".join(par), "lugares": ["juderia", "puente"]}
+        return {"_texto": f"TÍTULO: La puerta que da abajo\nSUBTÍTULO: Ensayo de {p.get('nombre', '')}\nLUGARES: juderia, puente\n---\n" + "\n\n".join(par)}
+    if tipo == "vision":
+        return {"titulo": "La campana bajo el agua", "texto": "Durante un instante la piedra se vuelve húmeda y oye, muy abajo, una campana que no toca nadie. " * 4,
+                "huella": "Una campana que suena bajo el agua.", "efecto": {"inquietud": 2, "apertura": 2, "energia": -1}}
+    if tipo == "llegada":
+        if R.random() < 0.6:
+            return {"llega": False}
+        return {"llega": True, "persona": {"nombre": "Lucía Ferrándiz Soler", "edad": 34, "papel": "Arqueóloga de la Diputación, 34 años",
+                "motivo": "Viene a revisar el solar del pabellón 6 antes del derribo.", "sabe": "Sabe de mosaicos romanos y de expedientes de obra; busca un plano de 1891.",
+                "voz": "Rápida, técnica, con humor seco.", "donde": {"cafe": ["alba", "comida"], "sanatorio": ["manana", "tarde"], "ateneo": ["mediodia"]},
+                "aspecto": {"capa": "#1f9e7a", "pelo": "#3a2a20", "piel": "#e8b892"}}}
     return {}

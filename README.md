@@ -23,6 +23,10 @@ Simulación psicogeográfica en directo: ocho vecinos de Suer, una ciudad imagin
 - **Gasto**: aparece al pie de la web. El motor pasa al modelo barato si llega a 30 $ y se detiene a los 38 $ (`motor/config.py`). El tope de la Consola de Anthropic protege además la clave.
 - **Pausar**: Actions → Suer → `···` → *Disable workflow*. Para seguir, *Enable workflow*.
 - **Ensayos finales**: la última noche, tras los diarios, cada personaje escribe su ensayo psicogeográfico (900–1.300 palabras) a partir de lo que vivió. Aparecen en la sección «Ensayos de Suer» y se descargan en Word, uno a uno o los ocho juntos. Si quieres que los reescriban, orden `ensayos` (aprox. 0,3 $).
+- **Interiores**: toca un edificio en el plano para entrar y ver quién está dentro; con «Seguir a…» la cámara entra y sale con la persona.
+- **Visiones**: de vez en cuando, al azar, alguien vive una experiencia visionaria que nadie más percibe (máx. 2 al día, 8 a la semana). Decide luego si la cuenta.
+- **Acervo**: `mundo/acervo.json` reúne notas sobre símbolos y tradiciones (redactadas a partir de diccionarios de símbolos y de esoterismo, sin copiar sus textos). Cada personaje sabe las de su linaje; el resto se aprende en la biblioteca del Ateneo o porque alguien lo cuenta. Se ve en la ficha, pestaña «Lo que sabe».
+- **Gente nueva**: cada noche la IA decide si aparece alguien en Suer (casi nunca; como mucho 2 en la semana).
 - GitHub puede retrasar las ejecuciones programadas en horas de mucha carga; el motor recupera los bloques pendientes en la ejecución siguiente.
 
 ## Ajustes

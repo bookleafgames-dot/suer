@@ -30,6 +30,15 @@ MAX_TURNOS_CONVERSACION = 12
 UMBRAL_CARGA = 14
 MAX_ANOMALIAS_SEMANA = 4
 
+# Experiencias visionarias: le ocurren a una sola persona, al azar
+VISION_PROB = 0.02           # probabilidad base por persona despierta y bloque
+MAX_VISIONES_DIA = 2
+MAX_VISIONES_PERSONA = 2     # en toda la semana
+MAX_VISIONES_SEMANA = 8
+
+# Gente nueva: cada noche la IA decide si aparece alguien (casi nunca)
+MAX_LLEGADAS = 2
+
 # Susurros: si es True, solo cuentan los del dueño del repositorio
 SUSURROS_SOLO_DUENO = False
 
