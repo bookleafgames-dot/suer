@@ -12,7 +12,7 @@ from .estado import F_EVENTOS, REGISTRO, hora as hora_de, momento, weekday as we
 from .llm import CONTADOR, SinPresupuesto, llamar
 
 ACCIONES = {"caminar", "contemplar", "buscar", "visitar", "archivo", "obra", "trabajar", "retirarse",
-            "tertulia", "excursion", "faltar"}
+            "tertulia", "excursion", "faltar", "iniciativa"}
 _lock = threading.Lock()
 
 
@@ -33,6 +33,12 @@ class Sim:
         for a in E["agentes"].values():
             a.setdefault("aprendido", [])
             a.setdefault("saberes", [])
+        E.setdefault("iniciativas", [])
+        E.setdefault("locales", {})
+        for lid in M.lugares:
+            E["lugares"].setdefault(lid, {"carga": 0})
+        for lid, v in E["locales"].items():
+            self._abrir_local(lid, v)
 
     # ------------------------------------------------------------------ contexto
     def contexto(self, dia, bloque):
@@ -112,6 +118,11 @@ class Sim:
             ayer += f"- En la tertulia del Ateneo: {E['libro'][-1]['nota']}\n"
         for c in E["correspondencias"][-2:]:
             ayer += f"- Se habla de una idea: {c['afirma']}\n"
+        for i in E.get("iniciativas", []):
+            if i.get("dia_inauguracion") == dia - 1:
+                ayer += f"- Se ha inaugurado «{i['nombre']}», impulsada por {M.nombre(i['impulsa'])}.\n"
+            elif i["estado"] == "en marcha" and i["dia_inicio"] == dia - 1:
+                ayer += f"- Se comenta que {M.nombre(i['impulsa'])} quiere poner en marcha «{i['nombre']}».\n"
         for n in E.get("nuevos", {}).values():
             if n.get("dia_llegada") == dia - 1:
                 ayer += f"- Se ha visto por Suer a {n['nombre']}, {n['papel']}. {n.get('motivo', '')}\n"
@@ -126,6 +137,7 @@ class Sim:
         E["noticias"][str(dia)] = items
         ctx["noticias"] = items
         self.log(dia, "alba", "noticias", noticias=items)
+        self._obstaculos(dia, ctx)
         agenda = [{"bloque": e["bloque"], "hora": hora_de(e["bloque"]), "titulo": e["titulo"], "texto": e["texto"], "lugar": e["lugar"]}
                   for e in M.calendario["eventos"] if e["dia"] == dia]
         self.log(dia, "alba", "agenda", eventos=agenda)
@@ -335,6 +347,8 @@ class Sim:
                 self.archivo(dia, bloque, ctx, pid)
             elif acc == "tertulia":
                 asistentes.append(pid)
+            elif acc == "iniciativa":
+                self.iniciativa(dia, bloque, ctx, pid, f["d"].get("iniciativa"))
             elif acc in ("contemplar", "obra") or (acc == "caminar" and self.rng.random() < 0.35) or \
                     (acc == "excursion" and bloque == "mediodia"):
                 if notas < config.MAX_NOTAS_LITERARIAS:
@@ -631,6 +645,8 @@ class Sim:
             if r.get("plan") and str(r["plan"]).lower() not in ("null", "none"):
                 E["agentes"][pid]["plan"] = str(r["plan"])[:200]
             self._saber(pid, r.get("aprendido"))
+            if r.get("apoya"):
+                self._apoyar(dia, bloque, ctx, pid, str(r["apoya"]), "después de una conversación")
             otros = [M.nombre(x) for x in hablantes if x != pid]
             self.hoy(pid, f"Conversación con {', '.join(otros)} en {M.corto(lugar)}. Te quedas con esto: {recuerdos[pid] or 'nada en particular'}", ctx)
             k = "|".join(sorted(ids))
@@ -805,6 +821,8 @@ class Sim:
                     adh.append({"correspondencia": c["id"], "quien": pid, "postura": c["adhesiones"][pid]})
             self._aplicar_relaciones({pid: v.get("opiniones") or {}}, asistentes)
             self._saber(pid, v.get("aprendido"))
+            if v.get("apoya"):
+                self._apoyar(dia, bloque, ctx, pid, str(v["apoya"]), "después de la tertulia")
             prop = v.get("propuesta")
             if isinstance(prop, dict) and prop.get("afirma"):
                 prop["propone"] = pid
@@ -908,6 +926,8 @@ class Sim:
             a["lugar"] = M.personajes[pid]["casa"]
             a["ausente_hasta"] = None
         self.llegadas(dia)
+        self._revisar_iniciativas(dia)
+        self.cronica(dia, ctx)
         for info in E["lugares"].values():
             info["carga"] = round(info["carga"] * 0.7, 2)
         for f in ("multitud", "torre_abierta"):
@@ -971,27 +991,8 @@ class Sim:
         nuevos = E.setdefault("nuevos", {})
         if len(nuevos) >= config.MAX_LLEGADAS or dia >= config.DIAS - 1 or E.get("ensayo") and dia > 1:
             return
-        partes = []
-        try:
-            eventos = [json.loads(l) for l in F_EVENTOS.read_text(encoding="utf-8").splitlines() if l.strip()]
-        except FileNotFoundError:
-            eventos = []
-        for e in eventos:
-            if e.get("dia") != dia:
-                continue
-            t = e.get("tipo")
-            if t == "conversacion":
-                rec = "; ".join(v for v in (e.get("recuerdos") or {}).values() if v)[:300]
-                partes.append(f"- Conversación en {M.corto(e['lugar'])} entre {', '.join(M.nombre(x) for x in e['quienes'] + ([e['secundario']] if e.get('secundario') else []))}: {rec}")
-            elif t == "tertulia" and e.get("nota"):
-                partes.append(f"- Tertulia: {e['nota']}")
-            elif t in ("anomalia", "vision"):
-                partes.append(f"- Algo extraño en {M.corto(e['lugar'])}: {(e.get('descripcion') or e.get('huella') or '')[:200]}")
-            elif t == "correspondencia":
-                partes.append(f"- Idea que circula: {e['correspondencia']['afirma']}")
-            elif t == "evento":
-                partes.append(f"- {e.get('titulo', '')}: {e.get('texto', '')}")
-        publicos = [l["id"] for l in M.lugares.values() if l.get("publico") and l["tipo"] not in ("casa", "masia", "montana")]
+        partes = self._resumen_dia(dia)
+        publicos = [l["id"] for l in M.lugares.values() if l.get("publico") and l["tipo"] not in ("casa", "masia", "montana") and not l.get("vacio")]
         try:
             sis, usu = prompts.llegada(M, E, dia, "\n".join(partes[-25:]) or "Un día tranquilo.", publicos)
             r = llamar("literario", sis, usu, "llegada", 1300, pista={})
@@ -1026,6 +1027,194 @@ class Sim:
         M.secundarios[sid] = nuevo
         E["secundarios_activos"].append(sid)
         self.log(dia, "sueno", "llegada", quien=sid, persona=nuevo)
+
+    def _resumen_dia(self, dia, diarios=False):
+        M = self.M
+        partes = []
+        try:
+            eventos = [json.loads(l) for l in F_EVENTOS.read_text(encoding="utf-8").splitlines() if l.strip()]
+        except FileNotFoundError:
+            eventos = []
+        for e in eventos:
+            if e.get("dia") != dia:
+                continue
+            t = e.get("tipo")
+            if t == "conversacion":
+                rec = "; ".join(f"{M.nombre(k).split()[0]}: {v}" for k, v in (e.get("recuerdos") or {}).items() if v)[:400]
+                partes.append(f"- Conversación en {M.corto(e['lugar'])} entre {', '.join(M.nombre(x) for x in e['quienes'] + ([e['secundario']] if e.get('secundario') else []))}. {rec}")
+            elif t == "tertulia" and e.get("nota"):
+                partes.append(f"- Tertulia sobre «{e.get('cuestion', '')}»: {e['nota']} Desacuerdos: {'; '.join(e.get('desacuerdos') or [])}")
+            elif t == "anomalia":
+                partes.append(f"- Algo extraño en {M.corto(e['lugar'])}: {e.get('descripcion', '')[:300]}")
+            elif t == "vision":
+                partes.append(f"- Visión de {M.nombre(e['quien'])} en {M.corto(e['lugar'])} («{e.get('titulo', '')}»): {e.get('huella', '')}")
+            elif t == "correspondencia":
+                partes.append(f"- Idea que circula: {e['correspondencia']['afirma']} (la propone {M.nombre(e['correspondencia']['propone'])})")
+            elif t == "evento":
+                partes.append(f"- {e.get('titulo', '')}: {e.get('texto', '')}")
+            elif t == "archivo" and e.get("pregunta"):
+                partes.append(f"- {M.nombre(e['quien'])} lee en el archivo {', '.join(e.get('leidos') or [])} y se queda con: {e['pregunta']}")
+            elif t in ("iniciativa", "inauguracion"):
+                partes.append(f"- {e.get('texto', '')[:300]}")
+            elif t == "llegada":
+                partes.append(f"- Aparece en Suer {e['persona']['nombre']}, {e['persona']['papel']}.")
+            elif t == "diario" and diarios:
+                partes.append(f"- Diario de {M.nombre(e['quien'])}: {e.get('texto', '')[:500]}")
+        return partes
+
+    # ------------------------------------------------------------------ crónica del día (para quien mira, no para ellos)
+    def cronica(self, dia, ctx):
+        partes = self._resumen_dia(dia, diarios=True)
+        if not partes:
+            return
+        try:
+            sis, usu = prompts.cronica(self.M, self.E, dia, ctx, "\n".join(partes)[:16000])
+            r = llamar("literario", sis, usu, "cronica", 2200, pista={"dia": dia})
+        except Exception as e:
+            self.log(dia, "sueno", "aviso", texto=f"Crónica del día no escrita ({type(e).__name__}: {str(e)[:100]})")
+            return
+        texto = str(r.get("texto") or "").strip()
+        if texto:
+            self.log(dia, "sueno", "cronica", titulo=str(r.get("titulo") or f"Día {dia}")[:160], texto=texto[:4000],
+                     destacados=[str(x)[:200] for x in (r.get("destacados") or [])][:5])
+
+    # ------------------------------------------------------------------ iniciativas
+    def _ini(self, iid):
+        return next((i for i in self.E["iniciativas"] if i["id"] == iid), None)
+
+    def _abrir_local(self, lid, v):
+        l = self.M.lugares.get(lid)
+        if not l:
+            return
+        l.update({"nombre": v["nombre"], "corto": v["corto"], "vacio": False, "funcion": v.get("funcion", l["funcion"]),
+                  "horario": {"bloques": ["manana", "mediodia", "comida", "tarde", "crepusculo"]}, "temas": ["iniciativa", v["corto"]],
+                  "detalles": (v.get("piezas") or []) + l.get("detalles", [])[:1]})
+
+    def iniciativa(self, dia, bloque, ctx, pid, d):
+        M, E = self.M, self.E
+        if not isinstance(d, dict):
+            return
+        paso = str(d.get("paso") or "").strip()[:300]
+        ini = self._ini(str(d.get("id") or ""))
+        if ini and ini["estado"] in ("en marcha",):
+            if pid != ini["impulsa"] and pid not in ini["apoyos"]:
+                self._apoyar(dia, bloque, ctx, pid, ini["id"], paso or "se suma")
+            else:
+                self._avanzar(dia, bloque, ctx, ini, pid, paso or "trabaja en ella")
+            return
+        # nueva
+        activas = [i for i in E["iniciativas"] if i["estado"] == "en marcha"]
+        if any(i["impulsa"] == pid for i in activas):
+            ini = next(i for i in activas if i["impulsa"] == pid)
+            self._avanzar(dia, bloque, ctx, ini, pid, paso or "sigue con lo suyo")
+            return
+        if len(activas) >= config.MAX_INICIATIVAS_ACTIVAS or not d.get("nombre"):
+            return
+        parecida = next((i for i in activas if i["nombre"].strip().lower() == str(d["nombre"]).strip().lower()), None)
+        if parecida:
+            self._apoyar(dia, bloque, ctx, pid, parecida["id"], paso or "se suma")
+            return
+        local = d.get("local") if d.get("local") in M.lugares and M.lugares[d.get("local")].get("vacio") else None
+        if local and any(i.get("local") == local and i["estado"] != "abandonada" for i in E["iniciativas"]):
+            local = None
+        ini = {"id": f"I{len(E['iniciativas']) + 1}", "nombre": str(d["nombre"])[:120], "que": str(d.get("que") or "")[:400],
+               "impulsa": pid, "apoyos": [], "local": local, "progreso": 1, "objetivo": 3 + (1 if local else 0) + self.rng.randint(0, 1),
+               "estado": "en marcha", "dia_inicio": dia, "ultimo_avance": dia, "obstaculo": None, "historial": []}
+        E["iniciativas"].append(ini)
+        texto = f"{M.nombre(pid)} se propone crear «{ini['nombre']}»{' en ' + M.corto(local) if local else ''}: {ini['que']} {paso}".strip()
+        ini["historial"].append({"dia": dia, "bloque": bloque, "texto": texto, "quien": pid})
+        self.log(dia, bloque, "iniciativa", quien=pid, iniciativa=ini["id"], fase="nueva", nombre=ini["nombre"], texto=texto)
+        self.hoy(pid, f"Has decidido poner en marcha «{ini['nombre']}». {paso}", ctx)
+
+    def _avanzar(self, dia, bloque, ctx, ini, pid, paso):
+        M = self.M
+        if any(h.get("quien") == pid and h["dia"] == dia for h in ini["historial"]):
+            return  # una vez al día por persona
+        ini["progreso"] += 1
+        ini["ultimo_avance"] = dia
+        if ini.get("obstaculo") and pid == ini["impulsa"]:
+            paso += f" (y se ocupa de esto: {ini['obstaculo']})"
+            ini["obstaculo"] = None
+        texto = f"{M.nombre(pid)} trabaja en «{ini['nombre']}»: {paso}"
+        ini["historial"].append({"dia": dia, "bloque": bloque, "texto": texto, "quien": pid})
+        self.log(dia, bloque, "iniciativa", quien=pid, iniciativa=ini["id"], fase="avance", nombre=ini["nombre"], texto=texto,
+                 progreso=ini["progreso"], objetivo=ini["objetivo"])
+        self.hoy(pid, f"Dedicas un rato a «{ini['nombre']}»: {paso}", ctx)
+        if ini["progreso"] >= ini["objetivo"] and not ini.get("obstaculo"):
+            self._inaugurar(dia, bloque, ctx, ini)
+
+    def _apoyar(self, dia, bloque, ctx, pid, iid, como):
+        M, E = self.M, self.E
+        ini = self._ini(iid)
+        if not ini or ini["estado"] != "en marcha" or pid == ini["impulsa"] or pid in ini["apoyos"] or pid not in E["agentes"]:
+            return
+        ini["apoyos"].append(pid)
+        texto = f"{M.nombre(pid)} se suma a «{ini['nombre']}» ({como})."
+        ini["historial"].append({"dia": dia, "bloque": bloque, "texto": texto, "quien": pid})
+        ini["progreso"] += 1
+        ini["ultimo_avance"] = dia
+        self.log(dia, bloque, "iniciativa", quien=pid, iniciativa=ini["id"], fase="apoyo", nombre=ini["nombre"], texto=texto,
+                 progreso=ini["progreso"], objetivo=ini["objetivo"])
+        self.hoy(pid, f"Te has sumado a «{ini['nombre']}», que impulsa {M.nombre(ini['impulsa'])}.", ctx)
+        self.hoy(ini["impulsa"], f"{M.nombre(pid)} se ha sumado a «{ini['nombre']}».", ctx)
+        if ini["progreso"] >= ini["objetivo"] and not ini.get("obstaculo"):
+            self._inaugurar(dia, bloque, ctx, ini)
+
+    def _obstaculos(self, dia, ctx):
+        M, E = self.M, self.E
+        for ini in E.get("iniciativas", []):
+            if ini["estado"] != "en marcha" or ini.get("obstaculo") or self.rng.random() > (0.3 if ini.get("local") else 0.15):
+                continue
+            opciones = ["Falta dinero: hay que poner algo de cada uno o buscarlo.", "Alguien tiene que hablar con el Ayuntamiento: Xavier Prats dice que «lo mirará»."]
+            if ini.get("local"):
+                opciones += [f"El dueño de {M.corto(ini['local'])} quiere cobrar más de lo hablado.", f"Hay una gotera en {M.corto(ini['local'])} y hay que arreglarla antes de abrir.",
+                             "Piden un papel del Registro que nadie tiene."]
+            else:
+                opciones += ["Nadie se pone de acuerdo en el nombre.", "La imprenta tarda más de lo previsto."]
+            ini["obstaculo"] = self.rng.choice(opciones)
+            ini["objetivo"] += 1
+            texto = f"Un problema con «{ini['nombre']}»: {ini['obstaculo']}"
+            ini["historial"].append({"dia": dia, "bloque": "alba", "texto": texto})
+            self.log(dia, "alba", "iniciativa", quien=ini["impulsa"], iniciativa=ini["id"], fase="obstaculo", nombre=ini["nombre"], texto=texto)
+            self.hoy(ini["impulsa"], texto, ctx)
+
+    def _revisar_iniciativas(self, dia):
+        for ini in self.E.get("iniciativas", []):
+            if ini["estado"] == "en marcha" and dia - ini["ultimo_avance"] >= 2:
+                ini["estado"] = "abandonada"
+                texto = f"«{ini['nombre']}» se queda en nada: hace días que nadie la mueve."
+                ini["historial"].append({"dia": dia, "bloque": "sueno", "texto": texto})
+                self.log(dia, "sueno", "iniciativa", quien=ini["impulsa"], iniciativa=ini["id"], fase="abandonada", nombre=ini["nombre"], texto=texto)
+
+    def _inaugurar(self, dia, bloque, ctx, ini):
+        M, E = self.M, self.E
+        if sum(1 for i in E["iniciativas"] if i["estado"] == "inaugurada") >= config.MAX_INAUGURACIONES:
+            return
+        try:
+            sis, usu = prompts.inauguracion(M, E, ini, ctx)
+            r = llamar("literario", sis, usu, "inauguracion", 1400, pista={"nombre": ini["nombre"]})
+        except Exception as e:
+            self.log(dia, bloque, "aviso", texto=f"Inauguración aplazada ({type(e).__name__}: {str(e)[:100]})")
+            return
+        ini["estado"] = "inaugurada"
+        ini["dia_inauguracion"] = dia
+        piezas = [str(x)[:160] for x in (r.get("piezas") or [])][:5]
+        interior = r.get("interior") if r.get("interior") in ("museo", "sala", "taller", "club") else "sala"
+        corto = str(r.get("nombre_corto") or ini["nombre"])[:40]
+        texto = str(r.get("texto") or "")[:1500]
+        if ini.get("local"):
+            v = {"nombre": ini["nombre"], "corto": corto, "interior": interior, "piezas": piezas, "iniciativa": ini["id"],
+                 "funcion": f"{ini['que']} (lo impulsa {M.nombre(ini['impulsa'])})"}
+            E["locales"][ini["local"]] = v
+            self._abrir_local(ini["local"], v)
+            if ini["local"] in E["lugares"]:
+                E["lugares"][ini["local"]]["carga"] += 3
+        ini["historial"].append({"dia": dia, "bloque": bloque, "texto": f"Se inaugura «{ini['nombre']}»."})
+        self.log(dia, bloque, "inauguracion", quien=ini["impulsa"], iniciativa=ini["id"], nombre=ini["nombre"], corto=corto, local=ini.get("local"),
+                 interior=interior, piezas=piezas, texto=texto, apoyos=ini["apoyos"])
+        for p in [ini["impulsa"]] + ini["apoyos"]:
+            self.hoy(p, f"Hoy se inaugura «{ini['nombre']}», en lo que has puesto tu tiempo. {texto[:300]}", ctx)
+            E["agentes"][p]["estado"]["animo"] = _clamp(E["agentes"][p]["estado"]["animo"] + 1)
 
     def _material(self, pid):
         notas, convs, terts, anom = [], [], [], []

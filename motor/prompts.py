@@ -77,6 +77,25 @@ def fmt_cuaderno(M, a, n=6):
     return "\n".join(f"- {c['sig']} «{M.documentos[c['sig']]['titulo']}»: {c['nota']}" for c in a["cuaderno"][-n:] if c["sig"] in M.documentos) or "- (nada leído todavía)"
 
 
+def fmt_iniciativas(M, E, n=6):
+    ini = [i for i in E.get("iniciativas", []) if i["estado"] != "abandonada"][-n:]
+    if not ini:
+        return "- (ninguna todavía)"
+    out = []
+    for i in ini:
+        apoyos = ", ".join(M.nombre(x) for x in i["apoyos"]) or "nadie más"
+        extra = f"; ahora mismo: {i['obstaculo']}" if i.get("obstaculo") and i["estado"] == "en marcha" else ""
+        sitio = f"; en {M.corto(i['local'])}" if i.get("local") else ""
+        out.append(f"- [{i['id']}] {i['nombre']} ({i['estado']}): {i['que']} La impulsa {M.nombre(i['impulsa'])}; se han sumado: {apoyos}{sitio}{extra}")
+    return "\n".join(out)
+
+
+def fmt_locales(M, E):
+    usados = {i.get("local") for i in E.get("iniciativas", []) if i["estado"] != "abandonada"}
+    libres = [f"{l['id']} ({l['nombre']})" for l in M.lugares.values() if l.get("vacio") and l["id"] not in usados]
+    return ", ".join(libres) or "ninguno"
+
+
 def fmt_correspondencias(E, n=5):
     c = [x for x in E["correspondencias"] if x.get("estado") != "rechazada"][-n:]
     return "\n".join(f"- [{x['id']}] {x['afirma']} (lugares: {', '.join(x['lugares'])}; propuesta por {x['propone']})" for x in c) or "- (ninguna)"
@@ -93,7 +112,8 @@ INSTR_ACCIONES = """Acciones posibles:
 - retirarse: a casa o a un sitio solitario.
 - tertulia: solo en el crepúsculo, ir a la tertulia del café del Ateneo.
 - excursion: solo al alba o por la mañana, subir todo el día a San Miguel del Arenal (vuelves al crepúsculo).
-- faltar: no cumplir tu obligación; explica por qué en el pensamiento."""
+- faltar: no cumplir tu obligación; explica por qué en el pensamiento.
+- iniciativa: proponer, impulsar o sumarte a algo que quieres crear en Suer: un pequeño museo, una exposición, una sala de lectura, una ruta señalizada, una revista, una sociedad, una placa, una recogida de firmas, una función... Solo si de verdad te nace de lo que estás viviendo; no es obligatorio ni frecuente. Rellena 'iniciativa'."""
 
 
 def decision(M, E, pid, ctx):
@@ -124,6 +144,7 @@ def decision(M, E, pid, ctx):
     partes.append(f"Cuestión de la tertulia de hoy (19:00, café del Ateneo): {E['cuestion']}")
     partes.append(f"Correspondencias propuestas en la tertulia:\n{fmt_correspondencias(E)}")
     partes.append(f"Lo que has leído en el archivo:\n{fmt_cuaderno(M, a)}")
+    partes.append(f"Iniciativas en Suer:\n{fmt_iniciativas(M, E)}\nLocales vacíos que se pueden usar: {fmt_locales(M, E)}")
     partes.append(f"Gente que conoces:\n{fmt_relaciones(M, a)}")
     abiertos = []
     for l in M.lugares.values():
@@ -142,7 +163,10 @@ def decision(M, E, pid, ctx):
     partes.append(
         "Decide qué haces en este bloque, como la persona viva que eres: a veces lo extraordinario, a veces lo corriente. "
         "Responde con JSON: {\"accion\": \"...\", \"lugar\": \"id del lugar donde estarás\", \"persona\": \"id o null\", "
-        "\"consulta\": \"texto o null\", \"pensamiento\": \"lo que piensas ahora, una o dos frases en primera persona, como lo pensarías tú, sin adornos\"" + extra + "}"
+        "\"consulta\": \"texto o null\", "
+        "\"iniciativa\": null, o si la acción es 'iniciativa': {\"id\": \"id de una iniciativa existente, o null si es nueva\", \"nombre\": \"nombre, si es nueva\", "
+        "\"que\": \"qué es y para qué, si es nueva\", \"local\": \"id de un local vacío si necesita sitio propio, o null\", \"paso\": \"qué haces hoy por ella, una frase\"}, "
+        "\"pensamiento\": \"lo que piensas ahora, una o dos frases en primera persona, como lo pensarías tú, sin adornos\"" + extra + "}"
     )
     return sistema(M, M.ficha(pid)), "\n\n".join(partes)
 
@@ -421,11 +445,13 @@ def tras_conversacion(M, E, pid, presentes, lugar, lineas):
         f"Acabas de hablar en {M.nombre(lugar)} con {', '.join(M.nombre(o) for o in otros)}. Esto es lo que se dijo:\n"
         f"{fmt_transcripcion(M, pid, lineas)}\n\n"
         f"Lo que sabías de ellos antes:\n{fmt_presentes(M, E, pid, presentes)}\n\n"
+        f"Iniciativas en Suer:\n{fmt_iniciativas(M, E)}\n\n"
         "Piensa en lo que te llevas de esta conversación, desde ti.\n"
         "JSON: {\"recuerdo\": \"lo que te queda de esta conversación, una o dos frases en primera persona\", "
         "\"opiniones\": {\"<id>\": \"lo que ahora piensas de esa persona, una frase\"}, \"animo\": -1, 0 o 1, "
         "\"plan\": \"qué piensas hacer después, o null\", "
         "\"aprendido\": \"si alguien te ha contado algo de símbolos, tradiciones, historia o leyendas que no sabías y te ha interesado, resúmelo en una frase con tus palabras y di quién te lo contó; si no, null\", "
+        "\"apoya\": \"id de una iniciativa de Suer a la que decides sumarte después de esta conversación, o null (casi siempre null)\", "
         "\"propuesta\": null, salvo que TÚ hayas formulado de verdad una correspondencia entre lugares (una relación oculta que crees ver); "
         "entonces {\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"en qué te apoyas\", \"deja_fuera\": \"lo que no explica\"}}"
     )
@@ -454,6 +480,7 @@ def turno_tertulia(M, E, pid, asistentes, fase, objetor, escribano, ctx, lineas,
               f"Noticias del día: {'; '.join(n['titulo'] for n in ctx.get('noticias', [])) or 'ninguna'}",
               f"Desacuerdos que quedaron abiertos otros días:\n{desac}",
               f"Correspondencias que se han propuesto en Suer esta semana:\n{fmt_correspondencias(E)}",
+              f"Iniciativas en Suer:\n{fmt_iniciativas(M, E)}",
               f"Lo que se ha dicho esta tarde:\n{fmt_transcripcion(M, pid, lineas)}",
               fases[fase],
               FORMA_TURNO.replace("(de 1 a 60 palabras)", "(de 1 a 70 palabras)")]
@@ -482,11 +509,13 @@ def valoracion(M, E, pid, asistentes, lineas, nota, escribano_id):
         f"{'Tu' if pid == escribano_id else 'El'} resumen para el Libro{'' if pid == escribano_id else ', escrito por ' + M.nombre(escribano_id)}: {nota}\n\n"
         f"Lo que sabías de los demás:\n{fmt_presentes(M, E, pid, asistentes)}\n\n"
         f"Correspondencias propuestas en Suer:\n{fmt_correspondencias(E)}\n\n"
+        f"Iniciativas en Suer:\n{fmt_iniciativas(M, E)}\n\n"
         "JSON: {\"valoracion\": \"acepta | matiza | rechaza: motivo breve, sobre el resumen del Libro\", "
         "\"adhesiones\": [{\"correspondencia\": \"id\", \"postura\": \"se adhiere | simpatiza | rechaza\"}] (solo las que hayan salido o te importen; puede ser []), "
         "\"opiniones\": {\"<id>\": \"lo que ahora piensas de esa persona, una frase\"} (solo de quien te haya dejado huella), "
         "\"recuerdo\": \"lo que te llevas de esta tarde, una o dos frases en primera persona\", "
         "\"aprendido\": \"si alguien ha contado algo de símbolos, tradiciones, historia o leyendas que no sabías y te ha interesado, una frase con tus palabras y quién lo dijo; si no, null\", "
+        "\"apoya\": \"id de una iniciativa de Suer a la que decides sumarte después de esta tarde, o null (casi siempre null)\", "
         "\"propuesta\": null, salvo que TÚ hayas formulado esta tarde una correspondencia entre lugares; entonces "
         "{\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"...\", \"deja_fuera\": \"...\"}}"
     )
@@ -540,5 +569,33 @@ def llegada(M, E, dia, resumen, publicos):
         "\"sabe\": \"lo que sabe y lo que busca, dos o tres frases\", \"voz\": \"cómo habla\", "
         "\"donde\": {\"<id de lugar>\": [\"momentos\"]}, "
         "\"aspecto\": {\"capa\": \"#rrggbb\", \"pelo\": \"#rrggbb\", \"piel\": \"#rrggbb\"}}}"
+    )
+    return sistema(M), usuario
+
+
+# ====================================================================== iniciativas y crónica
+def inauguracion(M, E, ini, ctx):
+    gente = ", ".join(M.nombre(x) for x in [ini["impulsa"]] + ini["apoyos"])
+    sitio = f"en {M.nombre(ini['local'])} ({M.lugares[ini['local']].get('funcion', '')} Detalles: {'; '.join(M.lugares[ini['local']].get('detalles', []))})" if ini.get("local") else "sin sitio propio"
+    usuario = (
+        f"Hoy, {ctx['dia_semana']} ({ctx['bloque_nombre'].lower()}), se inaugura o se pone en marcha en Suer: «{ini['nombre']}». {ini['que']}\n"
+        f"La impulsa {M.nombre(ini['impulsa'])}; han ayudado: {gente}. Lugar: {sitio}.\n"
+        f"Cómo ha ido hasta llegar aquí:\n" + "\n".join(f"- día {h['dia']}: {h['texto']}" for h in ini["historial"][-8:]) + "\n\n"
+        "Cuenta cómo es ese momento, como lo contaría un vecino que estuvo: quién va, qué hay, qué se dice, qué falla, alguna reacción de la ciudad. "
+        "Sin solemnidad: es una cosa pequeña de una ciudad media. De 80 a 150 palabras.\n"
+        "JSON: {\"texto\": \"...\", \"nombre_corto\": \"nombre breve para un rótulo, dos o tres palabras\", "
+        "\"interior\": \"museo | sala | taller | club\", \"piezas\": [\"tres a cinco cosas concretas que hay dentro o que la forman\"]}"
+    )
+    return sistema(M), usuario
+
+
+def cronica(M, E, dia, ctx, resumen):
+    usuario = (
+        f"Termina el día {dia} ({ctx['dia_semana']}) de la semana en Suer. Esto es lo que ha pasado, en bruto:\n{resumen}\n\n"
+        "Escribe la crónica del día para quien sigue la simulación desde fuera y no ha podido leerlo todo: lo importante, lo curioso, "
+        "quién se ha acercado o se ha distanciado de quién, qué se ha descubierto, qué ha quedado en el aire. Como un buen cronista local: "
+        "claro, concreto, con algo de gracia, sin adjetivos de más ni solemnidad. Llama a la gente por su nombre de pila. "
+        "Puedes contar lo que han escrito en sus diarios, porque esta crónica no la leen ellos. De 250 a 400 palabras, en tres a cinco párrafos.\n"
+        "JSON: {\"titulo\": \"...\", \"texto\": \"párrafos separados por una línea en blanco\", \"destacados\": [\"tres a cinco frases cortas con lo más importante\"]}"
     )
     return sistema(M), usuario

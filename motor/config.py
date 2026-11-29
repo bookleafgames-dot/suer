@@ -36,6 +36,10 @@ MAX_VISIONES_DIA = 2
 MAX_VISIONES_PERSONA = 2     # en toda la semana
 MAX_VISIONES_SEMANA = 8
 
+# Iniciativas: cosas que los vecinos deciden crear (un museo, una revista, una ruta...)
+MAX_INICIATIVAS_ACTIVAS = 4
+MAX_INAUGURACIONES = 4
+
 # Gente nueva: cada noche la IA decide si aparece alguien (casi nunca)
 MAX_LLEGADAS = 2
 

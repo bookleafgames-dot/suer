@@ -26,6 +26,8 @@ Simulación psicogeográfica en directo: ocho vecinos de Suer, una ciudad imagin
 - **Interiores**: toca un edificio en el plano para entrar y ver quién está dentro; con «Seguir a…» la cámara entra y sale con la persona.
 - **Visiones**: de vez en cuando, al azar, alguien vive una experiencia visionaria que nadie más percibe (máx. 2 al día, 8 a la semana). Decide luego si la cuenta.
 - **Acervo**: `mundo/acervo.json` reúne notas sobre símbolos y tradiciones (redactadas a partir de diccionarios de símbolos y de esoterismo, sin copiar sus textos). Cada personaje sabe las de su linaje; el resto se aprende en la biblioteca del Ateneo o porque alguien lo cuenta. Se ve en la ficha, pestaña «Lo que sabe».
+- **Iniciativas**: si les nace, los vecinos pueden proponer y sacar adelante cosas (un pequeño museo, una ruta, una revista…). Cuestan días y apoyos, pueden toparse con problemas o quedarse en nada; si se inauguran en uno de los cuatro locales vacíos, aparecen en el plano con su interior. Sección «Lo que se ha hecho en Suer».
+- **Ayer en Suer**: cada noche un cronista resume el día para quien mira (los vecinos no lo leen).
 - **Gente nueva**: cada noche la IA decide si aparece alguien en Suer (casi nunca; como mucho 2 en la semana).
 - GitHub puede retrasar las ejecuciones programadas en horas de mucha carga; el motor recupera los bloques pendientes en la ejecución siguiente.
 

@@ -17,8 +17,12 @@ def responder(tipo, p):
             return {"accion": "trabajar", "lugar": p["obligacion"]["lugar"], "pensamiento": "Toca trabajar, qué remedio."}
         if p.get("bloque") == "crepusculo" and R.random() < 0.7:
             return {"accion": "tertulia", "lugar": "ateneo", "pensamiento": "A ver qué dicen hoy en el café."}
-        acc = R.choice(["caminar", "contemplar", "buscar", "archivo", "obra", "contemplar"])
+        acc = R.choice(["caminar", "contemplar", "buscar", "archivo", "obra", "contemplar", "iniciativa"])
         d = {"accion": acc, "lugar": R.choice(ab), "pensamiento": R.choice(FRASES)}
+        if acc == "iniciativa":
+            d["iniciativa"] = R.choice([{"id": "I1", "paso": "Habla con el dueño del local y limpia el escaparate."},
+                                        {"id": None, "nombre": "Gabinete de las cosas de Suer", "que": "Un pequeño museo con lo que la ciudad ha ido tirando.", "local": "local_pozo", "paso": "Pregunta por el alquiler."},
+                                        {"id": None, "nombre": "Ruta de las seis caras", "que": "Una ruta señalizada con azulejos por los sitios de la leyenda.", "local": None, "paso": "Dibuja el recorrido."}])
         if acc == "buscar":
             d["persona"] = R.choice([x for x in p["personajes"] if x != p["pid"]] + ["remei", "pep"])
         if acc == "archivo":
@@ -32,7 +36,8 @@ def responder(tipo, p):
         if p.get("tras"):
             out = {"recuerdo": "Me voy pensando en lo que ha dicho del pabellón 6.", "opiniones": {o: "Me ha sorprendido, para bien." for o in p.get("otros", [])},
                    "animo": 1, "plan": "Volver al archivo.", "propuesta": None,
-                   "aprendido": R.choice([None, "Que las familias judías se llevaron las llaves de sus casas en 1492 (me lo contó Jordi)."])}
+                   "aprendido": R.choice([None, "Que las familias judías se llevaron las llaves de sus casas en 1492 (me lo contó Jordi)."]),
+                   "apoya": R.choice([None, None, "I1", "I2"])}
             if R.random() < 0.15:
                 out["propuesta"] = {"afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.", "lugares": ["campanario", "sanatorio"],
                                     "apoyo": "Lo que se ve desde la ventana de poniente.", "deja_fuera": "Por qué."}
@@ -76,6 +81,12 @@ def responder(tipo, p):
     if tipo == "ensayo":
         par = ["La ciudad no se deja leer de una vez. " * 12, "Esta semana caminé por la Judería y por la rambla. " * 10, "Al final, lo que queda es una pregunta. " * 10]
         return {"_texto": f"TÍTULO: La puerta que da abajo\nSUBTÍTULO: Ensayo de {p.get('nombre', '')}\nLUGARES: juderia, puente\n---\n" + "\n\n".join(par)}
+    if tipo == "inauguracion":
+        return {"texto": "Vino poca gente pero vino. Pep trajo un termo de café y alguien se dejó un paraguas. " * 3, "nombre_corto": "Gabinete",
+                "interior": "museo", "piezas": ["La llave de una casa de la Judería", "Una foto de 1911 rota", "Un azulejo con una rosa de seis pétalos"]}
+    if tipo == "cronica":
+        return {"titulo": f"Un día de rumores en Suer", "texto": "Fue un día de paseos cortos y conversaciones largas. " * 6 + "\n\n" + "Por la tarde, la tertulia no llegó a nada, como casi siempre. " * 5,
+                "destacados": ["Adrià oye voces en el café", "Marta sigue la pista de una furgoneta", "Nadie se pone de acuerdo en la tertulia"]}
     if tipo == "vision":
         return {"titulo": "La campana bajo el agua", "texto": "Durante un instante la piedra se vuelve húmeda y oye, muy abajo, una campana que no toca nadie. " * 4,
                 "huella": "Una campana que suena bajo el agua.", "efecto": {"inquietud": 2, "apertura": 2, "energia": -1}}

@@ -972,6 +972,142 @@
    },
    "detalles": [],
    "anomalias": []
+  },
+  {
+   "id": "local_pozo",
+   "nombre": "Bajo vacío de la calle del Pozo",
+   "corto": "Bajo del Pozo",
+   "tipo": "local",
+   "x": 18,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    19,
+    12
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Local vacío con un cartel de «Se alquila». Fue una mercería. Podría servir para algo.",
+   "gente": "nadie; algún curioso que se asoma",
+   "temas": [
+    "local vacío",
+    "se alquila"
+   ],
+   "contemplar": {
+    "alba": "La persiana bajada, con un cartel de «Se alquila» descolorido.",
+    "dia": "Por la rendija se ve un mostrador viejo y cajas apiladas.",
+    "crepusculo": "La luz de la farola entra por el cristal sucio del escaparate.",
+    "noche": "Persiana bajada; un gato duerme en el escalón."
+   },
+   "detalles": [
+    "En el escaparate, un rótulo pintado a mano: «Mercería Abril, desde 1931».",
+    "El suelo es hidráulico, con una rosa de seis pétalos en el centro."
+   ],
+   "anomalias": [],
+   "vacio": true
+  },
+  {
+   "id": "local_mayor",
+   "nombre": "Antigua tienda de la calle Mayor",
+   "corto": "Tienda de la calle Mayor",
+   "tipo": "local",
+   "x": 26,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    26,
+    7
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Antigua tienda de ultramarinos cerrada desde hace años; el dueño la traspasa barata.",
+   "gente": "nadie; algún curioso que se asoma",
+   "temas": [
+    "local vacío",
+    "se alquila"
+   ],
+   "contemplar": {
+    "alba": "Rótulo esmaltado de ultramarinos, medio borrado.",
+    "dia": "Estanterías vacías y un mostrador de mármol que nadie se ha llevado.",
+    "crepusculo": "El reflejo del cielo naranja en el escaparate polvoriento.",
+    "noche": "La calle Mayor en silencio; el escaparate apagado."
+   },
+   "detalles": [
+    "Las estanterías llegan al techo y tienen una escalera con ruedas.",
+    "Huele todavía, muy débil, a bacalao y a canela."
+   ],
+   "anomalias": [],
+   "vacio": true
+  },
+  {
+   "id": "local_rambla",
+   "nombre": "Almacén junto a la rambla",
+   "corto": "Almacén de la rambla",
+   "tipo": "local",
+   "x": 22,
+   "y": 20,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    22,
+    21
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Almacén de una antigua cordelería, con un patio que da a la rambla. Se alquila.",
+   "gente": "nadie; algún curioso que se asoma",
+   "temas": [
+    "local vacío",
+    "se alquila"
+   ],
+   "contemplar": {
+    "alba": "La niebla de la rambla entra por la puerta del patio.",
+    "dia": "Una nave con vigas de madera y rollos de cuerda olvidados.",
+    "crepusculo": "El agua de la rambla suena al fondo del patio.",
+    "noche": "El portón cerrado con una cadena oxidada."
+   },
+   "detalles": [
+    "En una viga hay una marca de agua de la riada de 1874.",
+    "Sobre la puerta, una herradura clavada al revés."
+   ],
+   "anomalias": [],
+   "vacio": true
+  },
+  {
+   "id": "local_estacion",
+   "nombre": "Antigua consigna de la calle de la Estación",
+   "corto": "Consigna de la Estación",
+   "tipo": "local",
+   "x": 31,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "puerta": [
+    31,
+    7
+   ],
+   "publico": true,
+   "horario": "siempre",
+   "funcion": "Antigua consigna de equipajes, cerrada desde que se modernizó la estación. El Ayuntamiento la cede para usos culturales si alguien lo pide.",
+   "gente": "nadie; algún curioso que se asoma",
+   "temas": [
+    "local vacío",
+    "se alquila"
+   ],
+   "contemplar": {
+    "alba": "Pasan los primeros viajeros sin mirar la puerta cerrada.",
+    "dia": "Un mostrador largo con casilleros numerados detrás.",
+    "crepusculo": "Se oye un tren de mercancías que no para.",
+    "noche": "Bajo la farola, el número 23 de un casillero brilla un poco."
+   },
+   "detalles": [
+    "Los casilleros van del 1 al 40; falta el 13.",
+    "En el mostrador alguien grabó con navaja una fecha: 1911."
+   ],
+   "anomalias": [],
+   "vacio": true
   }
  ]
 }
