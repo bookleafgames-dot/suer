@@ -471,6 +471,7 @@ class Sim:
                 if presentes and self.rng.random() < 0.22:
                     escenas.append(([i], self.rng.choice(presentes)))
                     ocupados.add(i)
+        trabajos = []
         for ids, sec in escenas[:config.MAX_CONVERSACIONES]:
             if sec is None and len(ids) < 2:
                 continue
@@ -479,53 +480,123 @@ class Sim:
                 presentes = M.secundarios_en(lugar, bloque, dia, E["secundarios_activos"])
                 if presentes and self.rng.random() < 0.3:
                     sec = self.rng.choice(presentes)
-            self.conversacion(dia, bloque, ctx, ids, sec, lugar)
+            trabajos.append((ids, sec, lugar))
+        # Las conversaciones son de grupos distintos: pueden ocurrir a la vez
+        with cf.ThreadPoolExecutor(max_workers=3) as ex:
+            for f in [ex.submit(self.conversacion, dia, bloque, ctx, ids, sec, lugar) for ids, sec, lugar in trabajos]:
+                try:
+                    f.result()
+                except Exception as e:
+                    self.log(dia, bloque, "aviso", texto=f"Conversación interrumpida ({type(e).__name__}: {str(e)[:100]})")
+
+    # Cada intervención la decide quien habla, con su memoria y nada más.
+    def _hablar(self, sis, usu, tipo, quien, pista):
+        r = llamar("literario", sis, usu, tipo, 500, pista=pista)
+        texto = str(r.get("texto") or "").strip()
+        gesto = str(r.get("gesto") or "").strip()
+        if gesto.lower() in ("null", "none", "ninguno", "-"):
+            gesto = ""
+        return r, texto[:700], gesto[:160]
+
+    def _siguiente(self, hablantes, actual, destino, ultimo):
+        candidatos = [h for h in hablantes if h != actual]
+        if destino in candidatos:
+            return destino
+        # quien lleva más rato sin hablar, con algo de azar entre empatados
+        return min(candidatos, key=lambda h: (ultimo.get(h, -1), self.rng.random()))
+
+    def _linea(self, dia, bloque, quien, texto, gesto):
+        if not texto and not gesto:
+            return None
+        linea = {"quien": quien, "texto": (f"({gesto}) " if gesto else "") + (texto or "…")}
+        self._comprobar_citas(dia, bloque, quien, linea)
+        return linea
 
     def conversacion(self, dia, bloque, ctx, ids, sec, lugar):
         M, E = self.M, self.E
-        try:
-            sis, usu = prompts.conversacion(M, E, ids, sec, lugar, ctx)
-            r = llamar("literario", sis, usu, "conversacion", 2200,
-                       pista={"ids": ids, "sec": sec, "lugar": lugar, "muestras": {i: M.personajes[i]["muestras"] for i in ids}})
-        except Exception as e:
-            self.log(dia, bloque, "aviso", texto=f"Conversación no generada ({type(e).__name__}: {str(e)[:100]})")
-            return
-        validos = set(ids) | ({sec} if sec else set())
-        lineas = []
-        for l in r.get("lineas", [])[:config.MAX_TURNOS_CONVERSACION + 2]:
-            q, t = l.get("quien"), str(l.get("texto", "")).strip()
-            if q in validos and t:
-                linea = {"quien": q, "texto": t[:700]}
-                self._comprobar_citas(dia, bloque, q, linea)
+        hablantes = list(ids) + ([sec] if sec else [])
+        maximo = config.MAX_TURNOS_CONVERSACION
+        actual, lineas, ultimo, silencios = ids[0], [], {}, 0
+        confidencias = []
+        n = 0
+        while n < maximo:
+            try:
+                sis, usu = prompts.turno(M, E, actual, hablantes, lugar, ctx, lineas, n, maximo)
+                r, texto, gesto = self._hablar(sis, usu, "conversacion", actual,
+                                               {"pid": actual, "n": n, "muestras": M.personajes.get(actual, {}).get("muestras")})
+            except Exception as e:
+                self.log(dia, bloque, "aviso", texto=f"Conversación cortada ({type(e).__name__}: {str(e)[:100]})")
+                break
+            linea = self._linea(dia, bloque, actual, texto, gesto)
+            if linea:
                 lineas.append(linea)
+            silencios = 0 if texto else silencios + 1
+            ultimo[actual] = n
+            n += 1
+            if r.get("confidencia") and texto and actual in E["agentes"]:
+                confidencias.append((actual, str(r["confidencia"])[:80]))
+            if silencios >= len(hablantes):
+                break
+            siguiente = self._siguiente(hablantes, actual, r.get("a"), ultimo)
+            if r.get("terminar") and len(lineas) >= 3:
+                try:
+                    sis, usu = prompts.turno(M, E, siguiente, hablantes, lugar, ctx, lineas, n, maximo, ultima=True)
+                    _, texto, gesto = self._hablar(sis, usu, "conversacion", siguiente, {"pid": siguiente, "n": n})
+                    linea = self._linea(dia, bloque, siguiente, texto, gesto)
+                    if linea:
+                        lineas.append(linea)
+                except Exception:
+                    pass
+                break
+            actual = siguiente
         if len(lineas) < 2:
             return
-        resumen = str(r.get("resumen", ""))[:300]
-        self.log(dia, bloque, "conversacion", lugar=lugar, quienes=ids, secundario=sec, lineas=lineas, resumen=resumen)
-        self._aplicar_relaciones(r.get("relaciones", {}), ids)
-        for pid, delta in (r.get("animo") or {}).items():
-            if pid in E["agentes"]:
-                e = E["agentes"][pid]["estado"]
-                e["animo"] = _clamp(e["animo"] + _clamp(delta, -1, 1))
-                e["soledad"] = _clamp(e["soledad"] - 1)
+        # Después, cada uno de los ocho se queda con lo suyo
+        recuerdos = {}
+
+        def pensar(pid):
+            sis, usu = prompts.tras_conversacion(M, E, pid, hablantes, lugar, lineas)
+            return llamar("literario", sis, usu, "conversacion", 600, pista={"pid": pid, "otros": [x for x in hablantes if x != pid], "tras": True})
+        with cf.ThreadPoolExecutor(max_workers=3) as ex:
+            futuros = {ex.submit(pensar, pid): pid for pid in ids}
+            reflexiones = {}
+            for f in cf.as_completed(futuros):
+                try:
+                    reflexiones[futuros[f]] = f.result() or {}
+                except Exception:
+                    reflexiones[futuros[f]] = {}
         for pid in ids:
-            otros = [M.nombre(x) for x in ids if x != pid] + ([M.nombre(sec)] if sec else [])
-            self.hoy(pid, f"Conversación con {', '.join(otros)} en {M.corto(lugar)}: {resumen}", ctx)
-            k = "|".join(sorted([pid] + [x for x in ids if x != pid]))
+            r = reflexiones.get(pid, {})
+            recuerdos[pid] = str(r.get("recuerdo") or "")[:400]
+            self._aplicar_relaciones({pid: r.get("opiniones") or {}}, hablantes)
+            e = E["agentes"][pid]["estado"]
+            e["animo"] = _clamp(e["animo"] + _clamp(r.get("animo", 0), -1, 1))
+            e["soledad"] = _clamp(e["soledad"] - 1)
+            if r.get("plan") and str(r["plan"]).lower() not in ("null", "none"):
+                E["agentes"][pid]["plan"] = str(r["plan"])[:200]
+            otros = [M.nombre(x) for x in hablantes if x != pid]
+            self.hoy(pid, f"Conversación con {', '.join(otros)} en {M.corto(lugar)}. Te quedas con esto: {recuerdos[pid] or 'nada en particular'}", ctx)
+            k = "|".join(sorted(ids))
             E["pares"][k] = f"D{dia}-{bloque}"
-        for c in r.get("confidencias") or []:
-            if c.get("a") in E["agentes"] and c.get("de"):
-                self.hoy(c["a"], f"{M.nombre(c['de'])} te ha confiado algo en privado ({c.get('tema', '')}); no lo lleves a la tertulia sin su permiso.", ctx)
-        for pid, plan in (r.get("planes") or {}).items():
-            if pid in E["agentes"] and plan:
-                E["agentes"][pid]["plan"] = str(plan)[:200]
-        if r.get("propuesta") and sum(1 for c in E["correspondencias"] if c["dia"] == dia) < 3:
-            self._propuesta(dia, bloque, r["propuesta"], ids)
-        E["lugares"][lugar]["carga"] += 1
-        texto = " ".join(l["texto"] for l in lineas).lower()
-        for l in M.lugares.values():
-            if l["corto"].lower() in texto and l["id"] in E["lugares"]:
-                E["lugares"][l["id"]]["carga"] += 1
+            prop = r.get("propuesta")
+            if isinstance(prop, dict) and prop.get("afirma"):
+                prop["propone"] = pid
+                with _lock:
+                    hoy_n = sum(1 for c in E["correspondencias"] if c["dia"] == dia)
+                if hoy_n < 3:
+                    self._propuesta(dia, bloque, prop, ids)
+        for de, tema in confidencias:
+            for pid in ids:
+                if pid != de:
+                    self.hoy(pid, f"{M.nombre(de)} te ha confiado algo en privado ({tema}); no lo lleves a la tertulia sin su permiso.", ctx)
+        self.log(dia, bloque, "conversacion", lugar=lugar, quienes=ids, secundario=sec, lineas=lineas,
+                 resumen="", recuerdos=recuerdos)
+        with _lock:
+            E["lugares"][lugar]["carga"] += 1
+            texto = " ".join(l["texto"] for l in lineas).lower()
+            for l in M.lugares.values():
+                if l["corto"].lower() in texto and l["id"] in E["lugares"]:
+                    E["lugares"][l["id"]]["carga"] += 1
 
     def _comprobar_citas(self, dia, bloque, quien, linea):
         if quien not in self.E["agentes"]:
@@ -579,44 +650,92 @@ class Sim:
         objetor = asistentes[E["rotacion"] % n]
         escribano = asistentes[(E["rotacion"] + 1) % n]
         E["rotacion"] += 1
-        try:
-            sis, usu = prompts.tertulia(M, E, asistentes, objetor, escribano, ctx)
-            r = llamar("literario", sis, usu, "tertulia", 3500,
-                       pista={"ids": asistentes, "muestras": {i: M.personajes[i]["muestras"] for i in asistentes},
-                              "correspondencias": [c["id"] for c in E["correspondencias"]]})
-        except Exception as e:
-            self.log(dia, bloque, "aviso", texto=f"Tertulia no generada ({type(e).__name__}: {str(e)[:100]})")
-            return
-        lineas = []
-        for l in r.get("lineas", [])[:16]:
-            q, t = l.get("quien"), str(l.get("texto", "")).strip()
-            if q in asistentes and t:
-                linea = {"quien": q, "texto": t[:800]}
-                self._comprobar_citas(dia, bloque, q, linea)
+        lineas, ultimo, n = [], {}, 0
+
+        def habla(pid, fase, extra=""):
+            nonlocal n
+            sis, usu = prompts.turno_tertulia(M, E, pid, asistentes, fase, objetor, escribano, ctx, lineas, extra)
+            r, texto, gesto = self._hablar(sis, usu, "tertulia", pid, {"pid": pid, "fase": fase, "muestras": M.personajes[pid]["muestras"],
+                                                                       "otros": [x for x in asistentes if x != pid]})
+            linea = self._linea(dia, bloque, pid, texto, gesto)
+            if linea:
                 lineas.append(linea)
-        nota = str(r.get("nota", ""))[:1500]
-        val = {k: str(v)[:250] for k, v in (r.get("valoraciones") or {}).items() if k in asistentes}
-        desac = [str(x)[:300] for x in (r.get("desacuerdos") or [])][:5]
+            ultimo[pid] = n
+            n += 1
+            return r
+
+        try:
+            # 1. llegada: unos cuantos cuentan algo, o no
+            ronda = self.rng.sample(asistentes, min(len(asistentes), 5))
+            for pid in ronda:
+                habla(pid, "ronda")
+            # 2. cada uno sobre la cuestión; el objetor, el último
+            orden = [x for x in asistentes if x != objetor]
+            self.rng.shuffle(orden)
+            for pid in orden + [objetor]:
+                habla(pid, "cuestion")
+            # 3. réplicas cruzadas, siguiendo a quién se dirige cada uno
+            actual = self._siguiente(asistentes, objetor, None, ultimo)
+            r = {}
+            for k in range(min(6, 2 + len(asistentes))):
+                r = habla(actual, "replica")
+                actual = self._siguiente(asistentes, actual, r.get("a"), ultimo)
+            # 4. el escribano escribe y lee el Libro
+            sis, usu = prompts.escribano(M, E, escribano, asistentes, ctx, lineas)
+            rl = llamar("literario", sis, usu, "tertulia", 900, pista={"pid": escribano, "escribano": True})
+        except SinPresupuesto:
+            rl = {}
+        except Exception as e:
+            self.log(dia, bloque, "aviso", texto=f"Tertulia cortada ({type(e).__name__}: {str(e)[:100]})")
+            rl = {}
+        if len(lineas) < 2:
+            return
+        nota = str(rl.get("nota") or "El escribano no llegó a escribir nada en el Libro.")[:1500]
+        if rl.get("nota"):
+            lineas.append({"quien": escribano, "texto": f"(lee en voz alta lo que ha escrito en el Libro) {nota}"})
+        desac = [str(x)[:300] for x in (rl.get("desacuerdos") or [])][:5]
         for d in desac:
             E["desacuerdos"].append({"dia": dia, "texto": d})
-        for p in r.get("propuestas") or []:
-            self._propuesta(dia, bloque, p, asistentes)
-        cmap = {c["id"]: c for c in E["correspondencias"]}
-        adh = []
-        for x in r.get("adhesiones") or []:
-            c = cmap.get(str(x.get("correspondencia")))
-            if c and x.get("quien") in asistentes:
-                c["adhesiones"][x["quien"]] = str(x.get("postura", ""))[:40]
-                adh.append({"correspondencia": c["id"], "quien": x["quien"], "postura": c["adhesiones"][x["quien"]]})
         cuestion = E["cuestion"]
-        E["cuestion"] = str(r.get("cuestion_manana") or cuestion)[:300]
+        # 5. cada uno, por su cuenta, valora el resumen y lo que ha oído
+        def valorar(pid):
+            sis, usu = prompts.valoracion(M, E, pid, asistentes, lineas, nota, escribano)
+            return llamar("literario", sis, usu, "tertulia", 700,
+                          pista={"pid": pid, "valoracion": True, "correspondencias": [c["id"] for c in E["correspondencias"]],
+                                 "otros": [x for x in asistentes if x != pid]})
+        vals = {}
+        with cf.ThreadPoolExecutor(max_workers=4) as ex:
+            futuros = {ex.submit(valorar, pid): pid for pid in asistentes}
+            for f in cf.as_completed(futuros):
+                try:
+                    vals[futuros[f]] = f.result() or {}
+                except Exception:
+                    vals[futuros[f]] = {}
+        cmap = {c["id"]: c for c in E["correspondencias"]}
+        val, adh, recuerdos = {}, [], {}
+        for pid in asistentes:
+            v = vals.get(pid, {})
+            if v.get("valoracion"):
+                val[pid] = str(v["valoracion"])[:250]
+            recuerdos[pid] = str(v.get("recuerdo") or "")[:400]
+            for x in v.get("adhesiones") or []:
+                c = cmap.get(str(x.get("correspondencia")))
+                if c:
+                    c["adhesiones"][pid] = str(x.get("postura", ""))[:40]
+                    adh.append({"correspondencia": c["id"], "quien": pid, "postura": c["adhesiones"][pid]})
+            self._aplicar_relaciones({pid: v.get("opiniones") or {}}, asistentes)
+            prop = v.get("propuesta")
+            if isinstance(prop, dict) and prop.get("afirma"):
+                prop["propone"] = pid
+                self._propuesta(dia, bloque, prop, asistentes)
+        E["cuestion"] = str(rl.get("cuestion_manana") or cuestion)[:300]
         E["libro"].append({"dia": dia, "cuestion": cuestion, "objetor": objetor, "escribano": escribano, "asistentes": asistentes,
                            "nota": nota, "valoraciones": val, "desacuerdos": desac})
-        self._aplicar_relaciones(r.get("relaciones"), asistentes)
         self.log(dia, bloque, "tertulia", asistentes=asistentes, cuestion=cuestion, objetor=objetor, escribano=escribano,
-                 lineas=lineas, nota=nota, valoraciones=val, desacuerdos=desac, adhesiones=adh, cuestion_manana=E["cuestion"])
+                 lineas=lineas, nota=nota, valoraciones=val, desacuerdos=desac, adhesiones=adh, cuestion_manana=E["cuestion"],
+                 recuerdos=recuerdos)
         for pid in asistentes:
-            self.hoy(pid, f"Tertulia en el Ateneo sobre «{cuestion}». El Libro dice: {nota[:200]}", ctx)
+            self.hoy(pid, f"Tertulia en el Ateneo sobre «{cuestion}». Te llevas esto: {recuerdos.get(pid) or nota[:200]}", ctx)
             E["agentes"][pid]["estado"]["soledad"] = _clamp(E["agentes"][pid]["estado"]["soledad"] - 2)
 
     # ------------------------------------------------------------------ anomalías

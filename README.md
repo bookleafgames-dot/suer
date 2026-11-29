@@ -13,7 +13,7 @@ Simulación psicogeográfica en directo: ocho vecinos de Suer, una ciudad imagin
 1. **Sube los archivos** a la raíz del repositorio (`Add file → Upload files`, arrastrando todas las carpetas y archivos). Si la carpeta `.github` no aparece al arrastrar (en Mac está oculta), crea el archivo a mano: `Add file → Create new file`, escribe como nombre `.github/workflows/suer.yml` y pega dentro el contenido de ese archivo.
 2. Comprueba en **Settings → Pages** que la fuente sea **GitHub Actions**, y en **Settings → Actions → General** que los permisos de los flujos sean **Read and write**.
 3. **Ensayo gratis.** Pestaña **Actions → Suer → Run workflow**, orden `ensayo-gratis`. Simula un día con respuestas inventadas, sin gastar, para comprobar que todo funciona. Al terminar, abre `https://TU-USUARIO.github.io/suer/`.
-4. **Ensayo real.** Repite con la orden `ensayo`. Simula un día entero seguido con la IA (aprox. 1–2 $). Lee las conversaciones, los diarios y la tertulia, y dime qué ajustar. Al final escribe también ensayos de prueba, para que veas cómo quedan en la web y en Word.
+4. **Ensayo real.** Repite con la orden `ensayo`. Simula un día entero seguido con la IA (aprox. 2–3 $). Lee las conversaciones, los diarios y la tertulia, y dime qué ajustar. Al final escribe también ensayos de prueba, para que veas cómo quedan en la web y en Word.
 5. **Lanzamiento.** Orden `iniciar` con la fecha del primer día (mejor un lunes), por ejemplo `2026-12-07`. A partir de ahí GitHub hace avanzar la ciudad solo, a las horas de cada bloque.
 
 ## Durante la semana

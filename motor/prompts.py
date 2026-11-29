@@ -158,29 +158,6 @@ def bloque_personaje(M, E, pid, otros):
     )
 
 
-def conversacion(M, E, ids, secundario, lugar, ctx):
-    fichas = "\n\n".join(f"=== {M.nombre(i)} (id {i}) ===\n{bloque_personaje(M, E, i, [x for x in ids if x != i] + ([secundario] if secundario else []))}" for i in ids)
-    sec = ""
-    if secundario:
-        s = M.secundarios[secundario]
-        sec = f"\nTambién está {s['nombre']} (id {s['id']}), {s['papel']}. Sabe: {s['sabe']} Voz: {s['voz']}\n"
-    usuario = (
-        f"ESCENA: {M.nombre(lugar)}, {ctx['dia_semana']}, {ctx['bloque_nombre']} ({ctx['hora']}). {M.descripcion(lugar, ctx['bloque'])} "
-        f"Tiempo: {ctx['tiempo_texto']}.\n{sec}\n"
-        f"Personajes presentes:\n{fichas}\n\n"
-        f"Correspondencias propuestas en la tertulia:\n{fmt_correspondencias(E)}\n\n"
-        f"Escribe la conversación que ocurre ahora entre ellos: de 6 a {config.MAX_TURNOS_CONVERSACION} intervenciones, cada una de 10 a 60 palabras. "
-        "Empieza por algo concreto (un saludo, el tiempo, lo que estaba haciendo cada uno). Pueden hablar de su vida, su trabajo y sus preocupaciones además de Suer. "
-        "Si no se conocen, es un primer encuentro, con su torpeza. No tienen por qué llegar a nada ni ponerse de acuerdo. "
-        "Solo si en la conversación alguien formula de verdad una correspondencia entre lugares (una relación oculta que cree ver), recógela en 'propuesta'; casi siempre será null.\n"
-        "JSON: {\"lineas\": [{\"quien\": \"id\", \"texto\": \"...\"}], \"resumen\": \"una frase\", "
-        "\"relaciones\": {\"<id>\": {\"<id del otro>\": \"lo que ahora piensa del otro, una frase\"}}, "
-        "\"animo\": {\"<id>\": -1, 0 o 1}, \"propuesta\": null o {\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"en qué se apoya\", \"deja_fuera\": \"...\", \"propone\": \"id\"}, "
-        "\"confidencias\": [{\"de\": \"id\", \"a\": \"id\", \"tema\": \"...\"}], \"planes\": {\"<id>\": \"qué piensa hacer después\"}}"
-    )
-    return sistema(M), usuario
-
-
 def contemplacion(M, E, pid, lugar, detalle, ctx):
     a = E["agentes"][pid]
     usuario = (
@@ -220,31 +197,6 @@ def archivo(M, E, pid, leer, fichas, remei, ctx):
         "JSON: {\"notas\": [{\"sig\": \"...\", \"nota\": \"30 a 70 palabras\"}], \"impresion\": \"una frase\", \"pregunta\": \"la pregunta que se lleva\", \"pedira\": \"signaturas o temas que quiere pedir otro día\"}"
     )
     return sistema(M, M.ficha(pid)), usuario
-
-
-def tertulia(M, E, ids, objetor, escribano, ctx):
-    fichas = "\n\n".join(f"=== {M.nombre(i)} (id {i}) ===\n{bloque_personaje(M, E, i, [x for x in ids if x != i])}" for i in ids)
-    desac = "\n".join(f"- {d['texto']}" for d in E["desacuerdos"][-6:]) or "- (ninguno todavía)"
-    usuario = (
-        f"TERTULIA del {ctx['dia_semana']} en el café del Ateneo, 19:00. Tiempo: {ctx['tiempo_texto']}.\n"
-        f"Cuestión de la tarde: {E['cuestion']}\n"
-        f"Objetor de la tarde (debe llevar la contraria a lo que parezca acuerdo): {M.nombre(objetor)}.\n"
-        f"Escribano (resume en el Libro de la tertulia): {M.nombre(escribano)}.\n"
-        f"Noticias del día: {'; '.join(n['titulo'] for n in ctx.get('noticias', [])) or 'ninguna'}\n"
-        f"Desacuerdos abiertos de días anteriores:\n{desac}\n"
-        f"Correspondencias propuestas (pueden adherirse, simpatizar o rechazarlas):\n{fmt_correspondencias(E)}\n\n"
-        f"Asistentes:\n{fichas}\n\n"
-        "Protocolo: llegada y ronda libre (quien quiere cuenta algo del día: un paseo, un documento, un encuentro, un sueño; nadie está obligado); "
-        "primera vuelta sobre la cuestión desde la posición de cada uno; réplicas cruzadas; el escribano resume; cada uno acepta, matiza o rechaza el resumen. "
-        "Ante cada propuesta de correspondencia, cada presente dice qué parte traicionaría su manera de ver. "
-        "Escribe de 8 a 14 intervenciones de 20 a 70 palabras. Es una tertulia de café: hay bromas, interrupciones, pedidos al camarero.\n"
-        "JSON: {\"lineas\": [{\"quien\": \"id\", \"texto\": \"...\"}], \"nota\": \"resumen del escribano para el Libro, 60-120 palabras\", "
-        "\"valoraciones\": {\"<id>\": \"acepta | matiza | rechaza: motivo breve\"}, \"desacuerdos\": [\"lo que queda abierto\"], "
-        "\"propuestas\": [{\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"...\", \"deja_fuera\": \"...\", \"propone\": \"id\"}], "
-        "\"adhesiones\": [{\"correspondencia\": \"id de la correspondencia\", \"quien\": \"id\", \"postura\": \"se adhiere | simpatiza | rechaza\"}], "
-        "\"relaciones\": {\"<id>\": {\"<otro>\": \"frase\"}}, \"cuestion_manana\": \"la cuestión para mañana\"}"
-    )
-    return sistema(M), usuario
 
 
 def noche(M, E, pid, ctx):
@@ -317,3 +269,166 @@ def ensayo(M, E, pid, material):
         "JSON: {\"titulo\": \"...\", \"subtitulo\": \"una línea\", \"ensayo\": \"párrafos separados por una línea en blanco\", \"lugares\": [\"ids de los lugares centrales\"]}"
     )
     return sistema(M, M.ficha(pid)), usuario
+
+
+# ====================================================================== personas que hablan
+REGLAS_PERSONA = """Vives en Suer, una ciudad imaginaria del norte de la costa mediterránea española, de unos 68.000 habitantes, entre la Sierra del Arenal y el mar. Solo se habla castellano. No eres un narrador ni un actor: eres esta persona, con su cuerpo, su oficio, su cansancio, sus afectos y su manera de mirar. Tu linaje literario es tu formación, no un papel que interpretes.
+
+Cómo hablas y actúas:
+- Dices solo lo que tú dirías ahora, con tu voz. No sabes lo que piensan ni lo que han vivido los demás, salvo lo que te han contado o has visto.
+- Puedes callar, cambiar de tema, no entender, equivocarte, bromear, estar cansado, molestarte o irte. No tienes por qué llegar a nada ni ponerte de acuerdo, y tus convicciones no se abandonan sin un motivo de peso.
+- Hablas también de cosas corrientes (el trabajo, el frío, la comida, la familia, el dinero), no solo de lo extraño.
+- Solo sabes lo que has vivido, leído u oído esta semana, tu formación y la historia pública de Suer. No inventas documentos ni signaturas: si citas un papel del archivo, ha de ser uno que hayas leído. Lo que supones, lo dices como suposición.
+- Tu secreto es tuyo: no lo cuentas salvo que algo te empuje de verdad.
+- No reproduzcas textos literales de autores con derechos vigentes; parafrasea. Nada de política partidista, ni de Jung, ni de psicogeografía situacionista.
+- Devuelve SOLO un objeto JSON válido con la forma pedida, sin texto alrededor."""
+
+
+def sistema_persona(M, pid):
+    """Mismo prefijo en todas las llamadas de una persona: se cachea."""
+    return [REGLAS_PERSONA, mundo_breve(M), "QUIÉN ERES:\n" + M.ficha(pid)]
+
+
+def sistema_secundario(M, sid):
+    s = M.secundarios[sid]
+    return [REGLAS_PERSONA, mundo_breve(M),
+            f"QUIÉN ERES: {s['nombre']}, {s['papel']}. Lo que sabes: {s['sabe']} Tu manera de hablar: {s['voz']} "
+            "No eres psicogeógrafo: vives tu vida y hablas de lo tuyo."]
+
+
+def fmt_presentes(M, E, pid, presentes):
+    a = E["agentes"].get(pid)
+    lineas = []
+    for o in presentes:
+        if o == pid:
+            continue
+        r = a["relaciones"].get(o) if a else None
+        if r:
+            op = f" Lo que piensas: {r['opinion']}" if r.get("opinion") else ""
+            lineas.append(f"- {M.nombre(o)}: {r.get('hecho', '')}{op}")
+        elif o in M.secundarios:
+            lineas.append(f"- {M.nombre(o)}: {M.secundarios[o]['papel']}.")
+        else:
+            lineas.append(f"- {M.nombre(o)}: no os conocéis; es la primera vez que habláis.")
+    return "\n".join(lineas) or "- nadie"
+
+
+def persona_ahora(M, E, pid, presentes):
+    a = E["agentes"][pid]
+    t = [f"Tu cuerpo y tu ánimo: {fmt_estado(a['estado'])}.",
+         f"Lo que te ha pasado hoy:\n{fmt_hoy(a, 10)}",
+         f"Lo que piensas ahora: {a.get('pensamiento') or '(nada en particular)'}",
+         f"Lo que sabes de quienes están contigo:\n{fmt_presentes(M, E, pid, presentes)}",
+         f"Lo que has leído en el archivo (solo puedes citar esto):\n{fmt_cuaderno(M, a, 8)}"]
+    if a["diario"]:
+        t.append(f"Lo último que escribiste en tu diario: {a['diario'][-1]['texto'][:400]}")
+    if a.get("sueno") and a.get("contar_sueno") not in (None, "nadie"):
+        t.append(f"Esta noche soñaste esto y tienes ganas de contarlo: {a['sueno']}")
+    return "\n".join(t)
+
+
+def fmt_transcripcion(M, pid, lineas):
+    if not lineas:
+        return "(todavía nadie ha dicho nada)"
+    return "\n".join(f"{'Tú' if l['quien'] == pid else M.nombre(l['quien'])}: {l['texto']}" for l in lineas)
+
+
+FORMA_TURNO = ("JSON: {\"texto\": \"lo que dices (10 a 60 palabras), o cadena vacía si callas\", "
+               "\"gesto\": \"lo que haces mientras, muy breve, o null\", \"a\": \"id de a quien te diriges, o null\", "
+               "\"terminar\": true si para ti la conversación se acaba aquí (te despides o te vas), si no false, "
+               "\"confidencia\": \"si estás confiando algo en privado, de qué va en tres palabras; si no, null\"}")
+
+
+def turno(M, E, pid, presentes, lugar, ctx, lineas, n, maximo, ultima=False):
+    """Una intervención de una persona en una conversación. pid puede ser uno de los ocho o un secundario."""
+    otros = ", ".join(f"{M.nombre(o)} (id {o})" for o in presentes if o != pid)
+    partes = [f"Estás en {M.nombre(lugar)}. Es {ctx['dia_semana']}, {ctx['bloque_nombre'].lower()} ({ctx['hora']}). "
+              f"{M.descripcion(lugar, ctx['bloque'])} Tiempo: {ctx['tiempo_texto']}.",
+              f"Estás con: {otros}."]
+    if pid in E["agentes"]:
+        partes.append(persona_ahora(M, E, pid, presentes))
+    partes.append(f"Lo que se ha dicho hasta ahora:\n{fmt_transcripcion(M, pid, lineas)}")
+    if not lineas:
+        partes.append("Hablas tú primero. Empieza por algo concreto: un saludo, el tiempo, lo que estabas haciendo, lo que te ha traído aquí.")
+    elif ultima:
+        partes.append("La otra persona da la conversación por terminada. Contesta brevemente o despídete.")
+    else:
+        partes.append(f"Te toca (intervención {n + 1}; la conversación no pasará de {maximo}). "
+                      "Responde a lo que te han dicho como lo harías tú, o calla si no tienes nada que decir.")
+    partes.append(FORMA_TURNO)
+    sis = sistema_persona(M, pid) if pid in E["agentes"] else sistema_secundario(M, pid)
+    return sis, "\n\n".join(partes)
+
+
+def tras_conversacion(M, E, pid, presentes, lugar, lineas):
+    otros = [o for o in presentes if o != pid]
+    usuario = (
+        f"Acabas de hablar en {M.nombre(lugar)} con {', '.join(M.nombre(o) for o in otros)}. Esto es lo que se dijo:\n"
+        f"{fmt_transcripcion(M, pid, lineas)}\n\n"
+        f"Lo que sabías de ellos antes:\n{fmt_presentes(M, E, pid, presentes)}\n\n"
+        "Piensa en lo que te llevas de esta conversación, desde ti.\n"
+        "JSON: {\"recuerdo\": \"lo que te queda de esta conversación, una o dos frases en primera persona\", "
+        "\"opiniones\": {\"<id>\": \"lo que ahora piensas de esa persona, una frase\"}, \"animo\": -1, 0 o 1, "
+        "\"plan\": \"qué piensas hacer después, o null\", "
+        "\"propuesta\": null, salvo que TÚ hayas formulado de verdad una correspondencia entre lugares (una relación oculta que crees ver); "
+        "entonces {\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"en qué te apoyas\", \"deja_fuera\": \"lo que no explica\"}}"
+    )
+    return sistema_persona(M, pid), usuario
+
+
+def turno_tertulia(M, E, pid, asistentes, fase, objetor, escribano, ctx, lineas, extra=""):
+    otros = ", ".join(f"{M.nombre(o)} (id {o})" for o in asistentes if o != pid)
+    desac = "\n".join(f"- {d['texto']}" for d in E["desacuerdos"][-6:]) or "- (ninguno todavía)"
+    papel = ""
+    if pid == objetor:
+        papel = "Esta tarde te toca ser el objetor: llevas la contraria a lo que parezca acuerdo, aunque sea por honradez y no por gusto. "
+    if pid == escribano:
+        papel += "Esta tarde eres el escribano: al final resumirás la tertulia en el Libro. "
+    fases = {
+        "ronda": "Acabáis de llegar y aún no se ha entrado en la cuestión. Si quieres, cuenta algo de tu día (un paseo, un documento, un encuentro, un sueño); "
+                 "o saluda, pide algo a Pep y escucha. Nadie está obligado a contar nada.",
+        "cuestion": "Ahora cada uno dice qué piensa de la cuestión de la tarde, desde su manera de ver y desde lo que ha vivido estos días.",
+        "replica": "Ahora se replica: contesta a lo que alguien ha dicho, discrepa, matiza, pregunta o bromea." + extra,
+    }
+    partes = [f"Tertulia del {ctx['dia_semana']} en el café del Ateneo, a las siete. Tiempo: {ctx['tiempo_texto']}. Pep sirve las mesas.",
+              f"Cuestión de la tarde: {E['cuestion']}",
+              f"En la mesa contigo: {otros}.",
+              papel,
+              persona_ahora(M, E, pid, asistentes),
+              f"Noticias del día: {'; '.join(n['titulo'] for n in ctx.get('noticias', [])) or 'ninguna'}",
+              f"Desacuerdos que quedaron abiertos otros días:\n{desac}",
+              f"Correspondencias que se han propuesto en Suer esta semana:\n{fmt_correspondencias(E)}",
+              f"Lo que se ha dicho esta tarde:\n{fmt_transcripcion(M, pid, lineas)}",
+              fases[fase],
+              FORMA_TURNO.replace("(10 a 60 palabras)", "(15 a 70 palabras)")]
+    return sistema_persona(M, pid), "\n\n".join(p for p in partes if p)
+
+
+def escribano(M, E, pid, asistentes, ctx, lineas):
+    usuario = (
+        f"Eres el escribano de la tertulia de hoy en el café del Ateneo. Cuestión: {E['cuestion']}\n"
+        f"Asistentes: {', '.join(f'{M.nombre(o)} (id {o})' for o in asistentes)}.\n"
+        f"Lo que se dijo:\n{fmt_transcripcion(M, pid, lineas)}\n\n"
+        "Escribe la entrada del Libro de la tertulia con tu voz y tu honradez (no tienes por qué ser neutral, pero no falsees lo que dijo nadie). "
+        "Después la leerás en voz alta.\n"
+        "JSON: {\"nota\": \"la entrada del Libro, 60 a 120 palabras\", \"desacuerdos\": [\"lo que queda abierto\"], "
+        "\"cuestion_manana\": \"la cuestión que propones para mañana\"}"
+    )
+    return sistema_persona(M, pid), usuario
+
+
+def valoracion(M, E, pid, asistentes, lineas, nota, escribano_id):
+    usuario = (
+        f"Sales de la tertulia del café del Ateneo. Cuestión: {E['cuestion']}\n"
+        f"Lo que se dijo:\n{fmt_transcripcion(M, pid, lineas)}\n\n"
+        f"{'Tu' if pid == escribano_id else 'El'} resumen para el Libro{'' if pid == escribano_id else ', escrito por ' + M.nombre(escribano_id)}: {nota}\n\n"
+        f"Lo que sabías de los demás:\n{fmt_presentes(M, E, pid, asistentes)}\n\n"
+        f"Correspondencias propuestas en Suer:\n{fmt_correspondencias(E)}\n\n"
+        "JSON: {\"valoracion\": \"acepta | matiza | rechaza: motivo breve, sobre el resumen del Libro\", "
+        "\"adhesiones\": [{\"correspondencia\": \"id\", \"postura\": \"se adhiere | simpatiza | rechaza\"}] (solo las que hayan salido o te importen; puede ser []), "
+        "\"opiniones\": {\"<id>\": \"lo que ahora piensas de esa persona, una frase\"} (solo de quien te haya dejado huella), "
+        "\"recuerdo\": \"lo que te llevas de esta tarde, una o dos frases en primera persona\", "
+        "\"propuesta\": null, salvo que TÚ hayas formulado esta tarde una correspondencia entre lugares; entonces "
+        "{\"afirma\": \"...\", \"lugares\": [\"id\"], \"apoyo\": \"...\", \"deja_fuera\": \"...\"}}"
+    )
+    return sistema_persona(M, pid), usuario

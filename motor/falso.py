@@ -29,19 +29,17 @@ def responder(tipo, p):
             d["susurro"] = "seguir"
         return d
     if tipo == "conversacion":
-        ids = p["ids"] + ([p["sec"]] if p.get("sec") else [])
-        lineas = []
-        for i in range(R.randint(6, 9)):
-            q = ids[i % len(ids)]
-            m = p.get("muestras", {}).get(q) or FRASES
-            lineas.append({"quien": q, "texto": R.choice(m) + " " + R.choice(FRASES)})
-        rel = {a: {b: "Me ha sorprendido, para bien." for b in p["ids"] if b != a} for a in p["ids"]}
-        out = {"lineas": lineas, "resumen": "Hablan del frío, del pabellón 6 y de lo que cada uno ha visto hoy.", "relaciones": rel,
-               "animo": {i: 1 for i in p["ids"]}, "propuesta": None, "confidencias": [], "planes": {}}
-        if R.random() < 0.3:
-            out["propuesta"] = {"afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.", "lugares": ["campanario", "sanatorio"],
-                                "apoyo": "Lo que se ve desde la ventana de poniente.", "deja_fuera": "Por qué.", "propone": p["ids"][0]}
-        return out
+        if p.get("tras"):
+            out = {"recuerdo": "Me voy pensando en lo que ha dicho del pabellón 6.", "opiniones": {o: "Me ha sorprendido, para bien." for o in p.get("otros", [])},
+                   "animo": 1, "plan": "Volver al archivo.", "propuesta": None}
+            if R.random() < 0.15:
+                out["propuesta"] = {"afirma": "La torre de Santa María y el pabellón 6 se miran a propósito.", "lugares": ["campanario", "sanatorio"],
+                                    "apoyo": "Lo que se ve desde la ventana de poniente.", "deja_fuera": "Por qué."}
+            return out
+        m = p.get("muestras") or FRASES
+        texto = "" if R.random() < 0.08 else R.choice(m) + " " + R.choice(FRASES)
+        return {"texto": texto, "gesto": R.choice([None, None, "se frota las manos", "mira la torre"]), "a": None,
+                "terminar": p.get("n", 0) >= 5 and R.random() < 0.35, "confidencia": None}
     if tipo == "contemplacion":
         return {"nota": "Me quedo un rato quieta. " + (p.get("detalle") or "Nada especial, salvo la luz.") + " Lo apunto sin saber por qué.",
                 "recuerdo": "Una luz que no era del todo de hoy.", "inquietud": 1}
@@ -51,12 +49,18 @@ def responder(tipo, p):
         return {"notas": [{"sig": s, "nota": "Letra cuidada, una fecha corregida. No cuadra con lo que se cuenta."} for s in p.get("sigs", [])],
                 "impresion": "Hay un hueco en 1911.", "pregunta": "¿Quién arrancó el pliego?", "pedira": "AS-2-08"}
     if tipo == "tertulia":
-        ids = p["ids"]
-        lineas = [{"quien": ids[i % len(ids)], "texto": R.choice(p["muestras"][ids[i % len(ids)]]) + " " + R.choice(FRASES)} for i in range(10)]
-        return {"lineas": lineas, "nota": "Se discutió sin acuerdo; queda abierta la pregunta.", "valoraciones": {i: "matiza: no del todo" for i in ids},
-                "desacuerdos": ["Si lo que se oye en la rambla es memoria o agua."], "propuestas": [],
-                "adhesiones": [{"correspondencia": c, "quien": ids[0], "postura": "simpatiza"} for c in p.get("correspondencias", [])[:1]],
-                "relaciones": {}, "cuestion_manana": "¿Quién tiene derecho a cerrar una puerta de la ciudad?"}
+        if p.get("escribano"):
+            return {"nota": "Se discutió sin acuerdo; queda abierta la pregunta de quién decide qué se conserva.",
+                    "desacuerdos": ["Si lo que se oye en la rambla es memoria o agua."],
+                    "cuestion_manana": "¿Quién tiene derecho a cerrar una puerta de la ciudad?"}
+        if p.get("valoracion"):
+            return {"valoracion": R.choice(["acepta: es justo", "matiza: no del todo", "rechaza: no fue así"]),
+                    "adhesiones": [{"correspondencia": c, "postura": "simpatiza"} for c in p.get("correspondencias", [])[:1]],
+                    "opiniones": {o: "Hoy ha estado fino." for o in p.get("otros", [])[:1]}, "recuerdo": "Una tarde larga y con humo.", "propuesta": None}
+        m = p.get("muestras") or FRASES
+        texto = "" if (p.get("fase") == "ronda" and R.random() < 0.3) else R.choice(m) + " " + R.choice(FRASES)
+        return {"texto": texto, "gesto": R.choice([None, "pide un cortado a Pep"]), "a": R.choice((p.get("otros") or [None]) + [None]),
+                "terminar": False, "confidencia": None}
     if tipo == "noche":
         return {"diario": "Hoy ha sido un día extraño y corriente a la vez. " * 4, "estado": {"energia": 6, "animo": 6, "inquietud": 5, "apertura": 7, "soledad": 5},
                 "convicciones": [], "relaciones": {}, "sueno": "Soñé con una escalera que bajaba a una plaza llena de gente sin cara.", "plan": "Volver al archivo."}
