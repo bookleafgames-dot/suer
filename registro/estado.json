@@ -1,56 +1,20 @@
 {
  "version": 1,
- "inicio": "2026-11-29",
- "hechos": [
-  "D1-alba",
-  "D1-manana",
-  "D1-mediodia",
-  "D1-comida",
-  "D1-tarde",
-  "D1-crepusculo",
-  "D1-noche",
-  "D1-sueno"
- ],
+ "inicio": "2026-11-30",
+ "hechos": [],
  "saltados": [],
- "coste": {
-  "usd": 2.8254,
-  "llamadas": 378,
-  "por_tipo": {
-   "noticias": 0.0026,
-   "decision": 0.0541,
-   "obra": 0.0658,
-   "conversacion": 1.3356,
-   "vision": 0.0331,
-   "contemplacion": 0.1545,
-   "anomalia": 0.0136,
-   "tertulia": 0.2677,
-   "noche": 0.3864,
-   "llegada": 0.0107,
-   "ensayo": 0.501
-  },
-  "tokens": {
-   "entrada": 773165,
-   "salida": 173476,
-   "cache_leida": 2120427,
-   "cache_escrita": 137858
-  }
- },
+ "coste": {},
  "agentes": {
   "elisenda": {
    "lugar": "casa_elisenda",
    "estado": {
-    "energia": 5,
-    "animo": 8,
+    "energia": 6,
+    "animo": 5,
     "inquietud": 5,
     "apertura": 8,
-    "soledad": 3
+    "soledad": 7
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo. Me he levantado antes de las siete, como siempre, y el periódico ya traía lo del pabellón 6. No he querido pensar en eso. He ido a la Judería a buscar la puerta baja de la calle del Pozo y he encontrado la placa del nombre que ya no existe, medio tapada por un cable. Tengo que volver y leerla entera.\n\nHe estado con Adrià, que me ha contado lo de las sillas y la voz que dijo «veintitrés» en el Rincón. Luego hemos mirado la puerta con calma y los dos hemos visto el suelo hundido hacia el centro. Le he dicho lo de Ramon y la casa grande, y no me ha mirado con lástima. Se lo agradezco. Me gusta que él también desconfíe de lo que le gustaría que fuera verdad.\n\nA las cuatro y media he ido a su ático y no me ha abierto. Será que duerme, el pobre, trabaja de noche. Me he sentado en el Rincón con las pastas. Allí he conocido a Tomàs, el de la lámina de la Torre que tengo en el pasillo, y luego a Gabriel, el librero. Le he enseñado la foto. Le gustó el hombre que no mira a la cámara. Le debo a Adrià un café y una explicación sobre Pep. Mañana, sin falta."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "Bajo la ciudad escrita hay otra anterior que a veces atraviesa la superficie.",
@@ -67,16 +31,6 @@
     {
      "texto": "Lo sagrado y lo terrible son la misma puerta.",
      "historial": []
-    },
-    {
-     "texto": "Perderse es un método, y a veces también una manera de no quedarme en casa.",
-     "historial": [
-      {
-       "dia": 1,
-       "cambio": "matizada",
-       "motivo": "Se lo dijo en voz alta a Adrià y comprobó que salir a perderse tiene que ver con el duelo, además de con lo que busca en las calles."
-      }
-     ]
     }
    ],
    "relaciones": {
@@ -86,50 +40,32 @@
     },
     "adria": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
-     "opinion": "Un muchacho cansado y de buen corazón. Hoy no ha puesto cara de lástima cuando le hablé de Ramon, y no ha podido venir al Rincón; seguro que dormía."
-    },
-    "tomas": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Un hombre llano, que cuenta sin presumir las dos semanas que le costó la lámina y el cobre que se le picó. Me ha caído bien."
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Siempre amable y atento, un poco chismoso con lo de Adrià, pero de buena fe."
-    },
-    "gabriel": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Simpático y bromista, con ganas de fechas viejas. Aún me debe la respuesta sobre las actas y me fío un poco menos de su soltura que de su simpatía."
+     "opinion": ""
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Volver a la calle del Pozo a leer entera la placa tapada por el cable y buscar a Adrià para pagarle la deuda del café con pastas.",
-   "sueno": "Estoy en la calle del Pozo y la puerta baja es más ancha que de día. Dentro hay un bosque con el suelo de teselas, y entre los árboles corren peces, como si el aire fuera agua. Ramon está al fondo, con la bata de la farmacia, y me dice que no tire las pastas. Alguien arrastra sillas en otra habitación. Una voz de hombre dice «veintitrés» y todos los peces se paran a la vez. Quiero ver quién habla, pero el hombre de la foto me da la espalda y no me deja pasar.",
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "tomas": {
    "lugar": "casa_tomas",
    "estado": {
-    "energia": 5,
-    "animo": 7,
-    "inquietud": 10,
-    "apertura": 10,
-    "soledad": 1
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 6,
+    "apertura": 9,
+    "soledad": 3
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo. Tres pruebas del cobre del martes; en la segunda la tinta no agarraba y la he dejado secar. Lo del pabellón 6 me puso de mala leche. Que lo tiren me da igual, ya decía yo que esos ladrillos no aguantaban otro invierno. Lo que me jode es enterarme por el periódico antes que por nosotros.\n\nA las dos, en el Rincón, pasé el dedo por la grieta de la mesa del fondo y ya no se queda en la orilla: sigue hasta el hoyito, como si la hubieran rematado con la gubia. Olía a tinta, como mi taller, y el mármol estaba caliente. Debajo se movía algo, como cuando la plancha empieza a picar en el ácido. Salieron tejados vistos desde muy arriba y unas alas grises plegadas sobre el Arrabal, sin ojos ni cara. Las vi y punto. Luego le dije a Pep lo del olor y él no olió nada. Me fui sin sentarme ahí, y me jode que me diera vergüenza.\n\nCon Elisenda bien. Tiene mi lámina de la Torre en el pasillo, donde le da la luz de la tarde, y hablé de cobre picado sin cansarme.\n\nLas alas las apunté en la libreta. Esta noche las intento en la plancha. A Mercè todavía nada."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "La imaginación es la verdadera forma de ver.",
@@ -145,13 +81,7 @@
     },
     {
      "texto": "Lo que ven los ojos es la mitad.",
-     "historial": [
-      {
-       "dia": 1,
-       "cambio": "reforzada",
-       "motivo": "El mármol del Rincón olía a tinta y estaba caliente, y debajo vio los tejados y las alas; Pep, que estaba al lado, no notó nada."
-      }
-     ]
+     "historial": []
     }
    ],
    "relaciones": {
@@ -162,45 +92,31 @@
     "marta": {
      "hecho": "Ella le entrevistó para La Voz hace años. Compartís: se saludan por la calle.",
      "opinion": ""
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pep me trae el cortado caliente y no se pone pesado; buen hombre."
-    },
-    "elisenda": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pregunta por el oficio y no por quedar bien. Tiene mi Torre donde le da la luz, y con ella se puede hablar de cobre sin cansarse."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Dibujar las alas de memoria en el taller por la mañana y, si sale algo, decidir si se lo enseño a Mercè.",
-   "sueno": "Estoy en el taller, pero la prensa es la mesa del fondo del Rincón y el mármol está caliente. Mercè me alcanza una plancha que no es de cobre sino de piel gris, y huele a tinta fresca. Pep trae un cortado y dice que no hay nada que ver. Por la ventana, el Arrabal entero está plegado como una hoja de papel. Meto la plancha en el ácido y las burbujas suben despacio, muy finas, y cada una trae un tejado. Quiero sacarla y pesa como un ala.",
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "marta": {
    "lugar": "casa_marta",
    "estado": {
-    "energia": 4,
+    "energia": 5,
     "animo": 4,
-    "inquietud": 7,
+    "inquietud": 6,
     "apertura": 4,
-    "soledad": 4
+    "soledad": 7
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo. Libre, y he dormido dos horas, que es como no dormir. Pep no sabe nada firme del pabellón 6. Un señor de traje con plano o con tubo, el jueves, mañana o tarde. Un furgón blanco el viernes, que igual era el de la lavandería. Todo de oídas, de la churrería y de uno con un perro. Lo apunto, pero eso no es una pista. Que no me quiten la churrería, que es lo único que funciona en esa calle.\n\nTertulia a las siete. Mucho hablar por oír. Me quedo con tres cosas: el mortero distinto en las ventanas del pabellón, que alguien ha tapado hace poco; la ventana encendida que cuenta Adrià, que ya se estaba arrepintiendo de contarla; y que Jordi me dirá el lunes quién es el titular. Se lo cobro. Anselm dice que el martes tendrá papeles. Muy educado, no se moja. Veremos de dónde salen.\n\nA las nueve y media, la parada de la estación. La plaza 23 es la única con el número pintado a mano. Quién y cuándo. Será una tontería, y lo del Continental me suena demasiado, así que lo apunto como coincidencia y nada más.\n\nMañana: Sanatorio, a ver si hay valla o cartel. Si no hay ninguno de los dos, eso es lo que me da mala espina."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "Una ciudad se explica por lo que derriba.",
@@ -227,53 +143,31 @@
     "gabriel": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
      "opinion": ""
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Buena gente y no se inventa nada, pero lo que cuenta llega de tercera mano y con la hora a ojo; aun así me avisará, y a la churrería hay que protegerla."
-    },
-    "adria": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Cuenta lo de la ventana encendida y se arrepiente al momento, pero va a contar las ventanas, y eso lo hace poca gente. Me fío más de eso que de lo que dice."
-    },
-    "jordi": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pesado con las fichas y el grado de certeza, pero el lunes me mira el titular. Lo apunto y se lo reclamo."
-    },
-    "anselm": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Muy educado y siempre a medio camino. Dice que el martes tendrá papeles; ya veremos de dónde los saca y quién se los da."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Subir al Sanatorio por la mañana a mirar si hay valla, cartel o marcas de ruedas, y pasar por el Registro a cobrarle a Jordi el titular.",
-   "sueno": "Estoy en la parada de la estación y todos los taxis tienen el mismo número, el 23, pintado a mano con un pincel gordo y goteando. Pep, con delantal, reparte tubos de plano en vez de churros. Dice que son para el señor de traje, pero el señor de traje no sale nunca. Llega un furgón blanco y no tiene conductor. En la parte de atrás hay una ventana, aunque es un furgón, y dentro hay luz. Quiero apuntar la matrícula y el boli no escribe. Suena un tren y no hay vías. Alguien detrás de mí dice «ya está pagado» y no me giro.",
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "gabriel": {
    "lugar": "casa_gabriel",
    "estado": {
-    "energia": 5,
-    "animo": 9,
-    "inquietud": 6,
+    "energia": 6,
+    "animo": 6,
+    "inquietud": 5,
     "apertura": 8,
-    "soledad": 0
+    "soledad": 5
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo. Me desperté con lo del pabellón 6 en el móvil y bajé al Rincón a ver qué decía Pep, que se entera de todo antes que el periódico. Dice que la puerta apareció abierta y sin la cerradura rota, y que el sábado por la tarde alguien rondaba por allí. Todo viene de una clienta, su cuñado y la jardinería, o sea, de nada. Pasé de ir al sanatorio y me fui a caminar hacia el Arenal, que hacía días que no subía. En el claustro de San Miguel me encontré con Clara y me contó lo del acebo que ha salido solo en una junta del muro. Quedamos en que mañana me cuenta qué ha visto en el pabellón. Le enseñé el bicho del capitel, ese falso románico que yo juraría que es un escarabajo egipcio, y 1913 es el año en que Quer compró el castillo. Clara ni sí ni no. Dijo que podía ser una piña y que lo que ella veía era el musgo entrando por la junta. Me ofreció una ramita de romero. Me duelen las piernas. Me perdí la tertulia, y bajé al Rincón a pagarle a Pep antes de que me lo sacara delante de todos. Allí Elisenda, la profesora, me enseñó la foto de 1911 de la pared del fondo, con el hombre sin sombrero que mira a la puerta y no a la cámara. Me preguntó si había visto las actas del congreso. No, no las he visto. Y ya no me las quito de la cabeza."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "El tiempo es un bloque y todo sigue ocurriendo.",
@@ -300,51 +194,31 @@
     "anselm": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
      "opinion": ""
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pep sabe más de lo que suelta, pero no se moja con nada y me ha frenado bien frenado con lo de las teorías; me cae bien."
-    },
-    "clara": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me dice piña y no me da la razón por quedar bien, y eso me gusta. Mañana toca pabellón 6 y romero."
-    },
-    "elisenda": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Seria, con buen ojo, de las que miran una foto treinta años y encima preguntan bien. Me dejó con lo de las actas y no me lo quito de encima."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
-   "saberes": [
-    "Clara me explicó que los acebos los siembran los pájaros al comerse la baya, y que por eso este brotó solo en una junta del muro, buscando sombra."
-   ],
-   "plan": "Ir a ver a Clara por lo del pabellón 6 y el romero, y pasarme por el Ateneo a preguntarle a Remei por las actas de 1911.",
-   "sueno": "Estoy en el Rincón y Pep me sirve el café en una piña abierta, de la que sale un escarabajo pequeño que se va por la barra. Clara riega el suelo ajedrezado con una regadera de plata y entre las baldosas crece acebo. Al fondo, en la foto, el hombre sin sombrero ya no mira a la puerta: me mira a mí, y le falta media cara. La puerta del pabellón 6 se abre sola, sin ruido, y dentro suena la campana del campanario. Cuento las campanadas, pero me pierdo en la octava y Elisenda me dice que da igual, que empiece otra vez.",
+   "saberes": [],
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "anselm": {
    "lugar": "casa_anselm",
    "estado": {
-    "energia": 3,
+    "energia": 4,
     "animo": 6,
-    "inquietud": 5,
+    "inquietud": 4,
     "apertura": 3,
-    "soledad": 2
+    "soledad": 6
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo. Dormí mal anoche y hoy lo he pagado. Las rodillas, peor que de costumbre en las escaleras del Ateneo.\n\nEn el Rincón, Pep me dijo que el viernes unos de la brigada miraban el tejado del pabellón 6. Él no lo jura. Se lo contó alguien que iba con prisa y no pidió nada, y eso lo anoto. Luego pasé por el Ateneo y hablé con Remei. Me pidió que concretara qué papel busco y tenía razón, porque yo iba con un titular y poco más. El martes a las diez miraré la caja de recortes de La Voz sobre el cierre de los pabellones. Me avisa de que está sin ordenar. Ya veremos.\n\nComí en casa, dormí lo que pude y fui a la tertulia por no faltar. Hablamos de qué se pierde si se derriba. Adrià preguntó si se tapia con prisa o con miedo. No contesté. Me molestó la pregunta más de lo que cuadra a un hombre de mi edad, y no sé bien por qué. Una tontería, seguramente.\n\nDe ese edificio sé lo que cuenta un cafetero, un titular y un tejado visto de lejos. Nada con signatura. Espero que los papeles digan algo del mortero.\n\nMe acuesto pronto."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "Sin documento no hay hecho.",
@@ -360,13 +234,7 @@
     },
     {
      "texto": "Los rumores son documentos de otra clase.",
-     "historial": [
-      {
-       "dia": 1,
-       "cambio": "matizada",
-       "motivo": "Lo que contó Pep valía más porque él mismo separó lo que vio de lo que le dijeron, y porque quien se lo contó iba con prisa y sin pedir nada."
-      }
-     ]
+     "historial": []
     }
    ],
    "relaciones": {
@@ -380,54 +248,32 @@
     },
     "jordi": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": "El de siempre: pide número para todo y deja la nota al margen para lo que no lo tiene, que es un buen modo de no mentir."
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Prudente con lo que cuenta y siempre distingue lo que ha visto de lo que le dicen, que en un cafetero es una buena cualidad de testigo."
-    },
-    "remei": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Es exigente y no se deja llevar por vaguedades, que en una archivera es una virtud; la recelosa con el café es cosa suya."
-    },
-    "marta": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Mira quién cobra antes que qué hay dentro, y hace bien; me ha caído mejor de lo que esperaba."
-    },
-    "adria": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Hizo una pregunta que no he podido contestar y me sigue dando vueltas. No sé si me molesta él o me molesta que acertara."
+     "opinion": ""
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Dormir lo que pueda, quedarme tranquilo en casa por las rodillas y esperar al martes a las diez para abrir con Remei la caja de recortes de La Voz.",
-   "sueno": "Estoy en el archivo del Ateneo y es martes. Remei me trae la caja de recortes y pesa más de lo que debería. Dentro no hay periódicos sino hojas de yeso, todas con la misma fecha, corregida con otra tinta. Fuera, en el patio, la brigada mezcla mortero con mucha prisa y nadie levanta la vista. Adrià, en la puerta, repite su pregunta. Contesto en latín, con buena sintaxis, pero cuando intento leer lo que he dicho la letra se ha vuelto la de un niño. Remei cierra la caja y dice que falta un folio. Me duelen las rodillas.",
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "clara": {
    "lugar": "casa_clara",
    "estado": {
     "energia": 7,
-    "animo": 8,
+    "animo": 6,
     "inquietud": 5,
     "apertura": 7,
-    "soledad": 1
+    "soledad": 4
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Hoy San Miguel, los doce kilómetros. Salí con el disgusto del pabellón 6, que lo leí en el móvil antes de desayunar y me sentó mal. Quería ver el romero del patio de atrás antes de que toquen nada y no he podido, así que mañana. Arriba hay un acebo joven agarrado al muro norte del claustro, metido en una junta. Me gustó. Y la biblioteca, vacía, donde se está bien y no sé decir por qué.\n\nCoincidí con Gabriel en el claustro. Me enseñó un bicho en un capitel que para él es un escarabajo y a mí me parece una piña, o no sé. Dice que las piñas son del XVII y que el capitel es de cuando Quer compró el sitio, en 1913. Puede ser. Yo solo vi el musgo entrando por la junta, y eso es lo que apunto. Habla mucho y se monta sus películas, pero se ríe de sí mismo y me cae bien. Luego nos encontramos otra vez en la plaza, con su dibujo. Quedamos mañana para lo del pabellón.\n\nA las siete cerraron arriba y bajé. En la plaza, el ladrillo del refugio tapiado estaba más frío que el muro de al lado. Los gorriones seguían cantando. No fui a la tertulia. Volví por el camino de la Piedad con la luna menguante a la izquierda y sin ruido de ciudad."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "Cada lugar tiene un carácter propio, sensible, que no es una criatura.",
@@ -443,56 +289,38 @@
     },
     {
      "texto": "Las plantas son el mejor archivo.",
-     "historial": [
-      {
-       "dia": 1,
-       "cambio": "reforzada",
-       "motivo": "Gabriel fecha el capitel por las piñas y los libros, pero lo que yo pude leer en San Miguel fue el musgo y el acebo metiéndose en las juntas, y eso no discute con nadie."
-      }
-     ]
+     "historial": []
     }
    ],
    "relaciones": {
     "adria": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
      "opinion": ""
-    },
-    "gabriel": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Habla por los codos y se monta sus películas con el capitel, pero no se ofende si le digo que yo solo vi musgo. Me gusta cruzarme con él. Mañana le cuento cómo está el pabellón 6, sin prometerle nada."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
-   "saberes": [
-    "Gabriel me dijo que Ramón Quer compró San Miguel en 1913 y que el capitel falso románico es de esa época; según él, las piñas en capiteles son del siglo XVII y por eso duda de que sea una piña."
-   ],
-   "plan": "Bajar temprano al Sanatorio, mirar el romero del patio de atrás del pabellón 6 antes de hablar con nadie y después contarle a Gabriel cómo está.",
-   "sueno": "Estoy en el patio de atrás del pabellón 6 y no hay nadie. El romero está florecido y huele mucho, pero la flor es de piedra, como la del capitel. Paso la mano y está fría por un lado y tibia por el otro. Sopla poniente y no mueve nada. Las campanas dan trece, o eso cuento yo, pero no suenan, solo se notan en los pies, en la tierra. Me agacho a ver una junta del muro y dentro hay musgo, y dentro del musgo otra junta, y sigo mirando sin miedo, con mucho sueño, hasta que se hace de día.",
+   "saberes": [],
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "jordi": {
    "lugar": "casa_jordi",
    "estado": {
     "energia": 6,
-    "animo": 8,
+    "animo": 6,
     "inquietud": 4,
     "apertura": 6,
-    "soledad": 0
+    "soledad": 4
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo. Lo del pabellón 6 lo leí en el móvil con el café todavía en la boca, y eso ya no me gustó: noticia sin fuente ni número de expediente. Bajé al Rincón a preguntar a Pep y no sabía nada. Solo un rumor de la mesa de la ventana, de segunda o tercera mano, con una puerta abierta y una luz. Me tomé el cortado y la coca, tostada por abajo como me gusta, y con eso el día ya valía la pena. Luego subí a los jardines. No hay cartel ni precinto, pero las ventanas están tapiadas con un mortero que no es el del muro. Eso lo he visto yo, desde el camino, así que la ficha lleva certeza baja. Comí con Anna y le conté lo de la finca de la Judería sin titular de 1492 a 1913, y lo del bestiario. Se lo tomó mejor de lo que yo temía, y me dio risa y alivio a la vez. Esta noche le he enseñado las fichas. Me tocaba fregar. En la tertulia, Adrià dijo que esta noche cuenta las ventanas. Yo, el lunes, al registro: titular del solar y alguna obra facturada. Hasta entonces no digo más de lo que tengo."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "Lo fantástico es una forma de erudición.",
@@ -508,13 +336,7 @@
     },
     {
      "texto": "Localizado no es leído.",
-     "historial": [
-      {
-       "dia": 1,
-       "cambio": "reforzada",
-       "motivo": "He localizado el pabellón 6 y visto el mortero distinto, pero no he leído quién firmó la condena ni por qué; saber dónde está no me dice nada de eso."
-      }
-     ]
+     "historial": []
     }
    ],
    "relaciones": {
@@ -525,49 +347,31 @@
     "anselm": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
      "opinion": ""
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Buena persona y buen cafetero, pero de fuente inútil: lo suyo es oír mucho y recordar poco, y todo le llega de oídas."
-    },
-    "anna": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me conoce mejor que yo a mí, y me ha sacado lo del móvil sin enfadarse ni dejarme escurrir el bulto."
-    },
-    "adria": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me gustó su galería con la luna entrando por la izquierda. Esta noche cuenta las ventanas del pabellón 6 y me fío de que lo haga con cuidado."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Ir el lunes al registro a mirar quién figura como titular del solar del pabellón 6 y si hay alguna obra facturada que explique el mortero.",
-   "sueno": "Estoy en el registro, pero los anaqueles no acaban y todos los libros tienen el lomo en blanco. Anna friega al fondo y me dice que las ventanas del pabellón 6 son seis. Yo las cuento y salen siete. Busco la ficha para anotar la diferencia y el cajón está lleno de moldes de mortero, cada uno con su etiqueta y sin nombre. Pep pasa con una bandeja de coca y dice que eso es de segunda mano. Quiero preguntar a quién pertenece el solar y se me cae el sello de la mano. Al agacharme veo que debajo de la estantería hay una llave, y no me atrevo a cogerla sin papel que lo autorice.",
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   },
   "adria": {
    "lugar": "casa_adria",
    "estado": {
-    "energia": 4,
-    "animo": 10,
-    "inquietud": 9,
-    "apertura": 10,
-    "soledad": 0
+    "energia": 5,
+    "animo": 6,
+    "inquietud": 7,
+    "apertura": 9,
+    "soledad": 6
    },
-   "diario": [
-    {
-     "dia": 1,
-     "texto": "Domingo, antes de dormir (si se puede). Me he levantado tarde y he bajado al Rincón a por un café de verdad. Estaba mirando la foto de 1911, la de los sombreros, y ha pasado algo: sillas que se arrastraban, gente hablando bajo, olor a tabaco y a lana mojada, y una voz que ha dicho «veintitrés». Yo con el codo mojado sobre el mármol y Pep de espaldas, sin enterarse. No sé qué escribir de eso, así que lo apunto y ya.\n\nSe lo he contado a Elisenda. No se ha reído. Me ha pedido que de momento no le diga nada a Pep, y no entiendo por qué. Luego ha soltado que buscar esa puerta también es una forma de no estar en casa. Me ha escocido, porque creo que lo decía por los dos. Después, el puente y la puerta baja de la Judería: el suelo se ve hundido por el centro, pero ninguno se fía de lo que le apetece ver. Me ha hablado de Ramon y de la casa tan grande. He escuchado y punto.\n\nEn la tertulia he hablado demasiado de la galería. Me da corte. Esta noche entro a las diez con el cuaderno: cuento las ventanas del 6 y apunto en cuál hay luz, con hora."
-    }
-   ],
+   "diario": [],
    "convicciones": [
     {
      "texto": "La poesía está en el mundo, no en el poema.",
@@ -583,56 +387,31 @@
     },
     {
      "texto": "Lo ideal se persigue aunque no se alcance.",
-     "historial": [
-      {
-       "dia": 1,
-       "cambio": "matizada",
-       "motivo": "Elisenda le dijo que buscar esa puerta era también una forma de no estar en casa, y él lo oyó como algo que le toca a él y no solo a ella."
-      }
-     ]
+     "historial": []
     }
    ],
    "relaciones": {
     "elisenda": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
-     "opinion": "Me ha creído sin darme la razón, que es lo que siempre ha hecho. Ahora sé que le pesa la casa vacía y quiero estar cuando me cuente lo de la foto, sin que parezca que la cuido."
+     "opinion": ""
     },
     "clara": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
      "opinion": ""
-    },
-    "pep": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Es buen tipo y no se burla, cuenta las cosas tal como se las cuentan; me apunta la tostada sin que se lo pida."
-    },
-    "jordi": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me ha tratado con cariño sin dejarme colar nada: una nota al margen es justo lo que merece mi ventana, y me ha parecido bien que me lo diga."
-    },
-    "anselm": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Se ha quedado callado ante lo de prisa o miedo y lo ha dicho en voz alta en el Libro; me fío más de alguien así que de quien contesta a todo."
-    },
-    "marta": {
-     "hecho": "Os conocisteis esta semana.",
-     "opinion": "Va a lo práctico, a quién se queda el solar, y me ha hecho dudar de mi sospecha, aunque no la suelto."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
-   "saberes": [
-    "Jordi dice que lo que no se puede comprobar se anota al margen, sin número y con grado de certeza bajo; no sabía que en su oficio hubiera sitio para lo dudoso."
-   ],
-   "plan": "Despertarme a media tarde, mirar mis apuntes de las ventanas del 6 y buscar a Elisenda para que me cuente lo de la foto delante de un café.",
-   "sueno": "Estoy en el Rincón, pero las mesas son las camas del pabellón 6 y la barra es una galería larguísima. Pep sirve cafés sin darse la vuelta. En la foto de los sombreros hay una silla vacía que se arrastra sola hacia mí, con un ruido de madera mojada. Elisenda reparte pastas y cuenta ventanas en voz alta; al llegar a la veintitrés se calla y me mira como en clase. Me mojo el codo en el mármol y el agua sube por la manga, fría. Quiero apuntar la hora en el cuaderno y no encuentro el bolígrafo.",
+   "saberes": [],
+   "plan": "",
+   "sueno": "",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
    "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
-   "consulta": null
+   "accion": "",
+   "pensamiento": ""
   }
  },
  "secundarios_activos": [
@@ -649,169 +428,88 @@
  "desbloqueados": [],
  "lugares": {
   "mercado": {
-   "carga": 4.9
+   "carga": 0
   },
   "campanario": {
-   "carga": 0.0
+   "carga": 0
   },
   "casa_ferran": {
-   "carga": 0.0
+   "carga": 0
   },
   "ateneo": {
-   "carga": 6.3
+   "carga": 0
   },
   "cafe": {
-   "carga": 9.8
+   "carga": 0
   },
   "juderia": {
-   "carga": 7.7
+   "carga": 0
   },
   "puente": {
-   "carga": 2.1
+   "carga": 0
   },
   "concordia": {
-   "carga": 0.0
+   "carga": 0
   },
   "casino": {
-   "carga": 0.0
+   "carga": 0
   },
   "teatro": {
-   "carga": 0.0
+   "carga": 0
   },
   "estacion": {
-   "carga": 2.8
+   "carga": 0
   },
   "sanatorio": {
-   "carga": 12.95
+   "carga": 0
   },
   "cementerio": {
-   "carga": 0.0
+   "carga": 0
   },
   "santuario": {
-   "carga": 0.0
+   "carga": 0
   },
   "sanmiguel": {
-   "carga": 9.1
+   "carga": 0
   },
   "registro": {
-   "carga": 1.4
+   "carga": 0
   },
   "casa_elisenda": {
-   "carga": 0.0
+   "carga": 0
   },
   "casa_tomas": {
-   "carga": 2.8
+   "carga": 0
   },
   "casa_marta": {
-   "carga": 1.05
+   "carga": 0
   },
   "casa_gabriel": {
-   "carga": 0.0
+   "carga": 0
   },
   "casa_anselm": {
-   "carga": 2.8
+   "carga": 0
   },
   "casa_clara": {
-   "carga": 2.1
+   "carga": 0
   },
   "casa_jordi": {
-   "carga": 2.8
+   "carga": 0
   },
   "casa_adria": {
-   "carga": 0.7
+   "carga": 0
   }
  },
- "anomalias": 1,
+ "anomalias": 0,
  "correspondencias": [],
- "desacuerdos": [
-  {
-   "dia": 1,
-   "texto": "Marta mira al solar y a quién se lo queda; Adrià sospecha que el 6 molesta por sí mismo, sin decir por qué."
-  },
-  {
-   "dia": 1,
-   "texto": "Jordi sostiene que lo no escrito también consta, en quien lo vio. Adrià no se atreve a ponerle número a lo que vio."
-  },
-  {
-   "dia": 1,
-   "texto": "Se ignora desde cuándo está el mortero (¿2003 o hace dos semanas?), y por t"
-  }
- ],
- "libro": [
-  {
-   "dia": 1,
-   "cuestion": "¿Qué se pierde si se derriba el pabellón 6?",
-   "objetor": "adria",
-   "escribano": "anselm",
-   "asistentes": [
-    "adria",
-    "anselm",
-    "jordi",
-    "marta"
-   ],
-   "nota": "Tertulia con Adrià Bernat, Marta Soler, Jordi Mas y quien suscribe. Cuestión: qué se pierde si se derriba el pabellón 6. Nadie ha leído un papel. Tenemos un titular, un furgón blanco y un mortero en las ventanas que, según Jordi, no es el del muro. Quien escribe opinó que se perdería lo no escrito: planos, si los hay, y anotaciones de quienes lo habitaron. Marta mira quién se queda con el solar. Adrià defendió que se perdería la galería, que ha pisado de noche, y habló de una ventana encendida. Jordi la anota al margen, sin número, por ser de oídas. Adrià preguntó si se tapió con prisa o con miedo. Este escribano no sabe qué contestar y lo deja sin responder.",
-   "valoraciones": {
-    "adria": "matiza: el resumen es fiel y Anselm ha sido cuidadoso con lo de oídas. Pero me deja la ventana como una nota al margen y a mí lo que me importaba era la galería, y eso queda en una línea. Tampoco recoge que a mí lo del mortero y la prisa me escama.",
-    "anselm": "matiza: el resumen recoge lo dicho con fidelidad, pero la última frase lo deja demasiado limpio. Yo no solo no supe qué contestar a Adrià: preferí no contestar. Además, lo del mortero es de Jordi y la ventana encendida es de oídas, como él mismo prec",
-    "jordi": "matiza: el resumen es fiel y Anselm lo ha escrito con cuidado, pero mi nota sobre la ventana encendida decía que era de oídas y con grado de certeza bajo, y que Adrià tampoco había puesto número. Falta además que quedé en mirar el lunes quién es el t",
-    "marta": "matiza: el resumen está bien y no se inventa nada, pero deja fuera lo del cierre de 2003 y lo de 'quién firma', que es lo que yo pregunté. Y dice que nadie ha leído un papel, y es verdad, pero eso es el problema, no un detalle."
-   },
-   "desacuerdos": [
-    "Marta mira al solar y a quién se lo queda; Adrià sospecha que el 6 molesta por sí mismo, sin decir por qué.",
-    "Jordi sostiene que lo no escrito también consta, en quien lo vio. Adrià no se atreve a ponerle número a lo que vio.",
-    "Se ignora desde cuándo está el mortero (¿2003 o hace dos semanas?), y por t"
-   ]
-  }
- ],
+ "desacuerdos": [],
+ "libro": [],
  "cuestion": "¿Qué se pierde si se derriba el pabellón 6?",
- "rotacion": 1,
- "noticias": {
-  "1": [
-   {
-    "seccion": "Ciudad",
-    "titulo": "El pabellón 6, condenado",
-    "texto": "El pabellón 6, condenado: Suer Digital anuncia que el Ayuntamiento derribará el pabellón 6 del Sanatorio de San Rafael para construir un aparcamiento. El concejal Xavier Prats habla de «modernizar la ciudad». El archivo del Ateneo está cerrado, como todos los lunes."
-   }
-  ]
- },
- "tiempo": {
-  "temp": 11,
-  "sensacion": 10,
-  "descripcion": "nubes y claros",
-  "categoria": "nubes",
-  "viento": 5,
-  "real": true
- },
+ "rotacion": 0,
+ "noticias": {},
+ "tiempo": {},
  "flags": {},
- "pares": {
-  "adria": "D1-alba",
-  "jordi": "D1-comida",
-  "anselm": "D1-manana",
-  "gabriel": "D1-manana",
-  "adria|elisenda": "D1-comida",
-  "marta": "D1-mediodia",
-  "clara|gabriel": "D1-crepusculo",
-  "tomas": "D1-tarde",
-  "elisenda|tomas": "D1-crepusculo",
-  "elisenda|gabriel": "D1-noche"
- },
+ "pares": {},
  "ultimo_susurro": null,
- "contador_eventos": 195,
- "ensayo": true,
- "visiones": [
-  {
-   "dia": 1,
-   "bloque": "alba",
-   "quien": "adria",
-   "titulo": "El hombre sin cara del fondo"
-  },
-  {
-   "dia": 1,
-   "bloque": "comida",
-   "quien": "tomas",
-   "titulo": "La veta que sigue sola"
-  }
- ],
- "anomalia_dia": 1,
- "nuevos": {}
+ "contador_eventos": 1
 }
