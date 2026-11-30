@@ -7,16 +7,17 @@
   "D1-mediodia",
   "D1-comida",
   "D1-tarde",
-  "D1-crepusculo"
+  "D1-crepusculo",
+  "D1-noche"
  ],
  "saltados": [],
  "coste": {
-  "usd": 2.0143,
-  "llamadas": 229,
+  "usd": 2.051,
+  "llamadas": 242,
   "por_tipo": {
    "noticias": 0.0022,
-   "decision": 0.0727,
-   "obra": 0.0616,
+   "decision": 0.0884,
+   "obra": 0.0825,
    "contemplacion": 0.2146,
    "conversacion": 0.9025,
    "vision": 0.0348,
@@ -24,15 +25,15 @@
    "tertulia": 0.6849
   },
   "tokens": {
-   "entrada": 512034,
-   "salida": 100404,
-   "cache_leida": 889941,
-   "cache_escrita": 519331
+   "entrada": 558647,
+   "salida": 109322,
+   "cache_leida": 916288,
+   "cache_escrita": 578569
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "ateneo",
+   "lugar": "puente",
    "estado": {
     "energia": 6,
     "animo": 6,
@@ -116,14 +117,15 @@
     "(16:30) Caminas en Sanatorio. Piensas: Voy al jardín del Sanatorio a mirar otra vez el porche con la foto en el bolso, ahora que el sol ya baja. No sé si alguien me preguntará qué busco. Si el árbol es el mismo, no sé qué cambia; igual solo quiero verlo con mis ojos.",
     "(16:30) Anotas en Sanatorio: Un cristal nuevo, limpio, en la galería del pabellón 6, en un edificio que nadie usa.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia del Ateneo a ver qué dice la gente sobre el pabellón 6. Llevo la foto en el bolso y el cristal nuevo de la galería me sigue dando vueltas, pero allí diré solo lo que he visto y lo que supongo, por separado.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Me voy con el cristal que Adrià y yo vimos distinto a la misma hora, y con ganas de volver mañana y contar los cristales de izquierda a derecha. Y con el calor en los tobillos, que ya no me parece solo una corriente de los sótanos."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Me voy con el cristal que Adrià y yo vimos distinto a la misma hora, y con ganas de volver mañana y contar los cristales de izquierda a derecha. Y con el calor en los tobillos, que ya no me parece solo una corriente de los sótanos.",
+    "(21:30) Caminas en Puente de la rambla. Piensas: No tengo sueño y las piernas aguantan. Me voy a dar la vuelta por la Judería y bajo hasta el puente, que con la luna menguante se ve bien el arco desde arriba. Mañana, con las gafas buenas, vuelvo al Ateneo a por el sello; esta noche no tengo nada que leer."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia del Ateneo a ver qué dice la gente sobre el pabellón 6. Llevo la foto en el bolso y el cristal nuevo de la galería me sigue dando vueltas, pero allí diré solo lo que he visto y lo que supongo, por separado.",
+   "accion": "caminar",
+   "pensamiento": "No tengo sueño y las piernas aguantan. Me voy a dar la vuelta por la Judería y bajo hasta el puente, que con la luna menguante se ve bien el arco desde arriba. Mañana, con las gafas buenas, vuelvo al Ateneo a por el sello; esta noche no tengo nada que leer.",
    "consulta": null
   },
   "tomas": {
-   "lugar": "ateneo",
+   "lugar": "casa_tomas",
    "estado": {
     "energia": 6,
     "animo": 7,
@@ -203,14 +205,16 @@
     "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Le llega a las manos, que con el frío le duelen, y lo primero que piensa es en el taller cuando se enciende la estufa. Después le extraña el olor, a metal húmedo, y se frota los dedos sin decir nada.",
     "(16:30) Caminas en Sanatorio. Piensas: Mercè se habrá comido el puchero sola y me va a caer una bronca, pero antes quiero ver la fachada del seis. Si la tiran sin que yo la haya mirado bien, luego no me vale con lo que diga el digital.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Ya es la hora de la tertulia y la pregunta es el pabellón seis, así que voy al Ateneo. No he llegado a mirar bien la fachada y con la luz que se va no la voy a ver mejor. Mañana, si me dejan, vuelvo con el lápiz antes de que llegue la excavadora.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Hoy se ha hablado de papeles y de candados, y está bien, pero la luz de Adrià en la galería y el calor de la plaza me dicen que hay algo más en el seis. Mañana busco el dibujo del banco y la hiedra, que tiene cuarenta años."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Hoy se ha hablado de papeles y de candados, y está bien, pero la luz de Adrià en la galería y el calor de la plaza me dicen que hay algo más en el seis. Mañana busco el dibujo del banco y la hiedra, que tiene cuarenta años.",
+    "(21:30) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Me voy al taller a grabar lo de la plaza mientras todavía lo tengo en las manos, el calor en los dedos y ese olor a metal. Mañana, con luz, busco la carpeta del banco y la hiedra. Mercè ya me tendrá la bronca preparada.",
+    "(21:30) Trabajas en tu obra: «Plancha del jueves, sin título»."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Ya es la hora de la tertulia y la pregunta es el pabellón seis, así que voy al Ateneo. No he llegado a mirar bien la fachada y con la luz que se va no la voy a ver mejor. Mañana, si me dejan, vuelvo con el lápiz antes de que llegue la excavadora.",
+   "accion": "obra",
+   "pensamiento": "Me voy al taller a grabar lo de la plaza mientras todavía lo tengo en las manos, el calor en los dedos y ese olor a metal. Mañana, con luz, busco la carpeta del banco y la hiedra. Mercè ya me tendrá la bronca preparada.",
    "consulta": null
   },
   "marta": {
-   "lugar": "ateneo",
+   "lugar": "casa_marta",
    "estado": {
     "energia": 5,
     "animo": 5,
@@ -297,14 +301,16 @@
     "(14:00) Trabajas en tu obra: «Pabellón 6. Ficha de trabajo».",
     "(16:30) Caminas en Estación. Piensas: Al Ayuntamiento no llamé a las tres, como pensaba; ya no coge nadie a esta hora. Voy a la estación a mirar el solar del Continental con la misma lista de siempre: vallas, carteles, licencias colgadas, cuántas plazas dicen que van a poner. Si hay una obra con prisa, lo saco en fotos con la hora.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Son las siete y no he llamado a nadie, que el Ayuntamiento a estas horas no coge. Voy a la tertulia del Café del Ateneo, que es la pregunta de hoy y allí estará media gente que ha hablado del pabellón. Lo que tengo apuntado: camas, fechas, un candado nuevo. Lo demás a ver si alguien lo dice con números.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Mañana a las cuatro y media subo al seis con la cámara, y Elisenda cuenta los cristales. Tres personas dicen que a las dos hubo calor en la plaza, así que me lo apunto, aunque sin termómetro no vale."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Mañana a las cuatro y media subo al seis con la cámara, y Elisenda cuenta los cristales. Tres personas dicen que a las dos hubo calor en la plaza, así que me lo apunto, aunque sin termómetro no vale.",
+    "(21:30) Fue a buscar a Adrià Bernat a Sanatorio y no pudo entrar.",
+    "(21:30) Buscas a alguien en Casa de Marta. Piensas: Hoy no me toca el taxi hasta mañana, así que me acerco al Sanatorio a ver a Adrià en su turno. Me ha dicho que vio luz en el seis a las tres, con noches y sitio; quiero que me lo cuente otra vez, con la hora de cada noche, antes de que se le mezcle con lo que dice Pep."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Son las siete y no he llamado a nadie, que el Ayuntamiento a estas horas no coge. Voy a la tertulia del Café del Ateneo, que es la pregunta de hoy y allí estará media gente que ha hablado del pabellón. Lo que tengo apuntado: camas, fechas, un candado nuevo. Lo demás a ver si alguien lo dice con números.",
+   "accion": "buscar",
+   "pensamiento": "Hoy no me toca el taxi hasta mañana, así que me acerco al Sanatorio a ver a Adrià en su turno. Me ha dicho que vio luz en el seis a las tres, con noches y sitio; quiero que me lo cuente otra vez, con la hora de cada noche, antes de que se le mezcle con lo que dice Pep.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "ateneo",
+   "lugar": "casa_gabriel",
    "estado": {
     "energia": 5,
     "animo": 6,
@@ -370,14 +376,16 @@
     "(14:00) En Plaza del Mercado has vivido algo que nadie más ha visto: Gabriel se ha parado junto a las teselas, la azul, la blanca y la roja, que hacen esquina entre dos adoquines. Se agacha con la rodilla quejándose y las toca con el dedo. Están tibias, como un pan recién sacado. Cuando levanta la vista, las palomas siguen ahí pero no hacen ruido. Las mesas de la terraza tienen otro color, más oscuro, y los adoquines ya no están: el suelo es liso, de piedra pulida, con dibujos que se extienden hasta debajo de las patas de las sillas. Alguien pasa descalzo por det Te queda esto: La canción tarareada con la boca cerrada, y la tesela roja todavía tibia bajo el dedo. Decides tú si lo cuentas, a quién y cómo.",
     "(16:30) Trabajas en La Madriguera. Piensas: Llevo toda la tarde por la plaza con lo del seis y con las teselas, y la tienda lleva cerrada más de lo que debiera. Subo, abro y ya veré si se lo cuento a Marta, que es la única que no se ríe de mí, o si me lo guardo para el café.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Me voy a la tertulia del Ateneo. Si preguntan qué se pierde con el seis, no sé si cuento lo de las teselas o me callo y dejo que piensen que me he vuelto loco otra vez. La rodilla me duele de agacharme en la plaza.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Salí con el hambre quitada y con ganas de volver al seis. Tres personas notaron calor a las dos en la plaza, y esa hora y esa luz de las tres en la ventana se me han quedado juntas en la cabeza; ya sé que quizá me lo estoy montando."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Salí con el hambre quitada y con ganas de volver al seis. Tres personas notaron calor a las dos en la plaza, y esa hora y esa luz de las tres en la ventana se me han quedado juntas en la cabeza; ya sé que quizá me lo estoy montando.",
+    "(21:30) Fue a buscar a Marta Soler a Sanatorio y no pudo entrar.",
+    "(21:30) Buscas a alguien en La Madriguera. Piensas: Marta lleva el turno de noche y a estas horas está en la parada de taxis. Le llevo el libro de cubiertas verdes que le guardé y le digo lo de la rodilla y lo de las teselas, aunque ya sé que me va a pedir el termómetro. Lo del candado me pica más de lo que quiero admitir."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Me voy a la tertulia del Ateneo. Si preguntan qué se pierde con el seis, no sé si cuento lo de las teselas o me callo y dejo que piensen que me he vuelto loco otra vez. La rodilla me duele de agacharme en la plaza.",
+   "accion": "buscar",
+   "pensamiento": "Marta lleva el turno de noche y a estas horas está en la parada de taxis. Le llevo el libro de cubiertas verdes que le guardé y le digo lo de la rodilla y lo de las teselas, aunque ya sé que me va a pedir el termómetro. Lo del candado me pica más de lo que quiero admitir.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "ateneo",
+   "lugar": "casa_anselm",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -463,14 +471,15 @@
     "(16:30) Buscas a alguien en Ateneo. Piensas: El archivo está cerrado, pero Remei suele quedarse en el Ateneo hasta tarde ordenando. Quiero saber si el Sanatorio tiene expedientes de obra del pabellón 6 y si alguno pasó por las manos del Ateneo. Probablemente no sirva de nada, pero prefiero preguntar antes de mañana.",
     "(16:30) Conversación con Remei Gual en Ateneo. Te quedas con esto: Remei me dejará el legajo del Sanatorio mañana, después de las once, y me ha dicho que hay alguna carta que no es de carbón. No he preguntado cuál, y no sé si por prudencia o por otra cosa.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Me quedo en la tertulia, en mi butaca de siempre, que es donde mejor se oye. Quiero saber si alguien más sabe algo del pabellón 6 y si alguien sabe quién firmó el derribo, aunque la pregunta de esta noche sea otra.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Salgo con un candado nuevo y sin llave que lo explique, y con ganas de saber quién es el dueño. Lo del calor de las teselas en la plaza prefiero no pensarlo esta noche."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Salgo con un candado nuevo y sin llave que lo explique, y con ganas de saber quién es el dueño. Lo del calor de las teselas en la plaza prefiero no pensarlo esta noche.",
+    "(21:30) Te retiras en Casa de Anselm. Piensas: Me voy a casa, que a estas horas ya no saco nada del archivo ni de la tertulia. Mañana a las nueve Jordi me enseña la hoja del pabellón, y después de las once tengo el legajo de Remei. Un candado sin llave no prueba nada, pero lo apunto con su hora, como se apunta todo."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Me quedo en la tertulia, en mi butaca de siempre, que es donde mejor se oye. Quiero saber si alguien más sabe algo del pabellón 6 y si alguien sabe quién firmó el derribo, aunque la pregunta de esta noche sea otra.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa, que a estas horas ya no saco nada del archivo ni de la tertulia. Mañana a las nueve Jordi me enseña la hoja del pabellón, y después de las once tengo el legajo de Remei. Un candado sin llave no prueba nada, pero lo apunto con su hora, como se apunta todo.",
    "consulta": null
   },
   "clara": {
-   "lugar": "ateneo",
+   "lugar": "casa_clara",
    "estado": {
     "energia": 7,
     "animo": 7,
@@ -550,14 +559,15 @@
     "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Se le eriza la piel de los brazos, y el olor es el de la tierra recién removida después de llover. Le parece que debajo algo se ha dado la vuelta, como alguien que duerme, y no se atreve a explicarlo.",
     "(16:30) Caminas en Sanatorio. Piensas: Me voy al Sanatorio a quitarle la zarza al banco de piedra de detrás del 6, que con esta luz se ve mejor. Lo haré con la tijera pequeña, no con la de podar. Si Tomàs trae el dibujo, lo miro allí mismo.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia del Ateneo, que es justo la pregunta de hoy, y no sé decir qué se pierde sin hablar del romero y del banco de piedra. Hablo poco en esas cosas, pero me apetece contar lo de la flor que no toca. Lo que sentí en la plaza a las dos sigo sin saber si fue algo o que dormí mal.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Dije lo del romero florido en diciembre y nadie se rio, que no esperaba. Me llevo que Adrià ve una luz en el seis a las tres y que mañana subiré yo también a mirar la galería, con luz de tarde y sin prisa."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Dije lo del romero florido en diciembre y nadie se rio, que no esperaba. Me llevo que Adrià ve una luz en el seis a las tres y que mañana subiré yo también a mirar la galería, con luz de tarde y sin prisa.",
+    "(21:30) Te retiras en Masía de Clara. Piensas: Me voy a casa a pie por el camino de la Piedad. Llevo todo el día con el romero, el candado y la luz del seis, y no tengo nada nuevo que decir. Mañana subo a la galería con luz de tarde y pregunto a Adrià desde dónde la ve."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia del Ateneo, que es justo la pregunta de hoy, y no sé decir qué se pierde sin hablar del romero y del banco de piedra. Hablo poco en esas cosas, pero me apetece contar lo de la flor que no toca. Lo que sentí en la plaza a las dos sigo sin saber si fue algo o que dormí mal.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa a pie por el camino de la Piedad. Llevo todo el día con el romero, el candado y la luz del seis, y no tengo nada nuevo que decir. Mañana subo a la galería con luz de tarde y pregunto a Adrià desde dónde la ve.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "ateneo",
+   "lugar": "casa_jordi",
    "estado": {
     "energia": 6,
     "animo": 6,
@@ -635,14 +645,15 @@
     "(16:30) Te quedas mirando en Plaza del Mercado. Piensas: Me quedo un rato mirando el hueco tapiado de la pared, que ya lo tenía visto de toda la vida y nunca le había hecho caso. Mañana le enseño a Anselm la hoja del pabellón 6 y tengo que comprobar las dos cargas antes, sin fiarme de memoria; eso lo hago mañana a las ocho y media, no ahora.",
     "(16:30) Anotas en Plaza del Mercado: Hay teselas sueltas entre los adoquines y un hueco tapiado en la pared norte que nunca había mirado.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Pues a la tertulia, que la pregunta de hoy me toca de cerca y prefiero oír lo que dicen antes de hablar. Lo de las dos cargas no lo saco hasta mañana, con la hoja delante y sin fiarme de memoria.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Me voy con la ficha a medio hacer: candado nuevo, cristal limpio o sucio según quién mire, luz hacia las tres y un romero florido en diciembre. Mañana tengo que abrir la hoja del pabellón 6 en el registro y ver a nombre de quién está, que de eso depende lo demás."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Me voy con la ficha a medio hacer: candado nuevo, cristal limpio o sucio según quién mire, luz hacia las tres y un romero florido en diciembre. Mañana tengo que abrir la hoja del pabellón 6 en el registro y ver a nombre de quién está, que de eso depende lo demás.",
+    "(21:30) Te retiras en Casa de Jordi. Piensas: Me voy a casa, que Anna ya estará con los exámenes y yo no tengo nada más que hacer hasta mañana. Las dos cargas las compruebo con la hoja delante a las ocho y media, no de memoria. Esta noche, como mucho, apunto en el bestiario lo del hueco tapiado y lo de las teselas, con fecha y sin conclusiones."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Pues a la tertulia, que la pregunta de hoy me toca de cerca y prefiero oír lo que dicen antes de hablar. Lo de las dos cargas no lo saco hasta mañana, con la hoja delante y sin fiarme de memoria.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa, que Anna ya estará con los exámenes y yo no tengo nada más que hacer hasta mañana. Las dos cargas las compruebo con la hoja delante a las ocho y media, no de memoria. Esta noche, como mucho, apunto en el bestiario lo del hueco tapiado y lo de las teselas, con fecha y sin conclusiones.",
    "consulta": null
   },
   "adria": {
-   "lugar": "ateneo",
+   "lugar": "sanatorio",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -712,10 +723,11 @@
     "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Es el mismo aire que sale de una habitación de la planta cuando el enfermo duerme hondo, y cuenta sin querer: una, dos, tres veces. A la cuarta ya no hay nada, y siente una mezcla de alivio y de pena.",
     "(16:30) Caminas en Sanatorio. Piensas: Voy al jardín del Sanatorio a mirar la galería del pabellón 6 con luz de día, a ver si la ventana es solo un cristal sucio. La campana de la foto no se la cuento a nadie todavía; si la cuento, Pep me dirá que la he soñado, y a lo mejor es verdad.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo el cuerpo hecho polvo, pero voy a la tertulia igualmente; es lo único de hoy que tiene fecha. Si preguntan por el pabellón 6, cuento lo de la ventana, no lo de la campana. Eso se lo cuento a alguien cuando lo tenga más claro, o cuando alguien me diga que no estoy loco.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Hoy he dicho en voz alta lo de la luz de la ventana y nadie se ha reído, y eso me ha dejado más tranquilo de lo que esperaba. Mañana a las cuatro y media Marta y Elisenda miran los cristales, y yo esta noche vuelvo a salir al jardín a las tres."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué se pierde si se derriba el pabellón 6?». Te llevas esto: Hoy he dicho en voz alta lo de la luz de la ventana y nadie se ha reído, y eso me ha dejado más tranquilo de lo que esperaba. Mañana a las cuatro y media Marta y Elisenda miran los cristales, y yo esta noche vuelvo a salir al jardín a las tres.",
+    "(21:30) Trabajas en Sanatorio. Piensas: Son casi las diez menos cuarto y todavía estoy en el Ateneo con el abrigo a medio poner. Me voy al Sanatorio ya, que el turno empieza a las diez y no quiero llegar con prisa. Si a las tres salgo al jardín a mirar la ventana, lo hago con el móvil cargado y sin decírselo a nadie."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo el cuerpo hecho polvo, pero voy a la tertulia igualmente; es lo único de hoy que tiene fecha. Si preguntan por el pabellón 6, cuento lo de la ventana, no lo de la campana. Eso se lo cuento a alguien cuando lo tenga más claro, o cuando alguien me diga que no estoy loco.",
+   "accion": "trabajar",
+   "pensamiento": "Son casi las diez menos cuarto y todavía estoy en el Ateneo con el abrigo a medio poner. Me voy al Sanatorio ya, que el turno empieza a las diez y no quiero llegar con prisa. Si a las tres salgo al jardín a mirar la ventana, lo hago con el móvil cargado y sin decírselo a nadie.",
    "consulta": null
   }
  },
@@ -751,7 +763,7 @@
    "carga": 7
   },
   "puente": {
-   "carga": 0
+   "carga": 1
   },
   "concordia": {
    "carga": 0
@@ -766,7 +778,7 @@
    "carga": 1
   },
   "sanatorio": {
-   "carga": 25.5
+   "carga": 26.0
   },
   "cementerio": {
    "carga": 0
@@ -784,22 +796,22 @@
    "carga": 0
   },
   "casa_tomas": {
-   "carga": 2
+   "carga": 3
   },
   "casa_marta": {
-   "carga": 0
+   "carga": 1
   },
   "casa_gabriel": {
-   "carga": 1.0
+   "carga": 2.0
   },
   "casa_anselm": {
-   "carga": 0
+   "carga": 1
   },
   "casa_clara": {
-   "carga": 0
+   "carga": 1
   },
   "casa_jordi": {
-   "carga": 0
+   "carga": 1
   },
   "casa_adria": {
    "carga": 0.5
@@ -899,11 +911,11 @@
   ]
  },
  "tiempo": {
-  "temp": 12,
-  "sensacion": 11,
-  "descripcion": "casi despejado",
+  "temp": 10,
+  "sensacion": 8,
+  "descripcion": "despejado",
   "categoria": "sol",
-  "viento": 4,
+  "viento": 5,
   "real": true
  },
  "flags": {},
@@ -917,7 +929,7 @@
   "anselm|jordi": "D1-comida"
  },
  "ultimo_susurro": null,
- "contador_eventos": 147,
+ "contador_eventos": 170,
  "iniciativas": [],
  "locales": {},
  "visiones": [
