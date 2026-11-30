@@ -776,35 +776,70 @@ function posEtiquetas(){
 let DQ=[],DI=0,shown=0,hold=0;
 function escenaDeBloque(d,b){
   const q=[];const evs=S.porT[clave(d,b)]||[];
-  for(const e of evs){
-    if(e.tipo==='conversacion'){const presentes=[...e.quienes,...(e.secundario?[e.secundario]:[])];e.lineas.forEach((l,i)=>q.push({quien:l.quien,texto:l.texto,meta:`${corto(e.lugar)} · conversación ${i+1}/${e.lineas.length}`,hablan:presentes}))}
-    if(e.tipo==='tertulia'&&e.lineas)e.lineas.forEach((l,i)=>q.push({quien:l.quien,texto:l.texto,meta:`Tertulia del Ateneo · ${i+1}/${e.lineas.length}`,hablan:e.asistentes}));
-    if(e.tipo==='nota')q.push({quien:e.quien,texto:e.texto,meta:`Cuaderno · ${corto(e.lugar)}`,hablan:[e.quien]});
-    if(e.tipo==='obra')q.push({quien:e.quien,texto:`«${e.titulo}» — ${e.texto}`,meta:'Su obra',hablan:[e.quien]});
-    if(e.tipo==='archivo'&&e.notas?.length)q.push({quien:e.quien,texto:e.notas.map(n=>`${n.sig}: ${n.nota}`).join('  ·  '),meta:'Notas de archivo, Ateneo',hablan:[e.quien]});
-    if(e.tipo==='anomalia')q.push({quien:null,texto:e.descripcion,meta:`Algo ocurre en ${corto(e.lugar)}`,hablan:e.presentes});
-    if(e.tipo==='inauguracion')q.push({quien:e.quien,texto:e.texto,meta:`Se inaugura «${e.nombre}»`,hablan:[e.quien,...(e.apoyos||[])]});
-    if(e.tipo==='iniciativa'&&e.fase==='nueva')q.push({quien:e.quien,texto:e.texto,meta:`Una idea: «${e.nombre}»`,hablan:[e.quien]});
-    if(e.tipo==='vision')q.push({quien:e.quien,texto:e.texto,meta:`Una visión · ${corto(e.lugar)} · «${e.titulo}»`,hablan:[]});
-    if(e.tipo==='llegada')q.push({quien:e.quien,texto:`${e.persona.papel}. ${e.persona.motivo||''}`,meta:'Alguien nuevo en Suer',hablan:[]});
-    if(e.tipo==='ensayo')q.push({quien:e.quien,texto:`Escribe su ensayo final: «${e.titulo}». ${e.subtitulo||''}`,meta:'Ensayo de la semana',hablan:[]});
-    if(e.tipo==='sueno'&&e.texto)q.push({quien:e.quien,texto:e.texto,meta:'Sueño',hablan:[]});
+  let gk=0;
+  for(const e of evs){gk++;
+    if(e.tipo==='conversacion'){const presentes=[...e.quienes,...(e.secundario?[e.secundario]:[])];e.lineas.forEach((l,i)=>q.push({g:gk,quien:l.quien,texto:l.texto,meta:`${corto(e.lugar)} · conversación`,hablan:presentes}))}
+    if(e.tipo==='tertulia'&&e.lineas)e.lineas.forEach((l,i)=>q.push({g:gk,quien:l.quien,texto:l.texto,meta:`Tertulia del Ateneo`,hablan:e.asistentes}));
+    if(e.tipo==='nota')q.push({g:gk,quien:e.quien,texto:e.texto,meta:`Cuaderno · ${corto(e.lugar)}`,hablan:[e.quien]});
+    if(e.tipo==='obra')q.push({g:gk,quien:e.quien,texto:`«${e.titulo}» — ${e.texto}`,meta:'Su obra',hablan:[e.quien]});
+    if(e.tipo==='archivo'&&e.notas?.length)q.push({g:gk,quien:e.quien,texto:e.notas.map(n=>`${n.sig}: ${n.nota}`).join('  ·  '),meta:'Notas de archivo, Ateneo',hablan:[e.quien]});
+    if(e.tipo==='anomalia')q.push({g:gk,quien:null,texto:e.descripcion,meta:`Algo ocurre en ${corto(e.lugar)}`,hablan:e.presentes});
+    if(e.tipo==='inauguracion')q.push({g:gk,quien:e.quien,texto:e.texto,meta:`Se inaugura «${e.nombre}»`,hablan:[e.quien,...(e.apoyos||[])]});
+    if(e.tipo==='iniciativa'&&e.fase==='nueva')q.push({g:gk,quien:e.quien,texto:e.texto,meta:`Una idea: «${e.nombre}»`,hablan:[e.quien]});
+    if(e.tipo==='vision')q.push({g:gk,quien:e.quien,texto:e.texto,meta:`Una visión · ${corto(e.lugar)} · «${e.titulo}»`,hablan:[]});
+    if(e.tipo==='llegada')q.push({g:gk,quien:e.quien,texto:`${e.persona.papel}. ${e.persona.motivo||''}`,meta:'Alguien nuevo en Suer',hablan:[]});
+    if(e.tipo==='ensayo')q.push({g:gk,quien:e.quien,texto:`Escribe su ensayo final: «${e.titulo}». ${e.subtitulo||''}`,meta:'Ensayo de la semana',hablan:[]});
+    if(e.tipo==='sueno'&&e.texto)q.push({g:gk,quien:e.quien,texto:e.texto,meta:'Sueño',hablan:[]});
   }
   return q;
 }
-function ponerEscena(d,b){DQ=escenaDeBloque(d,b);DI=0;shown=0;hold=0;
+function ponerEscena(d,b){DQ=escenaDeBloque(d,b);DI=0;shown=0;hold=0;S.esperando=null;S.prog=S.live?programa(d,b):null;if(S.prog)return;
   if(!DQ.length){$('#subt').innerHTML='';$('#dP').src=retrato('remei');$('#dN').textContent=`${NB[b]} en Suer`;$('#dM').textContent=hecho(d,b)?'Sin conversaciones en este bloque':'Este bloque todavía no ha ocurrido';$('#dT').textContent=hecho(d,b)?'La ciudad sigue a lo suyo. Mira la crónica para ver qué ha hecho cada uno.':'Vuelve más tarde.';S.hablando=[];return}
   pintarLinea(true)}
 function pintarLinea(full){const L=DQ[DI];if(!L)return;
   if(full){$('#dP').src=L.quien?retrato(L.quien):retrato('pep');$('#dN').textContent=L.quien?nombre(L.quien):'Suer';$('#dM').textContent=L.meta;S.hablando=L.hablan||[]}
   $('#dT').textContent=L.texto.slice(0,Math.floor(shown));
   $('#subt').innerHTML=`<small>${esc(L.quien?nombre(L.quien):'Suer')} · ${esc(L.meta||'')}</small>${esc(L.texto.slice(0,Math.floor(shown)))}`;if(shown>=L.texto.length){const n=document.createElement('span');n.className='nx';n.textContent='▼';$('#dT').appendChild(n)}}
-function sigLinea(dir=1){if(!DQ.length)return;DI=Math.max(0,Math.min(DQ.length-1,DI+dir));shown=0;hold=0;pintarLinea(true)}
-$('#dlg').addEventListener('click',e=>{if(e.target.closest('button'))return;const L=DQ[DI];if(!L)return;if(shown<L.texto.length){shown=L.texto.length;pintarLinea()}else sigLinea(1)});
+function dejarDirecto(){if(S.live&&S.prog){S.live=false;S.prog=null;pintarBanner?.();$('#live').textContent='⟲ REPETICIÓN';$('#live').classList.add('rep')}}
+function sigLinea(dir=1){if(!DQ.length)return;dejarDirecto();DI=Math.max(0,Math.min(DQ.length-1,DI+dir));shown=0;hold=0;pintarLinea(true)}
+$('#dlg').addEventListener('click',e=>{if(e.target.closest('button'))return;if(S.live&&S.prog)return;const L=DQ[DI];if(!L)return;if(shown<L.texto.length){shown=L.texto.length;pintarLinea()}else sigLinea(1)});
 $('#dNext').onclick=()=>sigLinea(1);$('#dPrev').onclick=()=>sigLinea(-1);
-$('#dSkip').onclick=()=>{let i=DI;const m=(DQ[i]||{}).meta?.split(' · ')[0];while(i<DQ.length-1&&(DQ[i].meta||'').startsWith(m))i++;DI=i;shown=0;pintarLinea(true)};
+$('#dSkip').onclick=()=>{dejarDirecto();let i=DI;const m=(DQ[i]||{}).meta?.split(' · ')[0];while(i<DQ.length-1&&(DQ[i].meta||'').startsWith(m))i++;DI=i;shown=0;pintarLinea(true)};
+/* ---------------- emisión: lo calculado se reparte por el tiempo real del bloque ---------------- */
+const INI_H={alba:[7,0],manana:[9,30],mediodia:[12,0],comida:[14,0],tarde:[16,30],crepusculo:[19,0],noche:[21,30],sueno:[24,0]};
+function offMadrid(ms){const v={};new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)).forEach(p=>v[p.type]=+p.value);return Date.UTC(v.year,v.month-1,v.day,v.hour%24,v.minute,v.second)-Math.floor(ms/1000)*1000}
+function madrid(y,m,d,h,mi){const g=Date.UTC(y,m-1,d,h,mi);const u=g-offMadrid(g);return g-offMadrid(u)}
+function inicioBloque(d,b){const[y,m,dd]=String(S.E.inicio).split('-').map(Number);const[h,mi]=INI_H[b];return madrid(y,m,dd+d-1,h,mi)}
+function finBloque(d,b){const i=ORD.indexOf(b);return i<ORD.length-1?inicioBloque(d,ORD[i+1]):inicioBloque(d+1,'alba')}
+const durLinea=L=>(2.5+L.texto.length*.035+L.texto.length/40)*1000;
+const hhmm=ms=>new Date(ms).toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'});
+function programa(d,b){
+  if(!S.E?.inicio||S.E.ensayo||!DQ.length)return null;
+  const evs=S.porT[clave(d,b)]||[];const reales=evs.map(e=>e.real).filter(Boolean).sort();
+  const A=reales.length?Date.parse(reales[0]):0;
+  let W0=Math.max(inicioBloque(d,b)+5*60e3,A),W1=finBloque(d,b)-8*60e3;if(W1-W0<20*60e3)W1=W0+20*60e3;
+  const us=[];DQ.forEach((L,i)=>{const u=us[us.length-1];if(u&&u.g===L.g){u.to=i;u.dur+=durLinea(L)}else us.push({g:L.g,from:i,to:i,dur:durLinea(L)})});
+  const total=us.reduce((a,u)=>a+u.dur,0),hueco=Math.max(0,(W1-W0-total)/(us.length+1));
+  let t=W0;us.forEach((u,k)=>{t+=hueco*(.6+.8*((k*7919)%10)/10);u.start=Math.min(t,W1-u.dur);t=u.start+u.dur});
+  return{us,W0,W1};
+}
+function emision(now){
+  const P=S.prog;if(!P)return;
+  const u=P.us.find(x=>now>=x.start&&now<x.start+x.dur);
+  if(u){let el=now-u.start,i=u.from;while(i<u.to&&el>durLinea(DQ[i])){el-=durLinea(DQ[i]);i++}
+    const L=DQ[i],sh=Math.min(L.texto.length,el*40/1000);
+    if(i!==DI||S.esperando){DI=i;shown=sh;S.esperando=false;pintarLinea(true)}else if(Math.floor(sh)!==Math.floor(shown)){shown=sh;pintarLinea()}return}
+  const sig=P.us.find(x=>x.start>now);const clave2=sig?'s'+sig.g:'fin';
+  if(S.esperando===clave2)return;S.esperando=clave2;S.hablando=[];
+  $('#dP').src=retrato('pep');$('#dN').textContent=`Suer, ${hhmm(now)}`;
+  if(sig){$('#dM').textContent=`En directo · la próxima escena, hacia las ${hhmm(sig.start)}`;$('#dT').textContent='Ahora mismo nadie habla. Cada cual sigue a lo suyo: mira el plano, entra en los edificios o sigue a alguien.'}
+  else if(now>=finBloque(S.dia,S.bloque)){$('#dM').textContent='En directo';$('#dT').textContent='Suer está a punto de pasar al siguiente momento del día. Aparecerá aquí solo en unos minutos.'}
+  else{const i=ORD.indexOf(S.bloque);$('#dM').textContent='En directo';$('#dT').textContent=`El resto ${S.bloque==='sueno'?'de la noche':'de este momento del día'} pasa en calma. Lo siguiente llega ${i<ORD.length-1?'con '+NB[ORD[i+1]].toLowerCase()+' ('+hhmm(finBloque(S.dia,S.bloque))+')':'al alba'}. Lo que ya ha pasado está en la crónica, o con «▶ Reproducir».`}
+  $('#subt').innerHTML='';
+}
 let ult=performance.now();
 function tick(now){const dt=Math.min(.1,(now-ult)/1000);ult=now;
+  if(S.live&&S.prog&&!S.play){emision(Date.now());requestAnimationFrame(tick);return}
   if(S.play){S.playT=(S.playT||0)+dt;const L0=DQ[DI];const acabado=!DQ.length?S.playT>8:(DI>=DQ.length-1&&shown>=L0.texto.length&&hold>3);const viajan=Object.values(actores).some(a=>a.path.length&&!a.lento);
     if(acabado&&!viajan&&S.playT>4){const n=siguienteBloque();if(n){S.dia=n[0];S.bloque=n[1];S.playT=0;ir(true)}else pararPlay()}}
   const L=DQ[DI];if(L){if(shown<L.texto.length){const b=Math.floor(shown);shown=Math.min(L.texto.length,shown+dt*40);if(Math.floor(shown)!==b)pintarLinea()}else{hold+=dt;if(hold>2.5+L.texto.length*.035&&DI<DQ.length-1)sigLinea(1)}}requestAnimationFrame(tick)}

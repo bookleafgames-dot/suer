@@ -127,7 +127,8 @@ class Bitacora:
         with _lock:
             self.E["contador_eventos"] = self.E.get("contador_eventos", 0) + 1
             ev = {"n": self.E["contador_eventos"], "t": f"D{dia}-{bloque}", "dia": dia, "bloque": bloque,
-                  "hora": hora(bloque), "tipo": tipo}
+                  "hora": hora(bloque), "tipo": tipo,
+                  "real": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
             ev.update(datos)
             REGISTRO.mkdir(exist_ok=True)
             with F_EVENTOS.open("a", encoding="utf-8") as f:
