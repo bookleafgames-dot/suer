@@ -4,35 +4,37 @@
  "hechos": [
   "D1-alba",
   "D1-manana",
-  "D1-mediodia"
+  "D1-mediodia",
+  "D1-comida"
  ],
  "saltados": [],
  "coste": {
-  "usd": 0.8911,
-  "llamadas": 129,
+  "usd": 1.1823,
+  "llamadas": 158,
   "por_tipo": {
    "noticias": 0.0022,
-   "decision": 0.032,
-   "obra": 0.0391,
-   "contemplacion": 0.0802,
-   "conversacion": 0.7135,
-   "vision": 0.0242
+   "decision": 0.0444,
+   "obra": 0.0616,
+   "contemplacion": 0.1686,
+   "conversacion": 0.8295,
+   "vision": 0.0348,
+   "anomalia": 0.0413
   },
   "tokens": {
-   "entrada": 218595,
-   "salida": 43841,
-   "cache_leida": 525248,
-   "cache_escrita": 241775
+   "entrada": 269770,
+   "salida": 61075,
+   "cache_leida": 614470,
+   "cache_escrita": 337966
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "sanatorio",
+   "lugar": "mercado",
    "estado": {
     "energia": 6,
     "animo": 6,
-    "inquietud": 5,
-    "apertura": 8,
+    "inquietud": 8,
+    "apertura": 9,
     "soledad": 6
    },
    "diario": [],
@@ -83,19 +85,23 @@
     "(07:00) Anotas en La Judería: Una camiseta del Barça colgada entre dos balcones, al sol solo la parte de arriba.",
     "(09:30) Buscas a alguien en Ateneo. Piensas: Voy al Ateneo a preguntarle a Remei qué es exactamente lo que van a tirar, porque el archivo está cerrado pero ella siempre anda por allí. Lo del pabellón 6 me molesta más por no haberlo decidido nadie con los que estuvimos allí.",
     "(09:30) Conversación con Remei Gual en Ateneo. Te quedas con esto: Remei me ha sacado la caja del Sanatorio y me ha dejado apuntar a lápiz, flojito y con interrogante, lo que creo reconocer en una foto: un porche con columnas bajas y un árbol delante de la puerta. Al mirar el reverso se me ha quedado dando vueltas lo del árbol, y me he dado cuenta de que casi se me escapa lo de las voces del jardín.",
-    "(12:00) Caminas en Sanatorio. Piensas: Con el archivo cerrado no puedo leer el sello hoy, así que voy a ver el jardín del Sanatorio con la foto en el bolso y a buscar el porche de las columnas bajas. Si hay un árbol delante de la puerta, quiero saber si es el mismo, aunque no sé qué voy a hacer si no lo es."
+    "(12:00) Caminas en Sanatorio. Piensas: Con el archivo cerrado no puedo leer el sello hoy, así que voy a ver el jardín del Sanatorio con la foto en el bolso y a buscar el porche de las columnas bajas. Si hay un árbol delante de la puerta, quiero saber si es el mismo, aunque no sé qué voy a hacer si no lo es.",
+    "(14:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
+    "(14:00) Te quedas mirando en Plaza del Mercado. Piensas: Estoy en el jardín con la foto en el bolso. Al fondo, detrás de la valla del pabellón 6, creo que hay un porche de columnas bajas, o algo que se le parece mucho. El árbol de delante sí está, pero no sé si es el de la foto; los árboles cambian en treinta años y yo tampoco sé de qué año es la foto. Me siento un rato en el banco, que tengo las piernas cansadas, y miro sin prisa.",
+    "(14:00) Anotas en Plaza del Mercado: Unas pocas teselas sueltas junto a la mesa, y que nadie más mira el suelo.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Nota el aire tibio en los tobillos y piensa en una corriente de los sótanos, que seguro la hay. Aun así se queda parada un rato mirando el ladrillo nuevo del tapiado, como quien espera a que alguien termine una frase."
    ],
-   "accion": "caminar",
-   "pensamiento": "Con el archivo cerrado no puedo leer el sello hoy, así que voy a ver el jardín del Sanatorio con la foto en el bolso y a buscar el porche de las columnas bajas. Si hay un árbol delante de la puerta, quiero saber si es el mismo, aunque no sé qué voy a hacer si no lo es.",
+   "accion": "contemplar",
+   "pensamiento": "Estoy en el jardín con la foto en el bolso. Al fondo, detrás de la valla del pabellón 6, creo que hay un porche de columnas bajas, o algo que se le parece mucho. El árbol de delante sí está, pero no sé si es el de la foto; los árboles cambian en treinta años y yo tampoco sé de qué año es la foto. Me siento un rato en el banco, que tengo las piernas cansadas, y miro sin prisa.",
    "consulta": null
   },
   "tomas": {
-   "lugar": "sanatorio",
+   "lugar": "mercado",
    "estado": {
     "energia": 6,
     "animo": 7,
-    "inquietud": 6,
-    "apertura": 9,
+    "inquietud": 9,
+    "apertura": 10,
     "soledad": 2
    },
    "diario": [],
@@ -147,10 +153,14 @@
     "(09:30) Trabajas en lo tuyo en Taller de Tomàs. Piensas: El pabellón 6 lo tiran y me entero por el digital, como si fuera el tiempo. Hoy paso las pruebas de los ex libris de Jordi y, si me da tiempo, me acerco a San Rafael a mirar la fachada antes de que llegue la excavadora.",
     "(09:30) Trabajas en tu obra: «Nota de taller, lunes, 9:40».",
     "(12:00) Caminas en Sanatorio. Piensas: Las pruebas de Jordi ya están secando, y no pienso comer sin ir antes a ver la fachada del seis. Me enteré por el digital, como si fuera el tiempo, y no me voy a quedar en el taller esperando a que llegue la excavadora.",
-    "(12:00) Conversación con Clara Montsant en Sanatorio. Te quedas con esto: He conocido a Clara, la jardinera del Sanatorio, en el patio de atrás del pabellón seis. Me ha extrañado que el romero florezca ahora, pero no lo ha querido interpretar, y eso me ha gustado. Le he prometido buscar un dibujo mío de hace cuarenta años, con el muro de hiedra y el banco de piedra."
+    "(12:00) Conversación con Clara Montsant en Sanatorio. Te quedas con esto: He conocido a Clara, la jardinera del Sanatorio, en el patio de atrás del pabellón seis. Me ha extrañado que el romero florezca ahora, pero no lo ha querido interpretar, y eso me ha gustado. Le he prometido buscar un dibujo mío de hace cuarenta años, con el muro de hiedra y el banco de piedra.",
+    "(14:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
+    "(14:00) Te quedas mirando en Plaza del Mercado. Piensas: Mercè me espera para comer a las dos y media y yo aquí con el pabellón seis delante. Miro la fachada un rato, la hiedra, las ventanas tapiadas. Luego ya le digo a Mercè que llego tarde, que se coma el puchero sin mí.",
+    "(14:00) Anotas en Plaza del Mercado: Unas teselas de colores asomando entre los adoquines, y nadie que las mire.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Le llega a las manos, que con el frío le duelen, y lo primero que piensa es en el taller cuando se enciende la estufa. Después le extraña el olor, a metal húmedo, y se frota los dedos sin decir nada."
    ],
-   "accion": "caminar",
-   "pensamiento": "Las pruebas de Jordi ya están secando, y no pienso comer sin ir antes a ver la fachada del seis. Me enteré por el digital, como si fuera el tiempo, y no me voy a quedar en el taller esperando a que llegue la excavadora.",
+   "accion": "contemplar",
+   "pensamiento": "Mercè me espera para comer a las dos y media y yo aquí con el pabellón seis delante. Miro la fachada un rato, la hiedra, las ventanas tapiadas. Luego ya le digo a Mercè que llego tarde, que se coma el puchero sin mí.",
    "consulta": null
   },
   "marta": {
@@ -220,19 +230,21 @@
     "(09:30) Anotas en Sanatorio: El candado del pabellón 6 es nuevo y la puerta no está tapiada como las ventanas.",
     "(09:30) Conversación con Clara Montsant en Sanatorio. Te quedas con esto: Clara no tiene llaves de los pabellones y no sabe quién las tiene, pero vio el candado del pabellón 6 porque brillaba: es reciente, de este mes o de la semana pasada. Tengo la foto con la hora. Y el romero ha florecido fuera de temporada, que lo apunto aunque no sé si es dato.",
     "(12:00) Buscas a alguien en Ateneo. Piensas: El archivo está cerrado, pero Remei suele estar en el Ateneo a mediodía. Le pregunto si tiene algo de La Voz en papel del pabellón 6 o si alguien ha pedido el expediente. Llamar al Ayuntamiento lo dejo para la tarde, que nadie coge el teléfono antes de las tres.",
-    "(12:00) Conversación con Remei Gual en Ateneo. Te quedas con esto: Remei me dejó entrar con el archivo cerrado y me sacó la hoja de 1998 con las camas y otra del cierre del sexto, sin nombres de momento. Lo grapado era una nota de la caldera del pabellón y no tiene que ver con el Continental. Mañana vuelvo por lo de las humedades y el techo, con el índice abierto. Ella no suelta quién ha pedido qué, y no se inventa nada."
+    "(12:00) Conversación con Remei Gual en Ateneo. Te quedas con esto: Remei me dejó entrar con el archivo cerrado y me sacó la hoja de 1998 con las camas y otra del cierre del sexto, sin nombres de momento. Lo grapado era una nota de la caldera del pabellón y no tiene que ver con el Continental. Mañana vuelvo por lo de las humedades y el techo, con el índice abierto. Ella no suelta quién ha pedido qué, y no se inventa nada.",
+    "(14:00) Trabajas en lo tuyo en Ateneo. Piensas: Copio ya lo que me ha dado Remei, camas, fechas y pie de foto, antes de que se me mezcle con lo de Pep. La nota de la caldera la miro y no la copio. Mañana por lo de las humedades y el techo, y a las tres llamo al Ayuntamiento para ver quién firma el derribo.",
+    "(14:00) Trabajas en tu obra: «Pabellón 6. Ficha de trabajo»."
    ],
-   "accion": "buscar",
-   "pensamiento": "El archivo está cerrado, pero Remei suele estar en el Ateneo a mediodía. Le pregunto si tiene algo de La Voz en papel del pabellón 6 o si alguien ha pedido el expediente. Llamar al Ayuntamiento lo dejo para la tarde, que nadie coge el teléfono antes de las tres.",
+   "accion": "obra",
+   "pensamiento": "Copio ya lo que me ha dado Remei, camas, fechas y pie de foto, antes de que se me mezcle con lo de Pep. La nota de la caldera la miro y no la copio. Mañana por lo de las humedades y el techo, y a las tres llamo al Ayuntamiento para ver quién firma el derribo.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "sanatorio",
+   "lugar": "mercado",
    "estado": {
-    "energia": 6,
+    "energia": 5,
     "animo": 6,
-    "inquietud": 5,
-    "apertura": 8,
+    "inquietud": 9,
+    "apertura": 10,
     "soledad": 5
    },
    "diario": [],
@@ -277,10 +289,15 @@
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Caminas en Café del Rincón. Piensas: Lo del pabellón 6 lo he leído en el móvil antes de levantarme, y me ha sentado como un golpe en el estómago. Bajo al Rincón a ver qué sabe Pep, que siempre se entera antes que el periódico, aunque ya no haya periódico.",
     "(09:30) Trabajas en La Madriguera. Piensas: Pep no sabe más que el móvil, así que me he tomado el café para nada. Subo a la Madriguera a abrir y ya veré si el pabellón 6 me deja leer algo hoy, que lo dudo, porque me quita el apetito y eso no me pasa desde hace años.",
-    "(12:00) Caminas en Sanatorio. Piensas: Pep no sabía más que el móvil, así que tampoco he perdido tanto. Cierro un rato, bajo al Sanatorio y miro el pabellón 6 antes de que lo tiren; si luego tengo ganas de leer, ya veré."
+    "(12:00) Caminas en Sanatorio. Piensas: Pep no sabía más que el móvil, así que tampoco he perdido tanto. Cierro un rato, bajo al Sanatorio y miro el pabellón 6 antes de que lo tiren; si luego tengo ganas de leer, ya veré.",
+    "(14:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
+    "(14:00) Te quedas mirando en Plaza del Mercado. Piensas: Ya estoy delante del seis, con el sol de mediodía dando de lleno en la fachada. Tiene las ventanas tapiadas a medias y alguien ha pintado un número encima de la puerta; no sé quién, pero ha estado mirando lo mismo que yo, así que me quedo un rato antes de que lo tiren.",
+    "(14:00) Anotas en Plaza del Mercado: Un paso a la izquierda y el Ateneo aparece, un paso a la derecha y es el campanario; las teselas van por el suelo como si nada.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Sonríe y casi dice en voz alta «buenas tardes a ti también». Está encantado, pero se lo guarda y pregunta a los demás si no han notado calor, para ver quién más lo ha sentido.",
+    "(14:00) En Plaza del Mercado has vivido algo que nadie más ha visto: Gabriel se ha parado junto a las teselas, la azul, la blanca y la roja, que hacen esquina entre dos adoquines. Se agacha con la rodilla quejándose y las toca con el dedo. Están tibias, como un pan recién sacado. Cuando levanta la vista, las palomas siguen ahí pero no hacen ruido. Las mesas de la terraza tienen otro color, más oscuro, y los adoquines ya no están: el suelo es liso, de piedra pulida, con dibujos que se extienden hasta debajo de las patas de las sillas. Alguien pasa descalzo por det Te queda esto: La canción tarareada con la boca cerrada, y la tesela roja todavía tibia bajo el dedo. Decides tú si lo cuentas, a quién y cómo."
    ],
-   "accion": "caminar",
-   "pensamiento": "Pep no sabía más que el móvil, así que tampoco he perdido tanto. Cierro un rato, bajo al Sanatorio y miro el pabellón 6 antes de que lo tiren; si luego tengo ganas de leer, ya veré.",
+   "accion": "contemplar",
+   "pensamiento": "Ya estoy delante del seis, con el sol de mediodía dando de lleno en la fachada. Tiene las ventanas tapiadas a medias y alguien ha pintado un número encima de la puerta; no sé quién, pero ha estado mirando lo mismo que yo, así que me quedo un rato antes de que lo tiren.",
    "consulta": null
   },
   "anselm": {
@@ -288,9 +305,9 @@
    "estado": {
     "energia": 4,
     "animo": 6,
-    "inquietud": 4,
-    "apertura": 3,
-    "soledad": 5
+    "inquietud": 6,
+    "apertura": 4,
+    "soledad": 4
    },
    "diario": [],
    "convicciones": [
@@ -322,7 +339,7 @@
     },
     "jordi": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": ""
+     "opinion": "Prudente como debe ser un registrador: no suelta nada de memoria, y eso me tranquiliza y me pica la curiosidad a la vez."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -333,7 +350,7 @@
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Mirar el periódico de ayer por si dice algo del pabellón 6. Si el Ayuntamiento o el Registro tienen algún papel de venta o de derribo, buscarlo por otro lado, quizá preguntando a Jordi Mas. Avisaré a ",
+   "plan": "Ir mañana a las nueve al Registro a ver la hoja del pabellón 6 y leer con calma esas dos cargas: quién las inscribió, cuándo y a favor de quién. Después, si hace falta, preguntar en Urbanismo por el p",
    "sueno": "",
    "contar_sueno": null,
    "susurro": null,
@@ -345,19 +362,22 @@
     "(09:30) Fue a buscar a Jordi Mas a Registro y no pudo entrar.",
     "(09:30) Buscas a alguien en Plaza del Mercado. Piensas: Pep no sabe más que lo que oyó a medias, así que lo de la chaqueta de pana y el cuñado del Ayuntamiento no me sirve de nada todavía. Jordi despacha en el Registro, y si alguien ha pedido un permiso de derribo o de venta del pabellón 6, lo tendrá él o tendrá el número del expediente. Le pediré que mire, aunque seguramente sea un trámite sin más.",
     "(12:00) Fue a buscar a Jordi Mas a Registro y no pudo entrar.",
-    "(12:00) Buscas a alguien en Plaza del Mercado. Piensas: Jordi no me abrió esta mañana, pero el Registro reabre a mediodía y él no suele comer antes de las dos. Si alguien ha pedido un permiso de derribo o de venta para el pabellón 6, tiene que constar en algún libro, y me basta con el número del expediente. Probablemente sea un trámite sin más, aunque conviene verlo antes de que lo tiren."
+    "(12:00) Buscas a alguien en Plaza del Mercado. Piensas: Jordi no me abrió esta mañana, pero el Registro reabre a mediodía y él no suele comer antes de las dos. Si alguien ha pedido un permiso de derribo o de venta para el pabellón 6, tiene que constar en algún libro, y me basta con el número del expediente. Probablemente sea un trámite sin más, aunque conviene verlo antes de que lo tiren.",
+    "(14:00) Buscas a alguien en Plaza del Mercado. Piensas: Jordi no me abrió esta mañana y ya es hora de que coma o de que vuelva al Registro. Si alguien ha pedido permiso para el pabellón 6, lo tendrá él o tendrá el número del expediente. Le preguntaré sin darle más importancia de la que tiene.",
+    "(14:00) Conversación con Jordi Mas en Plaza del Mercado. Te quedas con esto: Me he encontrado con Jordi en la plaza y le he preguntado por el pabellón 6. El permiso de obra es cosa de Urbanismo, me equivoqué de puerta. Pero él tiene la hoja del pabellón y dice que trae dos cargas inscritas que no esperaba. Quedamos mañana a las nueve en el Registro.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Piensa en una diferencia de presión entre el refugio y la plaza, y lo dice a medias, como hipótesis. Lo que no encaja con eso es el momento exacto, justo cuando salió el sol, y mira el reloj para acordarse luego de la hora."
    ],
    "accion": "buscar",
-   "pensamiento": "Jordi no me abrió esta mañana, pero el Registro reabre a mediodía y él no suele comer antes de las dos. Si alguien ha pedido un permiso de derribo o de venta para el pabellón 6, tiene que constar en algún libro, y me basta con el número del expediente. Probablemente sea un trámite sin más, aunque conviene verlo antes de que lo tiren.",
+   "pensamiento": "Jordi no me abrió esta mañana y ya es hora de que coma o de que vuelva al Registro. Si alguien ha pedido permiso para el pabellón 6, lo tendrá él o tendrá el número del expediente. Le preguntaré sin darle más importancia de la que tiene.",
    "consulta": null
   },
   "clara": {
-   "lugar": "sanatorio",
+   "lugar": "mercado",
    "estado": {
     "energia": 7,
     "animo": 7,
-    "inquietud": 6,
-    "apertura": 7,
+    "inquietud": 8,
+    "apertura": 8,
     "soledad": 2
    },
    "diario": [],
@@ -410,20 +430,23 @@
     "(09:30) Conversación con Marta Soler en Sanatorio. Te quedas con esto: He hablado con Marta, una taxista que antes era periodista, y le interesa más el candado nuevo del pabellón 6 que mi romero. Le he enseñado el camino por detrás y le he dicho lo poco que sé: que cerraron en 2003, que yo no tengo llaves y que el candado brillaba.",
     "(12:00) Te quedas mirando en Sanatorio. Piensas: Acabo de comer un bocadillo sentada en el muro del patio de atrás, con el sol entrando entre nubes. El romero de la esquina del 6 tiene brotes nuevos y ninguna flor, que es lo normal en esta época. Voy a mirar otra vez el candado y las tapias, aunque ya sé que no voy a ver nada que cambie lo que pasa con el edificio.",
     "(12:00) Anotas en Sanatorio: El romero del 6 tiene flor en la parte baja, la que da al sur, y no es época.",
-    "(12:00) Conversación con Tomàs Ferrer en Sanatorio. Te quedas con esto: Ha venido un hombre, Tomàs, a ver la fachada del pabellón 6 porque se ha enterado de que lo tiran. Dibujaba árboles aquí de joven y se acuerda de un muro con hiedra y un banco de piedra. Va a buscar el dibujo en su taller y me lo traerá."
+    "(12:00) Conversación con Tomàs Ferrer en Sanatorio. Te quedas con esto: Ha venido un hombre, Tomàs, a ver la fachada del pabellón 6 porque se ha enterado de que lo tiran. Dibujaba árboles aquí de joven y se acuerda de un muro con hiedra y un banco de piedra. Va a buscar el dibujo en su taller y me lo traerá.",
+    "(14:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
+    "(14:00) Te quedas mirando en Plaza del Mercado. Piensas: Voy a quitar un poco de zarza del banco de piedra de detrás del 6 y ver si se conserva la piedra. Luego miro el romero otra vez, que el sol le da de lleno a esa hora. Si Tomàs trae el dibujo, lo comparo con lo que quede.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Se le eriza la piel de los brazos, y el olor es el de la tierra recién removida después de llover. Le parece que debajo algo se ha dado la vuelta, como alguien que duerme, y no se atreve a explicarlo."
    ],
    "accion": "contemplar",
-   "pensamiento": "Acabo de comer un bocadillo sentada en el muro del patio de atrás, con el sol entrando entre nubes. El romero de la esquina del 6 tiene brotes nuevos y ninguna flor, que es lo normal en esta época. Voy a mirar otra vez el candado y las tapias, aunque ya sé que no voy a ver nada que cambie lo que pasa con el edificio.",
+   "pensamiento": "Voy a quitar un poco de zarza del banco de piedra de detrás del 6 y ver si se conserva la piedra. Luego miro el romero otra vez, que el sol le da de lleno a esa hora. Si Tomàs trae el dibujo, lo comparo con lo que quede.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "registro",
+   "lugar": "mercado",
    "estado": {
     "energia": 6,
     "animo": 6,
-    "inquietud": 4,
-    "apertura": 6,
-    "soledad": 4
+    "inquietud": 6,
+    "apertura": 7,
+    "soledad": 3
    },
    "diario": [],
    "convicciones": [
@@ -451,14 +474,14 @@
     },
     "anselm": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": ""
+     "opinion": "Anselm es discreto y educado, y no insistió cuando le puse el límite, aunque se nota que le corre prisa saber qué pasa con el pabellón 6."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "",
+   "plan": "Mañana, antes de las nueve, sacar la hoja registral del pabellón 6 y comprobar las dos cargas, fecha y fuente de cada una, para no decir nada de memoria. Después comer, que Anna me espera.",
    "sueno": "",
    "contar_sueno": null,
    "susurro": null,
@@ -467,18 +490,22 @@
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Caminas en Café del Rincón. Piensas: Antes de que lo tiren quiero ver a nombre de quién está el pabellón 6 y desde cuándo, que eso sí consta en el registro. Lo demás, lo que se pierde al derribarlo, ya no lo puedo medir. Me tomo un café con leche y una coca de verduras, que hoy la mañana va para largo.",
     "(09:30) Trabajas en Registro. Piensas: Antes de que tiren el pabellón 6 quiero saber a nombre de quién está y desde cuándo, que eso sí consta en el libro. Lo que se pierde con el derribo ya no lo puedo medir yo. Me tomo el café, cojo la llave del archivo y me pongo con las fincas de la tarde.",
-    "(12:00) Trabajas en Registro. Piensas: Antes de comer quiero sacar del libro de fincas la hoja del pabellón 6: a nombre de quién está y desde cuándo. Lo que se pierda con el derribo ya no lo puedo medir yo, pero esto sí consta en papel y lo puedo tener delante."
+    "(12:00) Trabajas en Registro. Piensas: Antes de comer quiero sacar del libro de fincas la hoja del pabellón 6: a nombre de quién está y desde cuándo. Lo que se pierda con el derribo ya no lo puedo medir yo, pero esto sí consta en papel y lo puedo tener delante.",
+    "(14:00) No puede ir a Registro: Registro está cerrado a esa hora.",
+    "(14:00) Trabajas en Plaza del Mercado. Piensas: Ya tengo la hoja del pabellón 6 encima de la mesa: titular, fecha de inscripción y dos cargas que no esperaba. Lo copio en la ficha antes de comer, con fuente y fecha, y luego me voy a casa a por la comida con Anna.",
+    "(14:00) Conversación con Anselm Roca en Plaza del Mercado. Te quedas con esto: Me crucé con Anselm en la plaza y le dije que mañana a las nueve le enseño la hoja del pabellón 6, que tiene dos cargas inscritas que no esperaba. Me quedé con la sensación de haber dicho algo más de lo debido, aunque no di detalles.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Mira el muro y se pregunta de quién es ese hueco y qué constará en el registro, si es que consta. La tibieza le parece lo de menos, porque lo que le intriga es quién tapió aquello y cuándo."
    ],
    "accion": "trabajar",
-   "pensamiento": "Antes de comer quiero sacar del libro de fincas la hoja del pabellón 6: a nombre de quién está y desde cuándo. Lo que se pierda con el derribo ya no lo puedo medir yo, pero esto sí consta en papel y lo puedo tener delante.",
+   "pensamiento": "Ya tengo la hoja del pabellón 6 encima de la mesa: titular, fecha de inscripción y dos cargas que no esperaba. Lo copio en la ficha antes de comer, con fuente y fecha, y luego me voy a casa a por la comida con Anna.",
    "consulta": null
   },
   "adria": {
-   "lugar": "sanatorio",
+   "lugar": "mercado",
    "estado": {
     "energia": 4,
     "animo": 6,
-    "inquietud": 9,
+    "inquietud": 10,
     "apertura": 10,
     "soledad": 5
    },
@@ -530,10 +557,13 @@
     "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he contado a Pep lo de la ventana del pabellón 6 medio en broma y él no sabía nada, pero no se ha reído de mí. Me ha dejado la tostada con aceite y lo del pabellón condenado se queda en un informe y una partida que quizá no existe; me fastidia enterarme por el móvil.",
     "(07:00) En Café del Rincón has vivido algo que nadie más ha visto: Adrià remueve el segundo café sin ganas, con la cuchara dando vueltas en el vaso. Pep ha ido a la trastienda y el bar se queda con el ruido de la nevera. Mira la foto de 1911 sin pensar en nada: los sombreros, los bigotes, el hueco roto donde debería estar la cara de uno. Entonces el hueco se mueve. No mucho. Es como cuando una persona gira la cabeza para escuchar algo. Y se oye, muy lejos, una campana de torre. No la del Campanario; esa la conoce de memoria. Esta suena más seca, como de metal f Te queda esto: Alguien en la foto escuchaba una campana, y la oí yo también, o casi. Decides tú si lo cuentas, a quién y cómo.",
     "(09:30) Duermes en Ático de Adrià. Piensas: ",
-    "(12:00) Caminas en Sanatorio. Piensas: Me tengo que ir al Sanatorio antes de que cambie la luz. He dormido fatal y la campana de la foto no se me va de la cabeza. Si lo cuento, Pep dirá que me lo he soñado, y a lo mejor es verdad."
+    "(12:00) Caminas en Sanatorio. Piensas: Me tengo que ir al Sanatorio antes de que cambie la luz. He dormido fatal y la campana de la foto no se me va de la cabeza. Si lo cuento, Pep dirá que me lo he soñado, y a lo mejor es verdad.",
+    "(14:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
+    "(14:00) Te quedas mirando en Plaza del Mercado. Piensas: Estoy en el jardín con el sol ya alto. De día la galería del pabellón 6 se ve sucia y normal, con los cristales empañados y ni rastro de luz. Lo de la campana se lo dejo para esta noche, o para nadie, porque si lo cuento ahora me miran como a un loco.",
+    "(14:00) En Plaza del Mercado ocurre algo que no sabes explicar: Es el mismo aire que sale de una habitación de la planta cuando el enfermo duerme hondo, y cuenta sin querer: una, dos, tres veces. A la cuarta ya no hay nada, y siente una mezcla de alivio y de pena."
    ],
-   "accion": "caminar",
-   "pensamiento": "Me tengo que ir al Sanatorio antes de que cambie la luz. He dormido fatal y la campana de la foto no se me va de la cabeza. Si lo cuento, Pep dirá que me lo he soñado, y a lo mejor es verdad.",
+   "accion": "contemplar",
+   "pensamiento": "Estoy en el jardín con el sol ya alto. De día la galería del pabellón 6 se ve sucia y normal, con los cristales empañados y ni rastro de luz. Lo de la campana se lo dejo para esta noche, o para nadie, porque si lo cuento ahora me miran como a un loco.",
    "consulta": null
   }
  },
@@ -551,7 +581,7 @@
  "desbloqueados": [],
  "lugares": {
   "mercado": {
-   "carga": 2.5
+   "carga": 2
   },
   "campanario": {
    "carga": 0
@@ -560,7 +590,7 @@
    "carga": 0
   },
   "ateneo": {
-   "carga": 6
+   "carga": 7
   },
   "cafe": {
    "carga": 10
@@ -584,7 +614,7 @@
    "carga": 0
   },
   "sanatorio": {
-   "carga": 17.5
+   "carga": 18.5
   },
   "cementerio": {
    "carga": 0
@@ -596,7 +626,7 @@
    "carga": 0
   },
   "registro": {
-   "carga": 1.0
+   "carga": 2.0
   },
   "casa_elisenda": {
    "carga": 0
@@ -635,7 +665,7 @@
    "carga": 0
   }
  },
- "anomalias": 0,
+ "anomalias": 1,
  "correspondencias": [],
  "desacuerdos": [],
  "libro": [],
@@ -680,10 +710,11 @@
   "marta": "D1-mediodia",
   "clara|marta": "D1-manana",
   "elisenda": "D1-manana",
-  "clara|tomas": "D1-mediodia"
+  "clara|tomas": "D1-mediodia",
+  "anselm|jordi": "D1-comida"
  },
  "ultimo_susurro": null,
- "contador_eventos": 76,
+ "contador_eventos": 106,
  "iniciativas": [],
  "locales": {},
  "visiones": [
@@ -692,6 +723,13 @@
    "bloque": "alba",
    "quien": "adria",
    "titulo": "El hombre sin cara en la foto"
+  },
+  {
+   "dia": 1,
+   "bloque": "comida",
+   "quien": "gabriel",
+   "titulo": "El ángulo de las tres teselas"
   }
- ]
+ ],
+ "anomalia_dia": 1
 }
