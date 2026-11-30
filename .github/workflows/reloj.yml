@@ -1,0 +1,58 @@
+name: Reloj de Suer
+
+# GitHub retrasa mucho (o se salta) las ejecuciones programadas.
+# Este reloj espera dormido hasta el siguiente momento del día, despierta
+# al motor de Suer a su hora y se vuelve a armar solo.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'   # por si el reloj se parara: se rearma cada 3 horas
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: reloj
+  cancel-in-progress: true
+
+jobs:
+  esperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Dormir hasta el siguiente momento del día
+        id: espera
+        run: |
+          SEG=$(python3 -c "
+          import datetime as d, zoneinfo
+          z = zoneinfo.ZoneInfo('Europe/Madrid')
+          a = d.datetime.now(z)
+          horas = [(7, 0), (9, 30), (12, 0), (14, 0), (16, 30), (19, 0), (21, 30), (0, 0)]
+          c = []
+          for k in range(2):
+              dia = (a + d.timedelta(days=k)).date()
+              for h, m in horas:
+                  c.append(d.datetime(dia.year, dia.month, dia.day, h, m, tzinfo=z) + d.timedelta(seconds=60))
+          s = min(x for x in c if x > a)
+          print(int((s - a).total_seconds()))
+          ")
+          echo "Siguiente momento dentro de $SEG segundos"
+          if [ "$SEG" -gt 20400 ]; then
+            echo "lanzar=no" >> "$GITHUB_OUTPUT"
+            sleep 20400
+          else
+            echo "lanzar=si" >> "$GITHUB_OUTPUT"
+            sleep "$SEG"
+          fi
+
+      - name: Despertar a Suer
+        if: steps.espera.outputs.lanzar == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run suer.yml -R "${{ github.repository }}" -f orden=auto
+
+      - name: Volver a armar el reloj
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run reloj.yml -R "${{ github.repository }}"
