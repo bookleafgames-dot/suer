@@ -2,36 +2,37 @@
  "version": 1,
  "inicio": "2026-11-30",
  "hechos": [
-  "D1-alba"
+  "D1-alba",
+  "D1-manana"
  ],
  "saltados": [],
  "coste": {
-  "usd": 0.3502,
-  "llamadas": 55,
+  "usd": 0.6384,
+  "llamadas": 94,
   "por_tipo": {
    "noticias": 0.0022,
-   "decision": 0.0094,
-   "obra": 0.0195,
-   "contemplacion": 0.0209,
-   "conversacion": 0.2739,
+   "decision": 0.0204,
+   "obra": 0.0391,
+   "contemplacion": 0.0421,
+   "conversacion": 0.5102,
    "vision": 0.0242
   },
   "tokens": {
-   "entrada": 78925,
-   "salida": 19479,
-   "cache_leida": 236507,
-   "cache_escrita": 75935
+   "entrada": 151295,
+   "salida": 32326,
+   "cache_leida": 394259,
+   "cache_escrita": 158928
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "juderia",
+   "lugar": "ateneo",
    "estado": {
     "energia": 6,
-    "animo": 5,
+    "animo": 6,
     "inquietud": 5,
     "apertura": 8,
-    "soledad": 7
+    "soledad": 6
    },
    "diario": [],
    "convicciones": [
@@ -60,13 +61,17 @@
     "adria": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
      "opinion": ""
+    },
+    "remei": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Es cuidadosa y no se deja llevar; me ha enseñado a separar en una nota lo que se sabe de lo que se opina, y se agradece."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "",
+   "plan": "Volver al Ateneo otro día con las gafas buenas para leer el número y el sello del reverso. Preguntar en el archivo municipal por los planos del pabellón 6. Y pasar por el jardín del Sanatorio a ver si",
    "sueno": "",
    "contar_sueno": null,
    "susurro": null,
@@ -74,10 +79,12 @@
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Caminas en La Judería. Piensas: Me he levantado antes de las siete y sin ganas de quedarme en casa, así que bajo a la Judería a dar una vuelta. Lo del pabellón 6 me revuelve; no sé si me duele más que lo tiren o que lo hayan decidido sin preguntar a nadie.",
-    "(07:00) Anotas en La Judería: Una camiseta del Barça colgada entre dos balcones, al sol solo la parte de arriba."
+    "(07:00) Anotas en La Judería: Una camiseta del Barça colgada entre dos balcones, al sol solo la parte de arriba.",
+    "(09:30) Buscas a alguien en Ateneo. Piensas: Voy al Ateneo a preguntarle a Remei qué es exactamente lo que van a tirar, porque el archivo está cerrado pero ella siempre anda por allí. Lo del pabellón 6 me molesta más por no haberlo decidido nadie con los que estuvimos allí.",
+    "(09:30) Conversación con Remei Gual en Ateneo. Te quedas con esto: Remei me ha sacado la caja del Sanatorio y me ha dejado apuntar a lápiz, flojito y con interrogante, lo que creo reconocer en una foto: un porche con columnas bajas y un árbol delante de la puerta. Al mirar el reverso se me ha quedado dando vueltas lo del árbol, y me he dado cuenta de que casi se me escapa lo de las voces del jardín."
    ],
-   "accion": "caminar",
-   "pensamiento": "Me he levantado antes de las siete y sin ganas de quedarme en casa, así que bajo a la Judería a dar una vuelta. Lo del pabellón 6 me revuelve; no sé si me duele más que lo tiren o que lo hayan decidido sin preguntar a nadie.",
+   "accion": "buscar",
+   "pensamiento": "Voy al Ateneo a preguntarle a Remei qué es exactamente lo que van a tirar, porque el archivo está cerrado pero ella siempre anda por allí. Lo del pabellón 6 me molesta más por no haberlo decidido nadie con los que estuvimos allí.",
    "consulta": null
   },
   "tomas": {
@@ -130,20 +137,22 @@
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Trabajas en lo tuyo en Taller de Tomàs. Piensas: El pabellón 6 lo van a tirar y yo me entero por el periódico digital, como si fuera el tiempo. Hoy paso las pruebas de los ex libris de Jordi y luego ya veré si voy a San Rafael a mirar la fachada antes de que venga la excavadora.",
-    "(07:00) Trabajas en tu obra: «Nota de taller, lunes»."
+    "(07:00) Trabajas en tu obra: «Nota de taller, lunes».",
+    "(09:30) Trabajas en lo tuyo en Taller de Tomàs. Piensas: El pabellón 6 lo tiran y me entero por el digital, como si fuera el tiempo. Hoy paso las pruebas de los ex libris de Jordi y, si me da tiempo, me acerco a San Rafael a mirar la fachada antes de que llegue la excavadora.",
+    "(09:30) Trabajas en tu obra: «Nota de taller, lunes, 9:40»."
    ],
    "accion": "obra",
-   "pensamiento": "El pabellón 6 lo van a tirar y yo me entero por el periódico digital, como si fuera el tiempo. Hoy paso las pruebas de los ex libris de Jordi y luego ya veré si voy a San Rafael a mirar la fachada antes de que venga la excavadora.",
+   "pensamiento": "El pabellón 6 lo tiran y me entero por el digital, como si fuera el tiempo. Hoy paso las pruebas de los ex libris de Jordi y, si me da tiempo, me acerco a San Rafael a mirar la fachada antes de que llegue la excavadora.",
    "consulta": null
   },
   "marta": {
-   "lugar": "cafe",
+   "lugar": "sanatorio",
    "estado": {
     "energia": 5,
     "animo": 4,
-    "inquietud": 6,
+    "inquietud": 7,
     "apertura": 4,
-    "soledad": 6
+    "soledad": 5
    },
    "diario": [],
    "convicciones": [
@@ -176,13 +185,17 @@
     "pep": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Buena persona y me cuida, pero como fuente no vale nada; lo que cuenta lo mezcla todo y hay que apuntarlo como oídas."
+    },
+    "clara": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Cuidadosa con lo que dice: separa lo que ha visto de lo que supone y no se inventa nada, y eso se agradece. Me ha dado un dato bueno sin proponérselo."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Ir al Ateneo a las nueve, a la hemeroteca, a buscar cuántas camas tenía el pabellón 6 y cuándo salió por primera vez lo del mal estado del techo. Después, mirar si hay licencia de obra o cartel en el ",
+   "plan": "Llamar al Ayuntamiento, aunque no me cuenten nada, para preguntar quién tiene las llaves y si hay licencia de derribo del pabellón 6. Si no sale nada, mirar en el Ateneo la hemeroteca de las últimas s",
    "sueno": "",
    "contar_sueno": null,
    "susurro": null,
@@ -190,14 +203,17 @@
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Buscas a alguien en Café del Rincón. Piensas: Pabellón 6, condenado. Lo he leído en el móvil con el café frío en la mano y ya estoy haciendo cuentas: cuántas camas tenía, qué año se cerró el sexto, quién firma el derribo. Me tomo algo con Pep antes de ponerme a apuntar, que hoy no tengo ganas de nada.",
-    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Pep no sabe quién dijo primero lo del pabellón 6: uno del pan, o no. Lo de «humedades y techo» suena igual que con el Continental, que fueron dos meses hasta las excavadoras. Me llevo la prima de su madre, ingresada hacia los ochenta y pico, como dato de oídas con interrogante, y un bocadillo de tortilla."
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Pep no sabe quién dijo primero lo del pabellón 6: uno del pan, o no. Lo de «humedades y techo» suena igual que con el Continental, que fueron dos meses hasta las excavadoras. Me llevo la prima de su madre, ingresada hacia los ochenta y pico, como dato de oídas con interrogante, y un bocadillo de tortilla.",
+    "(09:30) Caminas en Sanatorio. Piensas: El Ateneo cierra los lunes, así que la hemeroteca se me va a la semana que viene. Me voy al Sanatorio a ver el pabellón 6 con mis ojos, a contar ventanas y a mirar si hay cartel de obra o licencia colgada en la valla, que ya es mucho pedir.",
+    "(09:30) Anotas en Sanatorio: El candado del pabellón 6 es nuevo y la puerta no está tapiada como las ventanas.",
+    "(09:30) Conversación con Clara Montsant en Sanatorio. Te quedas con esto: Clara no tiene llaves de los pabellones y no sabe quién las tiene, pero vio el candado del pabellón 6 porque brillaba: es reciente, de este mes o de la semana pasada. Tengo la foto con la hora. Y el romero ha florecido fuera de temporada, que lo apunto aunque no sé si es dato."
    ],
-   "accion": "buscar",
-   "pensamiento": "Pabellón 6, condenado. Lo he leído en el móvil con el café frío en la mano y ya estoy haciendo cuentas: cuántas camas tenía, qué año se cerró el sexto, quién firma el derribo. Me tomo algo con Pep antes de ponerme a apuntar, que hoy no tengo ganas de nada.",
+   "accion": "caminar",
+   "pensamiento": "El Ateneo cierra los lunes, así que la hemeroteca se me va a la semana que viene. Me voy al Sanatorio a ver el pabellón 6 con mis ojos, a contar ventanas y a mirar si hay cartel de obra o licencia colgada en la valla, que ya es mucho pedir.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "cafe",
+   "lugar": "casa_gabriel",
    "estado": {
     "energia": 6,
     "animo": 6,
@@ -245,14 +261,15 @@
    "ausente_hasta": null,
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
-    "(07:00) Caminas en Café del Rincón. Piensas: Lo del pabellón 6 lo he leído en el móvil antes de levantarme, y me ha sentado como un golpe en el estómago. Bajo al Rincón a ver qué sabe Pep, que siempre se entera antes que el periódico, aunque ya no haya periódico."
+    "(07:00) Caminas en Café del Rincón. Piensas: Lo del pabellón 6 lo he leído en el móvil antes de levantarme, y me ha sentado como un golpe en el estómago. Bajo al Rincón a ver qué sabe Pep, que siempre se entera antes que el periódico, aunque ya no haya periódico.",
+    "(09:30) Trabajas en La Madriguera. Piensas: Pep no sabe más que el móvil, así que me he tomado el café para nada. Subo a la Madriguera a abrir y ya veré si el pabellón 6 me deja leer algo hoy, que lo dudo, porque me quita el apetito y eso no me pasa desde hace años."
    ],
-   "accion": "caminar",
-   "pensamiento": "Lo del pabellón 6 lo he leído en el móvil antes de levantarme, y me ha sentado como un golpe en el estómago. Bajo al Rincón a ver qué sabe Pep, que siempre se entera antes que el periódico, aunque ya no haya periódico.",
+   "accion": "trabajar",
+   "pensamiento": "Pep no sabe más que el móvil, así que me he tomado el café para nada. Subo a la Madriguera a abrir y ya veré si el pabellón 6 me deja leer algo hoy, que lo dudo, porque me quita el apetito y eso no me pasa desde hace años.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "cafe",
+   "lugar": "mercado",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -309,20 +326,22 @@
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Buscas a alguien en Café del Rincón. Piensas: El archivo cierra los lunes, así que no tengo excusa para quedarme en casa. Si derriban el pabellón 6 sin que nadie revise lo que tiene dentro, será otro papel perdido. Pep sabe quién entra allí y quién firma los permisos mejor que el periódico.",
-    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le pregunté a Pep por el pabellón 6 y solo sé que en la barra oyó a dos hombres, uno de la gestoría de la plaza, con chaqueta de pana, y un forastero. Uno decía que lo tiran y el otro que lo venden. El primero habló de un cuñado que trabaja en el Ayuntamiento o en la Diputación, y Pep lo oyó a medias. Me quedé con la tostada pagada y el periódico de ayer."
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le pregunté a Pep por el pabellón 6 y solo sé que en la barra oyó a dos hombres, uno de la gestoría de la plaza, con chaqueta de pana, y un forastero. Uno decía que lo tiran y el otro que lo venden. El primero habló de un cuñado que trabaja en el Ayuntamiento o en la Diputación, y Pep lo oyó a medias. Me quedé con la tostada pagada y el periódico de ayer.",
+    "(09:30) Fue a buscar a Jordi Mas a Registro y no pudo entrar.",
+    "(09:30) Buscas a alguien en Plaza del Mercado. Piensas: Pep no sabe más que lo que oyó a medias, así que lo de la chaqueta de pana y el cuñado del Ayuntamiento no me sirve de nada todavía. Jordi despacha en el Registro, y si alguien ha pedido un permiso de derribo o de venta del pabellón 6, lo tendrá él o tendrá el número del expediente. Le pediré que mire, aunque seguramente sea un trámite sin más."
    ],
    "accion": "buscar",
-   "pensamiento": "El archivo cierra los lunes, así que no tengo excusa para quedarme en casa. Si derriban el pabellón 6 sin que nadie revise lo que tiene dentro, será otro papel perdido. Pep sabe quién entra allí y quién firma los permisos mejor que el periódico.",
+   "pensamiento": "Pep no sabe más que lo que oyó a medias, así que lo de la chaqueta de pana y el cuñado del Ayuntamiento no me sirve de nada todavía. Jordi despacha en el Registro, y si alguien ha pedido un permiso de derribo o de venta del pabellón 6, lo tendrá él o tendrá el número del expediente. Le pediré que mire, aunque seguramente sea un trámite sin más.",
    "consulta": null
   },
   "clara": {
-   "lugar": "mercado",
+   "lugar": "sanatorio",
    "estado": {
     "energia": 7,
     "animo": 6,
     "inquietud": 5,
     "apertura": 7,
-    "soledad": 4
+    "soledad": 3
    },
    "diario": [],
    "convicciones": [
@@ -347,13 +366,17 @@
     "adria": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
      "opinion": ""
+    },
+    "marta": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Insiste y pregunta mucho, pero es educada y apunta lo que le digo con su fecha; me cae bien."
     }
    },
    "cuaderno": [],
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "",
+   "plan": "Terminar los bojes de la entrada, ir al romero con Marta y mirar bien el candado y las tapias por si veo algo más. Si veo a alguien con llaves, avisarla.",
    "sueno": "",
    "contar_sueno": null,
    "susurro": null,
@@ -361,14 +384,16 @@
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
-    "(07:00) Trabajas en Plaza del Mercado. Piensas: Hoy me toca el jardín de atrás del 6, con el romero. Si lo derriban, ¿quién va a podar esa esquina? Lo que más me pesa es eso, más que el edificio; luego ya veré si lo siento o solo estoy cansada, que dormí mal."
+    "(07:00) Trabajas en Plaza del Mercado. Piensas: Hoy me toca el jardín de atrás del 6, con el romero. Si lo derriban, ¿quién va a podar esa esquina? Lo que más me pesa es eso, más que el edificio; luego ya veré si lo siento o solo estoy cansada, que dormí mal.",
+    "(09:30) Trabajas en Sanatorio. Piensas: Me voy al Sanatorio a lo mío: el romero de atrás del 6 y los bojes de la entrada. Si lo derriban, lo que me preocupa es quién va a podar esa esquina. Lo del edificio ya lo pensaré luego, cuando sepa si es pena o que dormí mal.",
+    "(09:30) Conversación con Marta Soler en Sanatorio. Te quedas con esto: He hablado con Marta, una taxista que antes era periodista, y le interesa más el candado nuevo del pabellón 6 que mi romero. Le he enseñado el camino por detrás y le he dicho lo poco que sé: que cerraron en 2003, que yo no tengo llaves y que el candado brillaba."
    ],
    "accion": "trabajar",
-   "pensamiento": "Hoy me toca el jardín de atrás del 6, con el romero. Si lo derriban, ¿quién va a podar esa esquina? Lo que más me pesa es eso, más que el edificio; luego ya veré si lo siento o solo estoy cansada, que dormí mal.",
+   "pensamiento": "Me voy al Sanatorio a lo mío: el romero de atrás del 6 y los bojes de la entrada. Si lo derriban, lo que me preocupa es quién va a podar esa esquina. Lo del edificio ya lo pensaré luego, cuando sepa si es pena o que dormí mal.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "cafe",
+   "lugar": "registro",
    "estado": {
     "energia": 6,
     "animo": 6,
@@ -416,14 +441,15 @@
    "ausente_hasta": null,
    "hoy": [
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
-    "(07:00) Caminas en Café del Rincón. Piensas: Antes de que lo tiren quiero ver a nombre de quién está el pabellón 6 y desde cuándo, que eso sí consta en el registro. Lo demás, lo que se pierde al derribarlo, ya no lo puedo medir. Me tomo un café con leche y una coca de verduras, que hoy la mañana va para largo."
+    "(07:00) Caminas en Café del Rincón. Piensas: Antes de que lo tiren quiero ver a nombre de quién está el pabellón 6 y desde cuándo, que eso sí consta en el registro. Lo demás, lo que se pierde al derribarlo, ya no lo puedo medir. Me tomo un café con leche y una coca de verduras, que hoy la mañana va para largo.",
+    "(09:30) Trabajas en Registro. Piensas: Antes de que tiren el pabellón 6 quiero saber a nombre de quién está y desde cuándo, que eso sí consta en el libro. Lo que se pierde con el derribo ya no lo puedo medir yo. Me tomo el café, cojo la llave del archivo y me pongo con las fincas de la tarde."
    ],
-   "accion": "caminar",
-   "pensamiento": "Antes de que lo tiren quiero ver a nombre de quién está el pabellón 6 y desde cuándo, que eso sí consta en el registro. Lo demás, lo que se pierde al derribarlo, ya no lo puedo medir. Me tomo un café con leche y una coca de verduras, que hoy la mañana va para largo.",
+   "accion": "trabajar",
+   "pensamiento": "Antes de que tiren el pabellón 6 quiero saber a nombre de quién está y desde cuándo, que eso sí consta en el libro. Lo que se pierde con el derribo ya no lo puedo medir yo. Me tomo el café, cojo la llave del archivo y me pongo con las fincas de la tarde.",
    "consulta": null
   },
   "adria": {
-   "lugar": "cafe",
+   "lugar": "casa_adria",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -477,10 +503,11 @@
     "(07:00) Se comenta en la ciudad: El pabellón 6, condenado.",
     "(07:00) Buscas a alguien en Café del Rincón. Piensas: Acabo de salir de guardia y el pabellón 6 ya está condenado en el móvil, así, sin más. Me quedan la galería de arriba y la ventana que no tiene luz. Antes de pensar en nada necesito el segundo café.",
     "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he contado a Pep lo de la ventana del pabellón 6 medio en broma y él no sabía nada, pero no se ha reído de mí. Me ha dejado la tostada con aceite y lo del pabellón condenado se queda en un informe y una partida que quizá no existe; me fastidia enterarme por el móvil.",
-    "(07:00) En Café del Rincón has vivido algo que nadie más ha visto: Adrià remueve el segundo café sin ganas, con la cuchara dando vueltas en el vaso. Pep ha ido a la trastienda y el bar se queda con el ruido de la nevera. Mira la foto de 1911 sin pensar en nada: los sombreros, los bigotes, el hueco roto donde debería estar la cara de uno. Entonces el hueco se mueve. No mucho. Es como cuando una persona gira la cabeza para escuchar algo. Y se oye, muy lejos, una campana de torre. No la del Campanario; esa la conoce de memoria. Esta suena más seca, como de metal f Te queda esto: Alguien en la foto escuchaba una campana, y la oí yo también, o casi. Decides tú si lo cuentas, a quién y cómo."
+    "(07:00) En Café del Rincón has vivido algo que nadie más ha visto: Adrià remueve el segundo café sin ganas, con la cuchara dando vueltas en el vaso. Pep ha ido a la trastienda y el bar se queda con el ruido de la nevera. Mira la foto de 1911 sin pensar en nada: los sombreros, los bigotes, el hueco roto donde debería estar la cara de uno. Entonces el hueco se mueve. No mucho. Es como cuando una persona gira la cabeza para escuchar algo. Y se oye, muy lejos, una campana de torre. No la del Campanario; esa la conoce de memoria. Esta suena más seca, como de metal f Te queda esto: Alguien en la foto escuchaba una campana, y la oí yo también, o casi. Decides tú si lo cuentas, a quién y cómo.",
+    "(09:30) Duermes en Ático de Adrià. Piensas: "
    ],
-   "accion": "buscar",
-   "pensamiento": "Acabo de salir de guardia y el pabellón 6 ya está condenado en el móvil, así, sin más. Me quedan la galería de arriba y la ventana que no tiene luz. Antes de pensar en nada necesito el segundo café.",
+   "accion": "duerme",
+   "pensamiento": "",
    "consulta": null
   }
  },
@@ -498,7 +525,7 @@
  "desbloqueados": [],
  "lugares": {
   "mercado": {
-   "carga": 0.5
+   "carga": 1.5
   },
   "campanario": {
    "carga": 0
@@ -507,13 +534,13 @@
    "carga": 0
   },
   "ateneo": {
-   "carga": 1
+   "carga": 4
   },
   "cafe": {
    "carga": 10
   },
   "juderia": {
-   "carga": 3
+   "carga": 4
   },
   "puente": {
    "carga": 0
@@ -531,7 +558,7 @@
    "carga": 0
   },
   "sanatorio": {
-   "carga": 3
+   "carga": 8.5
   },
   "cementerio": {
    "carga": 0
@@ -543,19 +570,19 @@
    "carga": 0
   },
   "registro": {
-   "carga": 0
+   "carga": 0.5
   },
   "casa_elisenda": {
    "carga": 0
   },
   "casa_tomas": {
-   "carga": 1
+   "carga": 2
   },
   "casa_marta": {
    "carga": 0
   },
   "casa_gabriel": {
-   "carga": 0
+   "carga": 0.5
   },
   "casa_anselm": {
    "carga": 0
@@ -567,7 +594,7 @@
    "carga": 0
   },
   "casa_adria": {
-   "carga": 0
+   "carga": 0.5
   },
   "local_pozo": {
    "carga": 0
@@ -613,21 +640,23 @@
   ]
  },
  "tiempo": {
-  "temp": 12,
-  "sensacion": 11,
+  "temp": 14,
+  "sensacion": 12,
   "descripcion": "nubes y claros",
   "categoria": "nubes",
-  "viento": 8,
-  "real": false
+  "viento": 4,
+  "real": true
  },
  "flags": {},
  "pares": {
   "adria": "D1-alba",
   "anselm": "D1-alba",
-  "marta": "D1-alba"
+  "marta": "D1-alba",
+  "clara|marta": "D1-manana",
+  "elisenda": "D1-manana"
  },
  "ultimo_susurro": null,
- "contador_eventos": 29,
+ "contador_eventos": 55,
  "iniciativas": [],
  "locales": {},
  "visiones": [
