@@ -15,18 +15,19 @@
   "D2-mediodia",
   "D2-comida",
   "D2-tarde",
-  "D2-crepusculo"
+  "D2-crepusculo",
+  "D2-noche"
  ],
  "saltados": [],
  "coste": {
-  "usd": 5.6185,
-  "llamadas": 525,
+  "usd": 5.9974,
+  "llamadas": 562,
   "por_tipo": {
    "noticias": 0.0045,
-   "decision": 0.1738,
+   "decision": 0.1897,
    "obra": 0.1471,
-   "contemplacion": 0.2933,
-   "conversacion": 2.2983,
+   "contemplacion": 0.3439,
+   "conversacion": 2.6106,
    "vision": 0.0863,
    "anomalia": 0.0554,
    "tertulia": 1.3087,
@@ -36,19 +37,19 @@
    "archivo": 0.7571
   },
   "tokens": {
-   "entrada": 1405021,
-   "salida": 283328,
-   "cache_leida": 2031977,
-   "cache_escrita": 1246764
+   "entrada": 1546573,
+   "salida": 298456,
+   "cache_leida": 2181786,
+   "cache_escrita": 1338663
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "ateneo",
+   "lugar": "puente",
    "estado": {
     "energia": 6,
     "animo": 7,
-    "inquietud": 9,
+    "inquietud": 10,
     "apertura": 9,
     "soledad": 0
    },
@@ -180,17 +181,19 @@
     "(16:30) Consultas el archivo en Ateneo. Piensas: Quiero saber quién era ese médico antes de que Marta y yo le pongamos nombre por nuestra cuenta. La ficha es del 17, justo el día después de que acabara el congreso, y eso no me lo puedo quitar de la cabeza.",
     "(16:30) Lees en el archivo AS-2-01, AS-2-09, AS-4-1911a. Hojeas en la biblioteca de consulta: Espiritismo, Ciudad. Te quedas con esta pregunta: ¿Adónde bajaron la noche del 15 con el doctor Rius, y quién arrancó el pliego con regla?",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Me quedo a la tertulia, que el café está aquí mismo y quiero oír la hoja de Jordi antes de decir nada de la ventana. Lo del pliego arrancado no lo cuento hasta saber quién lo sacó.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Me quedo con que la carga del candado no tiene fecha ni firma y que mañana Jordi mira el Diario. Yo hoy he hablado poco, y creo que ha sido lo mejor."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Me quedo con que la carga del candado no tiene fecha ni firma y que mañana Jordi mira el Diario. Yo hoy he hablado poco, y creo que ha sido lo mejor.",
+    "(21:30) Caminas en Puente de la rambla. Piensas: Son más de las nueve y media, no tengo sueño y en casa me pongo a dar vueltas a la caja. Adrià está de turno y no voy a ir al Sanatorio a estas horas. Bajo al puente de la rambla a ver el agua con el cuarto menguante, sin pensar en el pabellón. Si oigo algo, lo oigo; no le pongo nombre todavía.",
+    "(21:30) Anotas en Puente de la rambla: El agua baja más oscura que el barro de la orilla, y su ruido cambia al acercarme al pilar."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Me quedo a la tertulia, que el café está aquí mismo y quiero oír la hoja de Jordi antes de decir nada de la ventana. Lo del pliego arrancado no lo cuento hasta saber quién lo sacó.",
+   "accion": "caminar",
+   "pensamiento": "Son más de las nueve y media, no tengo sueño y en casa me pongo a dar vueltas a la caja. Adrià está de turno y no voy a ir al Sanatorio a estas horas. Bajo al puente de la rambla a ver el agua con el cuarto menguante, sin pensar en el pabellón. Si oigo algo, lo oigo; no le pongo nombre todavía.",
    "consulta": null
   },
   "tomas": {
-   "lugar": "ateneo",
+   "lugar": "puente",
    "estado": {
     "energia": 5,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 10,
     "apertura": 10,
     "soledad": 0
@@ -236,7 +239,7 @@
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Escribe lo que se dijo sin arreglarlo, y eso ya es bastante."
+     "opinion": "Callada y de fiar: no me adelanta nada ni me quita nada, y me dejó mirar solo. Eso se agradece."
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
@@ -282,7 +285,7 @@
     "fortuna"
    ],
    "saberes": [],
-   "plan": "Quedarme un rato con los papeles del archivo, cenar patatas con huevo y mañana a las ocho, con bufanda, ir al Sanatorio a ver el banco con Clara.",
+   "plan": "Mirar el «874» de la pared con luz de día, y mañana a las ocho ir a la puerta de los jardines con el cuaderno para dibujar el banco del ciprés y ver si se parece al del sueño.",
    "sueno": "Estoy en el taller y la estufa está encendida, pero el calor viene de la plancha de cobre. Mercè sirve el puchero en la mesa de entintar y me dice que se enfría. Por la ventana no hay calle, hay un patio con hiedra y un banco de piedra. En el respaldo está sentado un hombre muy quieto, de espaldas. Quiero dibujarlo y el lápiz pesa como un martillo. Del suelo sale una tesela tibia, luego otra, y me quedan en la palma como brasas pequeñas. Fuera suena una excavadora, pero muy lejos, como si fuera el tiempo.",
    "contar_sueno": "merce",
    "susurro": null,
@@ -302,14 +305,16 @@
     "(16:30) Lees en el archivo AS-2-SN, AS-2-03, AS-9-07. Hojeas en la biblioteca de consulta: Piedra sagrada (betilo), Rueda de la fortuna. Te quedas con esta pregunta: ¿Qué lengua era la que empezó a hablar el doctor a las once y cuarenta, y quién cortó la hoja o por qué se acaba ahí?",
     "(16:30) Conversación con Clara Montsant en Ateneo. Te quedas con esto: Clara bajó al Ateneo solo para pedirme perdón por lo de la plaza y confirmarme lo de mañana a las ocho en el Sanatorio. Yo me quedo un rato con unos papeles del archivo que me tienen mosca, y esta noche patatas con huevo.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia, que ahí está Jordi con la hoja del candado. La hoja de cobre no sale del bolsillo hasta que vea el papel del doctor, y si preguntan por la carpeta digo lo que he leído y nada más.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hay un candado sin fecha ni firma y mañana a las nueve Jordi mira el Diario. Yo solo he puesto el sueño de las piedras tibias y alguna pregunta, y me quedo con eso: casi nadie sabe nada y lo dicen."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hay un candado sin fecha ni firma y mañana a las nueve Jordi mira el Diario. Yo solo he puesto el sueño de las piedras tibias y alguna pregunta, y me quedo con eso: casi nadie sabe nada y lo dicen.",
+    "(21:30) Caminas en Puente de la rambla. Piensas: Me voy al puente de la rambla, con la luna en cuarto menguante, a mirar el agua un rato sin pensar en la carpeta. Mercè me va a preguntar por qué llego tarde otra vez; ya le diré algo. Si oigo lo que dijo Valls, lo apunto, y si no oigo nada, también.",
+    "(21:30) Conversación con Clara Montsant en Puente de la rambla. Te quedas con esto: Con Clara, bajo el arco del puente, hablamos de poco: mañana a las ocho en la puerta de los jardines del Sanatorio. Le conté el sueño del banco del ciprés con un hombre sentado en el respaldo, y ella me enseñó un «874» medio borrado en la pared que yo toqué con los dedos."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia, que ahí está Jordi con la hoja del candado. La hoja de cobre no sale del bolsillo hasta que vea el papel del doctor, y si preguntan por la carpeta digo lo que he leído y nada más.",
+   "accion": "caminar",
+   "pensamiento": "Me voy al puente de la rambla, con la luna en cuarto menguante, a mirar el agua un rato sin pensar en la carpeta. Mercè me va a preguntar por qué llego tarde otra vez; ya le diré algo. Si oigo lo que dijo Valls, lo apunto, y si no oigo nada, también.",
    "consulta": null
   },
   "marta": {
-   "lugar": "ateneo",
+   "lugar": "estacion",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -354,7 +359,7 @@
     },
     "gabriel": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Lo de las teselas tibias lo apunto, pero sin termómetro no cuenta. Sigue siendo el de siempre."
+     "opinion": "Sigue siendo el de siempre, pero esta vez va en serio: pierde la tienda y le da vergüenza decirlo. Lo del pliego no lo fotografió, así que de momento es su palabra."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -431,7 +436,7 @@
     "betilo"
    ],
    "saberes": [],
-   "plan": "Mirar la ficha del 17 de abril con la lámpara: tinta, letra, si el nombre se corta o está tachado. Apuntar las iniciales E. R. y esperar la lista de socios de 1911 para buscar un médico con esas letra",
+   "plan": "Mañana a las nueve miro con Jordi quién compra el local de la Madriguera, si Gabriel no lo ha hecho ya. Luego paso por el Ateneo a ver si Remei ha catalogado el pliego AS-2-SN, y apunto lo de Rius y E",
    "sueno": "Hago una carrera al Sanatorio. El taxímetro corre con números que no cuadran y el pasajero no lleva maleta. En la puerta del seis hay un candado enorme, brillante, y se abre con la llave del taxi. Dentro no hay camas, solo ventanas, y las cuento: salen veintidós, luego veintitrés, luego otra vez veintidós. Elisenda me dice desde fuera que no la cuente dos veces. Salgo y la estación está donde estaba el Continental, con el reloj parado, pero no encuentro el andén. Pep me ofrece un bocadillo de tortilla y es el único que está tibio.",
    "contar_sueno": null,
    "susurro": null,
@@ -450,20 +455,24 @@
     "(16:30) Trabajas en lo tuyo en Casa de Marta. Piensas: Con cuatro horas de sueño no mido nada: me equivoco en la cota seguro. Me siento a la mesa con el mapa y hago una lista en papel: 1909, ventana a Santa María a petición de la dirección; 1911, 17 de abril, E. R. y J. Valls; 1913, informe AS-7-05, pendiente; 1938, fragmento de cúpula en el sótano del seis. Lo que sí se puede comprobar es qué fecha va con qué nombre. Lo de la cota, cuando haya dormid",
     "(16:30) Trabajas en tu obra: «Lista, mesa, sin cota».",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia, que es lo que toca a las siete y lo que me interesa hoy. Jordi trae la hoja del dueño del candado y yo llevo lo que tengo apuntado: la foto de Clara con la hora y las carreras del Sanatorio. Me tomo un solo, pregunto lo que haga falta y a las diez tengo que estar en la radio del taxi.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hay una carga sin fecha, sin firma y sin inscribir, y un candado en una foto con hora. Mañana a las nueve Jordi mira el Diario, y yo duermo, así que que alguien me pase nombre y día para cruzarlo con mis carreras al Sanatorio."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hay una carga sin fecha, sin firma y sin inscribir, y un candado en una foto con hora. Mañana a las nueve Jordi mira el Diario, y yo duermo, así que que alguien me pase nombre y día para cruzarlo con mis carreras al Sanatorio.",
+    "(21:30) Trabajas en Estación. Piensas: Son las nueve y media y tengo la radio puesta y cuatro horas de sueño encima. Me pongo en la parada de la Estación, apunto matrícula y hora de cada carrera y, si hay alguna al Sanatorio, la anoto aparte para cruzarla mañana con lo que diga Jordi.",
+    "(21:30) Conversación con Gabriel Puig en Estación. Te quedas con esto: Gabriel me ha dicho que cierra la Madriguera en enero porque el dueño vende, y que ni Carme lo sabe todavía. Me ha contado también un pliego de 1911 sin catalogar en el Ateneo (AS-2-SN) que se corta a media frase con el doctor Rius hablando en una lengua. Yo le he soltado lo del E. R. del Sanatorio, y no sé si es casualidad.",
+    "(21:30) Gabriel Puig te ha confiado algo en privado (cierre de la librería); no lo lleves a la tertulia sin su permiso.",
+    "(21:30) Gabriel Puig te ha confiado algo en privado (cierre de la librería); no lo lleves a la tertulia sin su permiso."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia, que es lo que toca a las siete y lo que me interesa hoy. Jordi trae la hoja del dueño del candado y yo llevo lo que tengo apuntado: la foto de Clara con la hora y las carreras del Sanatorio. Me tomo un solo, pregunto lo que haga falta y a las diez tengo que estar en la radio del taxi.",
+   "accion": "trabajar",
+   "pensamiento": "Son las nueve y media y tengo la radio puesta y cuatro horas de sueño encima. Me pongo en la parada de la Estación, apunto matrícula y hora de cada carrera y, si hay alguna al Sanatorio, la anoto aparte para cruzarla mañana con lo que diga Jordi.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "ateneo",
+   "lugar": "estacion",
    "estado": {
     "energia": 5,
     "animo": 7,
     "inquietud": 9,
     "apertura": 10,
-    "soledad": 1
+    "soledad": 0
    },
    "diario": [
     {
@@ -498,7 +507,7 @@
    "relaciones": {
     "marta": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Pregunta primero por la fecha y la firma, y lo demás lo deja para luego; mañana duerme y tengo que acordarme de pasarle lo que salga del Diario."
+     "opinion": "Es de las pocas que me dice las cosas sin dorármelas: separa lo que ha leído de lo que supone, y a mí eso me hace falta."
     },
     "anselm": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
@@ -551,8 +560,10 @@
     "espiritismo",
     "fortuna"
    ],
-   "saberes": [],
-   "plan": "Dejar que Anselm lea el pliego y mire el borde con la lupa antes de soltar mis teorías, y preguntarle a Remei por el acta de mayo y lo de las calderas.",
+   "saberes": [
+    "Marta me contó que en el registro de ingresos del Sanatorio (AS-7-03) hay un «E. R…», médico de la ciudad, ingresado el 17 de abril de 1911 con voces y acompañado de un J. Valls, un día después de acabar el congreso."
+   ],
+   "plan": "Mañana a las nueve ir al Registro a pedirle a Jordi el nombre del comprador del local. Decirle a Remei lo del pliego AS-2-SN para que lo catalogue y contárselo a Carme esta semana, aunque no me salga.",
    "sueno": "Estoy en la librería y las baldosas del suelo son teselas, azules, blancas y rojas, y están tibias. Entra un cliente descalzo tarareando con la boca cerrada y pregunta por el pabellón 6, que según él está en la balda de abajo, junto a los libros de cocina. Lo busco y el lomo tiene seis caras. Lo abro y dentro hay una plaza con las mesas de la terraza, más oscuras, y palomas que no hacen ruido. Carme pasa por detrás y dice que hay que pagar el alquiler. No me acuerdo de qué le contesto.",
    "contar_sueno": null,
    "susurro": null,
@@ -567,14 +578,16 @@
     "(14:00) Buscas a alguien en Plaza del Mercado. Piensas: El archivo está cerrado, así que no puedo tocar la carpeta hasta la tarde. Remei sigue aquí; le pregunto por el acta de mayo y lo de las calderas, que es lo que tenía pensado. Luego me bajo al Rincón a comer algo, que llevo desde las nueve con el café y la rodilla protestando.",
     "(16:30) Trabajas en La Madriguera. Piensas: Me quedo en la tienda, que hoy ya me he ido de la plaza sin avisar. La carpeta puede esperar a que cierre; si Jordi la ha pedido, ya me enteraré en la tertulia, y si no la ha pedido, mejor para mí.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia aunque llevo toda la tarde con la carpeta en la cabeza y sin poder tocarla. Quiero ver la hoja del candado que trae Jordi antes de contar lo de las teselas, que si lo cuento primero me van a decir que me he montado otra película.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hay un candado y una carga sin fecha ni firma, y mañana a las nueve Jordi mira el Diario. Yo me callé lo mío del archivo y de la librería, y a Marta le debo contárselo antes que a nadie."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hay un candado y una carga sin fecha ni firma, y mañana a las nueve Jordi mira el Diario. Yo me callé lo mío del archivo y de la librería, y a Marta le debo contárselo antes que a nadie.",
+    "(21:30) Buscas a alguien en Estación. Piensas: Son las nueve y media y no puedo parar de pensar en la carpeta. Marta hace noche con el taxi; si la pillo en la parada de la estación le cuento lo de la librería antes que a nadie, que se lo debo desde la tertulia. Y lo del pliego, que sé que me monto películas, pero el pliego existe.",
+    "(21:30) Conversación con Marta Soler en Estación. Te quedas con esto: Le conté a Marta lo de la tienda, que en enero cierro, antes que a Carme, y me sentí menos mal de lo que esperaba. Me dijo que pregunte quién compra y que se lo diga a Remei lo del pliego de 1911, y tiene razón en las dos cosas, aunque no me apetezca."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia aunque llevo toda la tarde con la carpeta en la cabeza y sin poder tocarla. Quiero ver la hoja del candado que trae Jordi antes de contar lo de las teselas, que si lo cuento primero me van a decir que me he montado otra película.",
+   "accion": "buscar",
+   "pensamiento": "Son las nueve y media y no puedo parar de pensar en la carpeta. Marta hace noche con el taxi; si la pillo en la parada de la estación le cuento lo de la librería antes que a nadie, que se lo debo desde la tertulia. Y lo del pliego, que sé que me monto películas, pero el pliego existe.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "ateneo",
+   "lugar": "casa_anselm",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -726,14 +739,15 @@
     "(16:30) Lees en el archivo AS-5-14, AS-2-SN, AS-2-09. Hojeas en la biblioteca de consulta: Espiritismo, Genio del lugar. Te quedas con esta pregunta: ¿Quién era el doctor Rius, y adónde bajaron exactamente aquella noche?",
     "(16:30) Conversación con Jordi Mas, Remei Gual en Ateneo. Te quedas con esto: He mirado la tapa de la carpeta del Sanatorio sin tocarla: lápiz, la t cerrada por arriba, una mano que me suena a reciente y no a 1911. Remei dice que no hay hoja de petición y que el nudo no es suyo; yo no quiero suponer nada, pero me ha quedado inquieto.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Toca tertulia y no pienso faltar, aunque tengo las rodillas hechas polvo. Jordi traerá la hoja del dueño del pabellón 6, y a ver si con eso queda algo claro. La t de la tapa no me la quito de la cabeza, pero no la nombro hasta tener la mano delante.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Me llevo que la segunda carga no tiene fecha ni firma, y que mañana Jordi mira el Diario de presentación. Hasta entonces no daré el candado por nuevo ni por viejo. Lo de las piedras tibias de Tomàs lo oí, y prefiero no darle vueltas."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Me llevo que la segunda carga no tiene fecha ni firma, y que mañana Jordi mira el Diario de presentación. Hasta entonces no daré el candado por nuevo ni por viejo. Lo de las piedras tibias de Tomàs lo oí, y prefiero no darle vueltas.",
+    "(21:30) Te retiras en Casa de Anselm. Piensas: Me voy a casa. Tengo las rodillas hechas polvo y la t de esa tapa no va a cambiar por mirarla de noche. Mañana Jordi trae el Diario de presentación y entonces veré si el asiento existe. Quizá no sea nada, seguramente."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Toca tertulia y no pienso faltar, aunque tengo las rodillas hechas polvo. Jordi traerá la hoja del dueño del pabellón 6, y a ver si con eso queda algo claro. La t de la tapa no me la quito de la cabeza, pero no la nombro hasta tener la mano delante.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa. Tengo las rodillas hechas polvo y la t de esa tapa no va a cambiar por mirarla de noche. Mañana Jordi trae el Diario de presentación y entonces veré si el asiento existe. Quizá no sea nada, seguramente.",
    "consulta": null
   },
   "clara": {
-   "lugar": "ateneo",
+   "lugar": "puente",
    "estado": {
     "energia": 6,
     "animo": 9,
@@ -792,7 +806,7 @@
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Es un hombre cuidadoso y algo seco, pero agradece las cosas aunque diga que no hacían falta; con él conviene avisar antes y no tocar nada del banco."
+     "opinion": "Es cuidadoso y reservado, y toma bien que le avisen; con él mejor decir las cosas claras y dejarle mirar a su ritmo."
     },
     "anselm": {
      "hecho": "Os conocisteis esta semana.",
@@ -819,7 +833,7 @@
    "leidos": [],
    "aprendido": [],
    "saberes": [],
-   "plan": "Mañana a las ocho en los jardines del Sanatorio, con Tomàs, con la luz de la mañana. Dejar el banco como está hasta que él lo mire. Esta tarde caminar un rato hasta cansarme, que hoy me ha quedado alg",
+   "plan": "Dormir, que mañana madrugo. Abrir los jardines a las siete y pico y esperar a Tomàs a las ocho en la puerta, con luz, sin decirle nada más del banco ni de la hiedra antes de que los vea.",
    "sueno": "Estoy en el patio de atrás del 6, pero no hay edificio, solo el muro con hiedra y el banco de piedra. No hay nadie. El romero ha crecido hasta la altura de un hombre y está todo en flor, hasta arriba. Huele a lluvia y la tierra se levanta muy despacio, sin ruido, como una manta con alguien debajo que se vuelve en la cama. Entra una luz de tarde que no sé de dónde viene. Cojo la tijera pequeña y no me atrevo a cortar nada. Sopla un aire del sur, tibio, y las flores se inclinan todas hacia el mismo lado.",
    "contar_sueno": null,
    "susurro": null,
@@ -842,14 +856,17 @@
     "(16:30) Buscas a alguien en Ateneo. Piensas: Tomàs se quedó esperando en la plaza sin comer porque no le avisé de que el Sanatorio cierra a mediodía. Le busco ahora, le pido perdón y le confirmo lo de mañana a las ocho. Del romero ya miraré después, con calma.",
     "(16:30) Conversación con Tomàs Ferrer en Ateneo. Te quedas con esto: Bajé al Ateneo a pedirle perdón a Tomàs por lo de la plaza y a confirmarle lo de mañana a las ocho en el Sanatorio. Dice que no hacía falta, pero me quedo más tranquila. Se queda con unos papeles del archivo que le tienen mosca, y no me ha dicho cuáles.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia a escuchar lo del candado y lo que traen Jordi, Marta y Elisenda, pero del romero no digo nada hasta verlo mañana a las ocho con Tomàs y con luz. Ya tengo bastante con no equivocarme otra vez.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Salgo con poco en claro: el candado no consta en el libro y no sabemos quién lo puso. Lo del óxido me lo han rebatido y tienen razón en que no data nada. Mañana a las ocho con Tomàs, y a las nueve Jordi mira el Diario."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Salgo con poco en claro: el candado no consta en el libro y no sabemos quién lo puso. Lo del óxido me lo han rebatido y tienen razón en que no data nada. Mañana a las ocho con Tomàs, y a las nueve Jordi mira el Diario.",
+    "(21:30) Caminas en Puente de la rambla. Piensas: Mañana a las ocho tengo a Tomàs en el Sanatorio y no quiero llegar con la cabeza revuelta. Bajo por la rambla hasta el puente, a mirar el agua y la luna, que está en cuarto menguante, y vuelvo caminando hasta cansarme, como hago los días que he dormido mal. Del romero no digo nada hasta verlo con luz.",
+    "(21:30) Anotas en Puente de la rambla: Bajo el arco, un «…874» medio borrado, y el aire más pesado que en la rambla.",
+    "(21:30) Conversación con Tomàs Ferrer en Puente de la rambla. Te quedas con esto: Me he encontrado a Tomàs mirando el agua bajo el arco y hemos quedado a las ocho en la puerta de los jardines para enseñarle el banco del ciprés. Le he dicho lo del «874» medio borrado en la pared y ha ido a tocarlo. Ha soñado con un hombre sentado en el respaldo del banco, de espaldas, y no he querido darle más vueltas."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia a escuchar lo del candado y lo que traen Jordi, Marta y Elisenda, pero del romero no digo nada hasta verlo mañana a las ocho con Tomàs y con luz. Ya tengo bastante con no equivocarme otra vez.",
+   "accion": "caminar",
+   "pensamiento": "Mañana a las ocho tengo a Tomàs en el Sanatorio y no quiero llegar con la cabeza revuelta. Bajo por la rambla hasta el puente, a mirar el agua y la luna, que está en cuarto menguante, y vuelvo caminando hasta cansarme, como hago los días que he dormido mal. Del romero no digo nada hasta verlo con luz.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "ateneo",
+   "lugar": "casa_jordi",
    "estado": {
     "energia": 5,
     "animo": 7,
@@ -968,14 +985,15 @@
     "(16:30) Lees en el archivo AS-4-2003, AS-5-14, AS-7-01. Hojeas en la biblioteca de consulta: Hierbas medicinales, Piedra sagrada (betilo). Te quedas con esta pregunta: ¿Quién pidió que la ventana de poniente mirase a la torre de Santa María, y qué se suponía que oían los enfermos del 6?",
     "(16:30) Conversación con Anselm Roca, Remei Gual en Ateneo. Te quedas con esto: Hemos abierto la carpeta sin catalogar de los papeles del Sanatorio con Remei delante y guantes puestos. En la tapa hay un lápiz de otra mano, que a Anselm no le parece de 1911, y el nudo del cordel tampoco es de Remei. No hay hoja de petición, así que alguien la ha movido sin anotar o nadie la ha mirado en años. Queda la primera hoja.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Llevo la hoja del pabellón 6 en la carpeta, con las dos cargas copiadas y la del candado sin fecha. Si Marta y Elisenda traen los cristales contados, los cotejo con las fechas que tengo y no de oídas. De lo de la finca de la Judería no digo nada hoy.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hoy puse sobre la mesa lo único que puedo asegurar: el pabellón 6 tiene dos cargas y la del candado no está inscrita, sin fecha ni firma. Mañana a las nueve miro el Diario de presentación con la hoja delante y les digo lo que haya, o que no hay nada."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Hoy puse sobre la mesa lo único que puedo asegurar: el pabellón 6 tiene dos cargas y la del candado no está inscrita, sin fecha ni firma. Mañana a las nueve miro el Diario de presentación con la hoja delante y les digo lo que haya, o que no hay nada.",
+    "(21:30) Te retiras en Casa de Jordi. Piensas: Son casi las diez y media y en casa Anna ya habrá dejado la luz del pasillo puesta. Le debía lo de las dos y media y no se lo di entero; le enseño la hoja, las dos cargas y lo de la tapa de la carpeta, y lo de la finca lo dejo para cuando tenga algo que se pueda comprobar."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Llevo la hoja del pabellón 6 en la carpeta, con las dos cargas copiadas y la del candado sin fecha. Si Marta y Elisenda traen los cristales contados, los cotejo con las fechas que tengo y no de oídas. De lo de la finca de la Judería no digo nada hoy.",
+   "accion": "retirarse",
+   "pensamiento": "Son casi las diez y media y en casa Anna ya habrá dejado la luz del pasillo puesta. Le debía lo de las dos y media y no se lo di entero; le enseño la hoja, las dos cargas y lo de la tapa de la carpeta, y lo de la finca lo dejo para cuando tenga algo que se pueda comprobar.",
    "consulta": null
   },
   "adria": {
-   "lugar": "ateneo",
+   "lugar": "sanatorio",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -1097,10 +1115,11 @@
     "(16:30) Consultas el archivo en Ateneo. Piensas: Me quedan dos horas de cabeza medio apagada, así que voy al Ateneo a mirar el AS-7-05 que me apunté, el de J. Valls, antes de que me coma el sueño. Si Remei está, le pregunto también si tiene algo del pabellón 6 que no sea de segunda mano.",
     "(16:30) Lees en el archivo AS-7-05. Te quedas con esta pregunta: ¿Qué palabra escribía, y quién se llevó la hoja?",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Estoy hecho polvo, pero no me pierdo la tertulia. Jordi trae la hoja del candado y quiero verla antes de decir nada de la ventana. Luego ya veré si duermo algo.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Me voy con la cabeza espesa de la guardia, pero con una cosa clara: el candado no tiene papel en el libro, y el pabellón 6 es entero de alguien que no sé quién es. Mañana a las nueve Jordi mira el Diario, y yo cuento cristales con Elisenda."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién ha puesto el candado del pabellón 6 y con qué papel? Jordi traerá la hoja del dueño, y Marta y Elisenda, los cristales contados uno a uno.». Te llevas esto: Me voy con la cabeza espesa de la guardia, pero con una cosa clara: el candado no tiene papel en el libro, y el pabellón 6 es entero de alguien que no sé quién es. Mañana a las nueve Jordi mira el Diario, y yo cuento cristales con Elisenda.",
+    "(21:30) Trabajas en Sanatorio. Piensas: Tengo la energía por los suelos y encima la cabeza llena de la ventana y de la torre. Hago la ronda como cada noche, y si puedo miro desde el jardín hacia el pabellón 6, sin entrar solo. Mañana a las nueve, Jordi y el Diario."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Estoy hecho polvo, pero no me pierdo la tertulia. Jordi trae la hoja del candado y quiero verla antes de decir nada de la ventana. Luego ya veré si duermo algo.",
+   "accion": "trabajar",
+   "pensamiento": "Tengo la energía por los suelos y encima la cabeza llena de la ventana y de la torre. Hago la ronda como cada noche, y si puedo miro desde el jardín hacia el pabellón 6, sin entrar solo. Mañana a las nueve, Jordi y el Diario.",
    "consulta": null
   }
  },
@@ -1123,13 +1142,13 @@
    "carga": 12.5
   },
   "campanario": {
-   "carga": 3.0
+   "carga": 6.0
   },
   "casa_ferran": {
    "carga": 1.0
   },
   "ateneo": {
-   "carga": 54.6
+   "carga": 55.6
   },
   "cafe": {
    "carga": 18.0
@@ -1138,7 +1157,7 @@
    "carga": 7.9
   },
   "puente": {
-   "carga": 1.7
+   "carga": 9.7
   },
   "concordia": {
    "carga": 0.0
@@ -1150,10 +1169,10 @@
    "carga": 0.0
   },
   "estacion": {
-   "carga": 6.7
+   "carga": 9.2
   },
   "sanatorio": {
-   "carga": 26
+   "carga": 27.5
   },
   "cementerio": {
    "carga": 0.0
@@ -1165,7 +1184,7 @@
    "carga": 0.0
   },
   "registro": {
-   "carga": 6.1
+   "carga": 7.1
   },
   "casa_elisenda": {
    "carga": 0.0
@@ -1177,16 +1196,16 @@
    "carga": 2.7
   },
   "casa_gabriel": {
-   "carga": 2.4
+   "carga": 3.4
   },
   "casa_anselm": {
-   "carga": 0.7
+   "carga": 1.7
   },
   "casa_clara": {
    "carga": 0.7
   },
   "casa_jordi": {
-   "carga": 3.7
+   "carga": 4.7
   },
   "casa_adria": {
    "carga": 0.85
@@ -1357,12 +1376,12 @@
   ]
  },
  "tiempo": {
-  "temp": 12,
-  "sensacion": 11,
-  "descripcion": "nubes y claros",
+  "temp": 10,
+  "sensacion": 8,
+  "descripcion": "cubierto",
   "categoria": "nubes",
-  "viento": 8,
-  "real": false
+  "viento": 6,
+  "real": true
  },
  "flags": {},
  "pares": {
@@ -1371,17 +1390,18 @@
   "marta": "D2-alba",
   "clara|marta": "D1-manana",
   "elisenda": "D1-manana",
-  "clara|tomas": "D2-tarde",
+  "clara|tomas": "D2-noche",
   "anselm|jordi": "D2-tarde",
   "jordi": "D2-alba",
   "adria|clara": "D2-alba",
   "anselm|marta": "D2-manana",
   "adria|elisenda|marta": "D2-mediodia",
   "anselm|gabriel": "D2-mediodia",
-  "adria|elisenda": "D2-comida"
+  "adria|elisenda": "D2-comida",
+  "gabriel|marta": "D2-noche"
  },
  "ultimo_susurro": null,
- "contador_eventos": 343,
+ "contador_eventos": 369,
  "iniciativas": [],
  "locales": {},
  "visiones": [
