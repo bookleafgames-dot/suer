@@ -468,11 +468,11 @@ def turno_tertulia(M, E, pid, asistentes, fase, objetor, escribano, ctx, lineas,
         papel += "Esta tarde eres el escribano: al final resumirás la tertulia en el Libro. "
     fases = {
         "ronda": "Acabáis de llegar y aún no se ha entrado en la cuestión. Si quieres, cuenta algo de tu día (un paseo, un documento, un encuentro, un sueño); "
-                 "o saluda, pide algo a Pep y escucha. Nadie está obligado a contar nada.",
+                 "o saluda, pide algo a Fermín en la barra y escucha. Nadie está obligado a contar nada.",
         "cuestion": "Ahora cada uno dice qué piensa de la cuestión de la tarde, desde su manera de ver y desde lo que ha vivido estos días.",
         "replica": "Ahora se replica: contesta a lo que alguien ha dicho, discrepa, matiza, pregunta o bromea." + extra,
     }
-    partes = [f"Tertulia del {ctx['dia_semana']} en el café del Ateneo, a las siete. Tiempo: {ctx['tiempo_texto']}. Pep sirve las mesas.",
+    partes = [f"Tertulia del {ctx['dia_semana']} en el café del Ateneo, a las siete. Tiempo: {ctx['tiempo_texto']}. Sirve Fermín, el conserje del Ateneo (Pep no está aquí: él lleva el Café del Rincón, en otra calle).",
               f"Cuestión de la tarde: {E['cuestion']}",
               f"En la mesa contigo: {otros}.",
               papel,

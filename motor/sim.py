@@ -715,7 +715,7 @@ class Sim:
         if len(asistentes) == 1:
             pid = asistentes[0]
             self.log(dia, bloque, "tertulia", asistentes=asistentes, cuestion=E["cuestion"], vacia=True,
-                     nota=f"{M.nombre(pid)} espera solo en el café del Ateneo y acaba hablando con Pep de otra cosa.")
+                     nota=f"{M.nombre(pid)} espera solo en el café del Ateneo y acaba hablando con Fermín, el conserje, de otra cosa.")
             self.hoy(pid, "Fuiste a la tertulia y no vino nadie.", ctx)
             return
         n = len(asistentes)

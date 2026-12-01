@@ -552,7 +552,11 @@ function salir(manual){
   if(manual&&CAM.sig){CAM.sig='';$('#seguir').value=''}
   const c=VISTA.cam||{z:1,cx:W/2,cy:H/2};CAM.z=c.z;CAM.cx=c.cx;CAM.cy=c.cy;ajustarCam();posEtiquetas();ponerHud();
 }
-function ponerHud(){const n=VISTA.dentro?Object.values(ACT_IN).filter(a=>!a.sale).length:0;$('#hud').textContent=VISTA.dentro?`${corto(VISTA.dentro)} · ${n} dentro · ${NB[S.bloque]}`:`Día ${S.dia} · ${NB[S.bloque]}`}
+function franja(b){const i=ORD.indexOf(b),f=h=>h.replace(/^0/,'');return `${f(HORA_B[b])}–${f(HORA_B[ORD[(i+1)%ORD.length]])}`}
+const HORA_B={alba:'07:00',manana:'09:30',mediodia:'12:00',comida:'14:00',tarde:'16:30',crepusculo:'19:00',noche:'21:30',sueno:'00:00'};
+function ponerHud(){const n=VISTA.dentro?Object.values(ACT_IN).filter(a=>!a.sale).length:0;const ahora=S.live&&S.E?.inicio&&!S.E.ensayo?` · son las ${hhmm(Date.now()).replace(/^0/,'')}`:'';
+  $('#hud').textContent=VISTA.dentro?`${corto(VISTA.dentro)} · ${n} dentro · ${NB[S.bloque]}`:`Día ${S.dia} · ${NB[S.bloque]}, de ${franja(S.bloque)}${ahora}`}
+setInterval(()=>{if(S.live)ponerHud()},30000);
 function actorDentroEn(px,py){const[wx,wy]=aMundo(px,py);let hit=null,bd=14;for(const[id,a]of Object.entries(ACT_IN)){if(a.duerme)continue;const d=Math.hypot(a.x-wx,(a.base-14)-wy);if(d<bd){bd=d;hit=id}}return hit}
 // muñeco grande, de frente, con la cabeza grande (unos 22 x 30 px)
 function chibi(g,id,cx,base,t,anda,fase){
@@ -665,7 +669,8 @@ function zoomEn(f,px,py){
 }
 function irA(wx,wy,z){CAM.z=Math.max(CAM.z,z||3);CAM.cx=wx;CAM.cy=wy;ajustarCam()}
 function quitarPista(){const p=$('#pista');if(p)p.style.opacity=0}
-function actorEn(px,py,radio){const[wx,wy]=aMundo(px,py);const x=wx/T,y=wy/T;let hit=null,bd=radio;for(const[id,a]of Object.entries(actores)){if(!S.P[id])continue;if(S.pos?.agentes?.[id]?.accion==='duerme'&&!a.path.length)continue;const d=Math.hypot(a.fx+.5-x,a.fy+.3-y);if(d<bd){bd=d;hit=id}}return hit}
+function dentroDe(id,a){return conInterior(S.L[a.lugar])}
+function actorEn(px,py,radio){const[wx,wy]=aMundo(px,py);const x=wx/T,y=wy/T;let hit=null,bd=radio;for(const[id,a]of Object.entries(actores)){if(!S.P[id])continue;if(!a.path.length&&dentroDe(id,a))continue;if(S.pos?.agentes?.[id]?.accion==='duerme'&&!a.path.length)continue;const d=Math.hypot(a.fx+.5-x,a.fy+.3-y);if(d<bd){bd=d;hit=id}}return hit}
 (()=>{
   const pt=new Map();let movido=0,pinch=0;const pan=$('#pantalla');
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.offsetX,e.offsetY]);movido=0;if(pt.size===2){const[a,b]=[...pt.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
@@ -727,12 +732,13 @@ function frame(now){
   for(const[id,a]of lista){
     const acc=S.pos?.agentes?.[id]?.accion||'';const habla=S.hablando?.includes(id);
     // vida dentro del bloque: pasos cortos alrededor de donde están
-    if(!a.path.length&&acc!=='duerme'&&!habla){a.espera=(a.espera??(1+Math.random()*4))-dt;
+    if(!a.path.length&&acc!=='duerme'&&!habla&&!dentroDe(id,a)){a.espera=(a.espera??(1+Math.random()*4))-dt;
       if(a.espera<=0){const quieto=['archivo','trabajar','tertulia','obra'].includes(acc);a.espera=(acc==='contemplar'?6:quieto?9:3)+Math.random()*(quieto?10:6);
         const ps=puestos(a.lugar);const dest=ps[Math.floor(Math.random()*ps.length)];if(dest&&(dest[0]!==Math.round(a.fx)||dest[1]!==Math.round(a.fy))){const ruta=bfs([Math.round(a.fx),Math.round(a.fy)],dest).slice(1);if(ruta.length&&ruta.length<=5){a.path=ruta;a.lento=true}}}}
     let anda=false;if(a.path.length){anda=true;let step=(a.lento?1.1:2.6)*dt;const[tx,ty]=a.path[0],dx=tx-a.fx,dy=ty-a.fy,dd=Math.hypot(dx,dy);if(dd<=step){a.fx=tx;a.fy=ty;a.path.shift()}else{a.fx+=dx/dd*step;a.fy+=dy/dd*step}}
     if(!a.path.length)a.lento=false;
     if(acc==='duerme'&&!a.path.length)continue;
+    if(!a.path.length&&dentroDe(id,a))continue;
     if(S.vision?.includes(id)){const x=Math.round(a.fx*T),y=Math.round(a.fy*T),gr=g.createRadialGradient(x+8,y+6,1,x+8,y+6,20+Math.sin(t*3)*3);gr.addColorStop(0,'rgba(255,240,180,.95)');gr.addColorStop(1,'rgba(160,120,255,0)');g.fillStyle=gr;g.fillRect(x-16,y-18,48,48)}
     sprite(g,id,Math.round(a.fx*T),Math.round(a.fy*T)-3,t,anda);
     if(S.P[id])etiquetas.push([id,a,acc,anda]);
