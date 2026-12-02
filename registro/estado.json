@@ -22,31 +22,32 @@
   "D3-manana",
   "D3-mediodia",
   "D3-comida",
-  "D3-tarde"
+  "D3-tarde",
+  "D3-crepusculo"
  ],
  "saltados": [],
  "coste": {
-  "usd": 9.4829,
-  "llamadas": 836,
+  "usd": 10.2493,
+  "llamadas": 885,
   "por_tipo": {
    "noticias": 0.0071,
-   "decision": 0.2708,
+   "decision": 0.2888,
    "obra": 0.1863,
    "contemplacion": 0.4548,
    "conversacion": 4.5548,
    "vision": 0.1287,
    "anomalia": 0.0705,
-   "tertulia": 1.3087,
+   "tertulia": 2.057,
    "noche": 0.9207,
    "llegada": 0.0376,
    "cronica": 0.1361,
    "archivo": 1.4065
   },
   "tokens": {
-   "entrada": 2440179,
-   "salida": 465605,
-   "cache_leida": 3287834,
-   "cache_escrita": 1932612
+   "entrada": 2700383,
+   "salida": 495758,
+   "cache_leida": 3502611,
+   "cache_escrita": 2037310
   }
  },
  "agentes": {
@@ -106,7 +107,7 @@
    "relaciones": {
     "anselm": {
      "hecho": "Hace treinta años, en el Ateneo. Compartís: tertulias, préstamos de libros.",
-     "opinion": "Sigue siendo el que mejor sabe tratar un papel, y no me ha hecho sentir tonta por no haber copiado el pie; me ha dejado la lupa sin darle importancia."
+     "opinion": "Quiere ver el cartón antes que la historia, y ese orden me parece el bueno."
     },
     "adria": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
@@ -118,11 +119,11 @@
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Anota cada cosa como dato y no como prueba, y eso me parece muy sensato. Querrá ponerle nombre a E. R. antes que yo, y tendré que andarme con tiento."
+     "opinion": "Pide las cosas por escrito y con nombre, y se agradece, aunque ya veo que querrá ponerle nombre a E. R. antes que nadie."
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Habla poco y de lo que ha tocado; me fío de ella, sobre todo por lo del patio de atrás donde se está bien sin saber por qué."
+     "opinion": "Frena cada vez que nos adelantamos con una fecha, y aunque a ratos incomode, tiene razón en que así se enreda."
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
@@ -130,7 +131,7 @@
     },
     "jordi": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Trae un papel para todo. Mañana mira el Diario por lo del candado, y me alegra que sea él quien lo mire."
+     "opinion": "No promete más de lo que puede certificar y separa lo que consta de lo que no, que es lo que hay que pedirle a quien guarda un libro."
     },
     "gabriel": {
      "hecho": "Os conocisteis esta semana.",
@@ -212,7 +213,9 @@
     "columnas",
     "hierbas"
    ],
-   "saberes": [],
+   "saberes": [
+    "Clara dijo que las rosas silvestres tienen cinco pétalos, así que una de seis no la da el campo y será dibujo de alguien con compás. No lo había pensado."
+   ],
    "plan": "Tomar un café caliente en el Rincón, y mañana preguntar a Tomàs y a Mercè qué impresores había en Suer hacia 1911 y si alguno tenía un nombre de ocho o nueve letras.",
    "sueno": "Estoy en la farmacia de Ramon, pero los estantes son de tierra y de raíces. Él cuenta cristales con un cuentagotas y no me mira. Detrás del mostrador hay un pozo con peces de mosaico. Bajo con el cubo y el agua sube oscura, más oscura que el barro. Arriba, en la galería de un edificio largo, se enciende una ventana. Yo sé que son las tres y que no debo contar los cristales hasta el final. Alguien tira habas negras por encima del hombro sin volverse. Un ciprés me roza la manga y huele a la caja del archivo.",
    "contar_sueno": null,
@@ -234,14 +237,16 @@
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Consultas el archivo en Ateneo. Piensas: Vuelvo al Ateneo y miro otra vez la hoja del programa, el pie de imprenta, que no copié. Tengo las manos todavía frías y prefiero no hablar de la grieta hasta tener el papel delante. Si Remei sabe de las notas de traslado, mejor; si no, las dejo para mañana.",
     "(16:30) Lees en el archivo AS-2-08. Te quedas con esta pregunta: ¿Bajaron doce, y volvieron doce?",
-    "(16:30) Conversación con Adrià Bernat, Anselm Roca en Ateneo. Te quedas con esto: He leído a Anselm el pie de imprenta con la lupa y sin completar nada: «Imp.», un hueco de ocho o nueve letras, «Suer» con la r dudosa y un «19». Me ha dicho que lo he leído mejor que él, y se me han calentado un poco las orejas aunque las manos siguieran heladas."
+    "(16:30) Conversación con Adrià Bernat, Anselm Roca en Ateneo. Te quedas con esto: He leído a Anselm el pie de imprenta con la lupa y sin completar nada: «Imp.», un hueco de ocho o nueve letras, «Suer» con la r dudosa y un «19». Me ha dicho que lo he leído mejor que él, y se me han calentado un poco las orejas aunque las manos siguieran heladas.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia, que es donde se pregunta lo del Diario de presentación. No lo tengo delante, así que diré solo lo que he leído y lo que supongo, y lo diré como suposición. Tengo las manos todavía frías, y no sé si es el frío de la calle o lo otro.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Me llevo que mañana no seré yo quien mire, y que está bien así. Dije lo del 17 de abril con cuidado y me alegra que Clara lo haya puesto en su sitio: es otro libro, y no hay por qué juntarlo con este antes de tiempo."
    ],
-   "accion": "archivo",
-   "pensamiento": "Vuelvo al Ateneo y miro otra vez la hoja del programa, el pie de imprenta, que no copié. Tengo las manos todavía frías y prefiero no hablar de la grieta hasta tener el papel delante. Si Remei sabe de las notas de traslado, mejor; si no, las dejo para mañana.",
-   "consulta": "AS-2-08"
+   "accion": "tertulia",
+   "pensamiento": "Voy a la tertulia, que es donde se pregunta lo del Diario de presentación. No lo tengo delante, así que diré solo lo que he leído y lo que supongo, y lo diré como suposición. Tengo las manos todavía frías, y no sé si es el frío de la calle o lo otro.",
+   "consulta": null
   },
   "tomas": {
-   "lugar": "estacion",
+   "lugar": "ateneo",
    "estado": {
     "energia": 5,
     "animo": 10,
@@ -291,7 +296,7 @@
    "relaciones": {
     "jordi": {
      "hecho": "Hace quince años. Compartís: jordi le encarga ex libris.",
-     "opinion": "Es de pocas palabras, se queda a esperar sin quejarse y lo del 23 pintado a mano lo vio él antes que nadie."
+     "opinion": "Se queda con «no consta» como respuesta válida y lo escribe en una tarjeta. Con ese hombre da gusto."
     },
     "marta": {
      "hecho": "Ella le entrevistó para La Voz hace años. Compartís: se saludan por la calle.",
@@ -299,7 +304,7 @@
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me dejó mirar y tocar sin explicarme nada, y bajó al Ateneo a pedirme perdón. Mañana me abre la puerta. Se lo agradezco, y mucho."
+     "opinion": "Es la que más frena y tiene razón: no deja que nos montemos la historia antes de mirar el libro."
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
@@ -311,11 +316,11 @@
     },
     "anselm": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Prudente de verdad; no fecha por la letra sola y me manda mirar primero el papel y el membrete, y eso me parece de oficio."
+     "opinion": "Quiere ver el cartón a contraluz y no abrir el libro hasta llegar él. Así se trabaja."
     },
     "gabriel": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Lo de las teselas tibias me lo creo, porque a mí hoy me ha llegado el calor a los dedos. Lástima que lo cuente con tanto miedo."
+     "opinion": "Reconoce que se monta películas y aun así pide fecha y nombre. Me cae bien."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -358,7 +363,9 @@
     "betilo",
     "fortuna"
    ],
-   "saberes": [],
+   "saberes": [
+    "Clara dijo que las rosas silvestres tienen cinco pétalos y que una de seis sale de un compás, de mano de alguien. No lo había pensado así."
+   ],
    "plan": "Esperar el tren con Jordi, volver a casa a cenar la sopa con Mercè y pasarme mañana por el solar con luz para ver hasta dónde sigue el bordillo.",
    "sueno": "Estoy sentado en un banco de piedra con la hiedra por la espalda y no puedo volverme. Alguien más ocupa el respaldo, detrás de mí. Noto su peso y el banco está tibio como el cobre. Mercè viene por el camino con una sartén de patatas con huevo y me dice que el banco lo pagué yo, con el cobre que debo. Intento enseñarle la hoja y se me deshace el trapo. En el muro de enfrente, escrito con tiza, está el 874, y alguien lo va borrando con el pulgar. Es mi pulgar, negro. No tengo prisa. Sé que a las ocho abren la puerta.",
    "contar_sueno": null,
@@ -376,14 +383,16 @@
     "(14:00) Conversación con Adrià Bernat en Plaza del Mercado. Te quedas con esto: Me crucé con Adrià en la plaza cuando salía de guardia, hecho polvo; ni se acordaba de mí y no pasa nada. Le dije que se fuera a dormir y yo tiré para casa, que Mercè me espera con la comida.",
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Caminas en Estación. Piensas: Son las cuatro y media y Mercè me habrá guardado la sopa, así que luego me toca escuchar. Dicen que ha llegado un forastero a la estación preguntando por una calle que no sale en los planos. Voy a verlo con mis ojos; si es un pesado me doy la vuelta, y si no, a lo mejor me cuenta algo del banco.",
-    "(16:30) Conversación con Jordi Mas, Marta Soler en Estación. Te quedas con esto: Marta encontró un bordillo tallado, de piedra buena, medio tapado por el asfalto en el solar del Continental, y quedó en medirlo mañana con luz y con cinta. Jordi se quedó esperando el tren conmigo y el forastero no apareció."
+    "(16:30) Conversación con Jordi Mas, Marta Soler en Estación. Te quedas con esto: Marta encontró un bordillo tallado, de piedra buena, medio tapado por el asfalto en el solar del Continental, y quedó en medirlo mañana con luz y con cinta. Jordi se quedó esperando el tren conmigo y el forastero no apareció.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: El tren de las cinco y pico ha vaciado la estación y el forastero no ha bajado. Mercè me va a dejar la sopa fría, pero voy al Ateneo a la tertulia: quiero saber si alguien sabe de qué fecha es el asiento del pabellón 6 y quién lo presentó, y preguntar por la tarjeta de la rosa de seis pétalos.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Salí del café con un cortado y sin saber nada del asiento, y me parece lo correcto. Mañana a las nueve se mira el libro y yo le llevo a Anselm la tarjeta de la rosa."
    ],
-   "accion": "caminar",
-   "pensamiento": "Son las cuatro y media y Mercè me habrá guardado la sopa, así que luego me toca escuchar. Dicen que ha llegado un forastero a la estación preguntando por una calle que no sale en los planos. Voy a verlo con mis ojos; si es un pesado me doy la vuelta, y si no, a lo mejor me cuenta algo del banco.",
+   "accion": "tertulia",
+   "pensamiento": "El tren de las cinco y pico ha vaciado la estación y el forastero no ha bajado. Mercè me va a dejar la sopa fría, pero voy al Ateneo a la tertulia: quiero saber si alguien sabe de qué fecha es el asiento del pabellón 6 y quién lo presentó, y preguntar por la tarjeta de la rosa de seis pétalos.",
    "consulta": null
   },
   "marta": {
-   "lugar": "estacion",
+   "lugar": "ateneo",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -437,7 +446,7 @@
     },
     "gabriel": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Va en serio: pierde la tienda y le da vergüenza decirlo. Lo del cierre me lo guardo. Lo del pliego es de momento su palabra, sin foto."
+     "opinion": "Insiste en separar al que presenta del que firma, que es la pregunta buena. La rosa de seis pétalos la cuenta sin inflarla."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -445,7 +454,7 @@
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Cuenta lo que ha visto y lo que ha tocado, y sabe separarlo de lo demás. Su foto con la hora va a servirme."
+     "opinion": "Frena a todos con razón: separa lo que consta de lo que se supone, y avisó de que el Diario no dirá quién cerró el pabellón."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -453,11 +462,11 @@
     },
     "anselm": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "No se mueve sin papel y membrete delante, y me frena justo cuando voy deprisa; por eso nos repartimos bien el trabajo."
+     "opinion": "Pide que nadie abra el libro antes de que llegue él. Pesado y útil, como siempre."
     },
     "jordi": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Se fija en lo pequeño, como el número de la plaza 23, y se ofrece a dejarme por escrito la hora y lo que lleve quien baje del tren. Con él se puede trabajar."
+     "opinion": "Me deja la respuesta por escrito, con hora, y distingue lo que puede certificar de lo que no. Con él se trabaja."
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
@@ -465,7 +474,7 @@
     },
     "elisenda": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Habló poco y pidió fecha, como yo. Me falta ver sus cristales contados."
+     "opinion": "Aportó una fecha con su libro de origen y dijo que lo demás era suposición suya. Eso se agradece."
     }
    },
    "cuaderno": [
@@ -519,7 +528,9 @@
     "hierbas",
     "betilo"
    ],
-   "saberes": [],
+   "saberes": [
+    "Clara dijo que las rosas silvestres tienen cinco pétalos y que la de seis sale de un compás, así que es dibujo de alguien y no del campo. Eso no lo sabía."
+   ],
    "plan": "Mañana, con luz de día, vuelvo al solar con la cinta métrica y la cámara. Mido hasta dónde sigue el bordillo bajo el asfalto, miro si las demás plazas están pintadas con plantilla y averiguo quién hiz",
    "sueno": "Estoy en el taxi, en la parada, y sube alguien sin maleta y me da una dirección que es un número de plano, no de calle. Arranco. La calle de la Estación baja y baja y se acaba en una escalera que no está en ninguna planta. El taxímetro corre con nombres en vez de euros: Valls, Rius, E. R. Quiero medir la cota con la cinta del mercado y la cinta no tiene números. Desde abajo, una voz repite lo último que digo, y cuando digo «sótano», ella dice «sótano», y entonces ya no sé quién lo ha dicho primero. Me despierto antes de cobrar.",
    "contar_sueno": null,
@@ -537,14 +548,16 @@
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Caminas en Estación. Piensas: Un forastero preguntando por una calle que no existe, y ya lo cuentan en la plaza como si fuera noticia. Me acerco a la estación a ver si viene con maleta, en qué taxi llega y a qué hora. Luego a casa un rato, que a las diez tengo el turno y llevo cuatro horas de sueño, si llego a eso.",
     "(16:30) Anotas en Estación: Un bordillo de piedra buena, de lo único que queda del Continental, y que hasta hoy no había visto.",
-    "(16:30) Conversación con Tomàs Ferrer, Jordi Mas en Estación. Te quedas con esto: He encontrado un bordillo tallado, a medio tapar por el asfalto, en el solar del Continental, y no lo había visto nunca. Jordi ha dicho que la plaza 23 tiene el número pintado a mano. Mañana vuelvo con luz y la cinta, y apunto la fecha de hoy."
+    "(16:30) Conversación con Tomàs Ferrer, Jordi Mas en Estación. Te quedas con esto: He encontrado un bordillo tallado, a medio tapar por el asfalto, en el solar del Continental, y no lo había visto nunca. Jordi ha dicho que la plaza 23 tiene el número pintado a mano. Mañana vuelvo con luz y la cinta, y apunto la fecha de hoy.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Media hora en la tertulia antes del turno, que con cuatro horas de sueño no puedo más. Si alguien sabe qué dice el asiento del Diario sobre el 6, quién lo presentó y con qué fecha, lo apunto ahí mismo; de oídas ya tengo bastante.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Salí con una tarjeta de Jordi para leer esta noche entre carrera y carrera y con la cita de mañana a las nueve, a la que no llego porque duermo. Me quedo con que Clara tiene razón: un «no consta» solo certifica el libro, no lo que pasó en el pabellón."
    ],
-   "accion": "caminar",
-   "pensamiento": "Un forastero preguntando por una calle que no existe, y ya lo cuentan en la plaza como si fuera noticia. Me acerco a la estación a ver si viene con maleta, en qué taxi llega y a qué hora. Luego a casa un rato, que a las diez tengo el turno y llevo cuatro horas de sueño, si llego a eso.",
+   "accion": "tertulia",
+   "pensamiento": "Media hora en la tertulia antes del turno, que con cuatro horas de sueño no puedo más. Si alguien sabe qué dice el asiento del Diario sobre el 6, quién lo presentó y con qué fecha, lo apunto ahí mismo; de oídas ya tengo bastante.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "casa_gabriel",
+   "lugar": "ateneo",
    "estado": {
     "energia": 5,
     "animo": 8,
@@ -593,7 +606,7 @@
     },
     "anselm": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
-     "opinion": "Con él por fin conté lo del pliego sin adornar y no se rió; me deja decir que no sé si el folio está roto, y eso se agradece."
+     "opinion": "Quiere el libro cerrado hasta que llegue y mirar el cartón antes que el dibujo; con él uno se queda tranquilo de que se mira bien."
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
@@ -601,19 +614,19 @@
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Va despacio y con cuidado, y pregunta por la ladera y la luna sin darse aires; me cae bien y me fío de lo que cuenta de sus plantas."
+     "opinion": "Frena cuando nos pasamos de listos y tiene razón en lo de las dos fichas; le fastidia que nos conformemos con cualquier respuesta, y a mí me sirve."
     },
     "jordi": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Mañana a las nueve mira el Diario y yo quiero estar delante; es de los pocos con los que me sentaría a mirar papeles sin que me meta prisa."
+     "opinion": "No da fecha ni nombre de memoria y dice «no consta» como respuesta válida; con él al lado mañana me siento a callar sin problema."
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Quiere que si pone «pabellón 6» lo diga con esas palabras, y eso me cae bien; cuando habla de piedras tibias lo hace sin darse importancia."
+     "opinion": "Se echa atrás en cuanto Clara le dice que se pasa y avisa de que el cartón de la tarjeta no es de imprenta corriente; eso me interesa más que la rosa."
     },
     "elisenda": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Habló poco en la tertulia, pero lo poco que dijo pesaba; me gustaría tomarme un café con ella sin tanta gente."
+     "opinion": "Aporta el ingreso del 17 de abril de 1911 y avisa de que es suposición suya; escribe el resumen sin adornos, y me gustaría tomar un café con ella sin tanta gente."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -669,7 +682,8 @@
     "fortuna"
    ],
    "saberes": [
-    "Marta me contó que en el registro de ingresos del Sanatorio (AS-7-03) hay un «E. R…», médico de la ciudad, ingresado el 17 de abril de 1911 con voces y acompañado de un J. Valls, un día después de acabar el congreso."
+    "Marta me contó que en el registro de ingresos del Sanatorio (AS-7-03) hay un «E. R…», médico de la ciudad, ingresado el 17 de abril de 1911 con voces y acompañado de un J. Valls, un día después de acabar el congreso.",
+    "Clara me recordó que las rosas silvestres tienen cinco pétalos, así que una de seis es dibujo hecho con compás, no cosa del campo."
    ],
    "plan": "Terminar de comer, volver luego al Rincón a decirle a Pep qué tal las lentejas, y preguntarle a Marta si de madrugada ha visto algo por la calle Mayor.",
    "sueno": "Estoy en la librería, pero el suelo es de teselas y las baldosas se mueven como una rueda de casino. Las estanterías están vacías y los libros están en la calle, en fila, esperando algo. Carme pasa con una carpeta y me dice que no la abra con las manos sucias. Dentro hay un pliego que empieza a hablar y se corta en mitad de una frase. Yo la termino, pero no oigo lo que digo. En el muro del fondo se abre una mano de piedra, como un buzón. Dentro suena un tren que no llega nunca, y alguien dice mi nombre dos veces, una a cada lado de la pared.",
@@ -686,10 +700,12 @@
     "(14:00) Buscas a alguien en Café del Rincón. Piensas: Llevo desde las siete debiéndole el suelto a Pep y no he comido nada. Voy al Rincón, le pago, me tomo algo de comer y le pregunto otra vez por Mariano y las cajas, aunque ya sé que lo de anoche no le encaja con nada. Con el cuerpo así no pienso bien.",
     "(14:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le conté a Pep lo de los arrastres y los dos golpes de madrugada en la tienda, y él no sabe nada: a esa hora está durmiendo. Me quedé con que a las cuatro solo andan los taxis y la gente que no debería, y que lo de las cajas lo dijo la Remei, no Mariano. Hoy llevo la cabeza torcida y pedí perdón demasiadas veces.",
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
-    "(16:30) Trabajas en La Madriguera. Piensas: Me tengo que ir a la Madriguera, que ya es la hora y la tienda lleva cerrada desde el mediodía. Antes le debo el suelto a Pep, que se me olvida siempre, y si el forastero pregunta por la calle que no existe, quiero estar yo en el mostrador para oírlo."
+    "(16:30) Trabajas en La Madriguera. Piensas: Me tengo que ir a la Madriguera, que ya es la hora y la tienda lleva cerrada desde el mediodía. Antes le debo el suelto a Pep, que se me olvida siempre, y si el forastero pregunta por la calle que no existe, quiero estar yo en el mostrador para oírlo.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Son las siete, la tienda ya está cerrada y no he sacado nada del forastero, que no ha pasado por el mostrador. Voy a la tertulia, que al menos ahí se habla de algo, y le pregunto a Jordi lo del asiento del pabellón 6 sin hacerme ilusiones. Mañana le debo a Pep el suelto de verdad.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Mañana a las nueve, en el Registro, con Anselm y Jordi, y yo callado. Me llevo lo de Clara: que algo no conste en un libro no quiere decir que nadie lo moviera. Y lo de la rosa de seis pétalos en la carpeta lo dejo en casualidad, de momento."
    ],
-   "accion": "trabajar",
-   "pensamiento": "Me tengo que ir a la Madriguera, que ya es la hora y la tienda lleva cerrada desde el mediodía. Antes le debo el suelto a Pep, que se me olvida siempre, y si el forastero pregunta por la calle que no existe, quiero estar yo en el mostrador para oírlo.",
+   "accion": "tertulia",
+   "pensamiento": "Son las siete, la tienda ya está cerrada y no he sacado nada del forastero, que no ha pasado por el mostrador. Voy a la tertulia, que al menos ahí se habla de algo, y le pregunto a Jordi lo del asiento del pabellón 6 sin hacerme ilusiones. Mañana le debo a Pep el suelto de verdad.",
    "consulta": null
   },
   "anselm": {
@@ -747,15 +763,15 @@
    "relaciones": {
     "elisenda": {
      "hecho": "Hace treinta años, en el Ateneo. Compartís: tertulias, préstamos de libros.",
-     "opinion": "Leyó despacio y sin completar nada, que es lo difícil; sigue siendo la mejor lectora que conozco en el Ateneo."
+     "opinion": "Resume con exactitud y no mezcla lo que se sabe con lo que se supone; sigue siendo la mejor lectora del Ateneo."
     },
     "gabriel": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
-     "opinion": "Me dio el dato del muro con una ligereza que no apruebo, y con las manos sucias de café sobre un pliego sin catalogar. Aun así, es lo único que tenemos del folio."
+     "opinion": "Su observación sobre quién presenta y quién firma es útil, aunque la rosa de la carpeta la cuenta con más alegría de la que yo le daría."
     },
     "jordi": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": "Dijo que no sabía lo que no sabía y que mañana mira el Diario de presentación. Un registrador debe ser así."
+     "opinion": "No contesta de memoria y se compromete a decir «no consta» si no consta; así debe trabajar un registrador."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -771,7 +787,7 @@
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Describe lo que ve en el herraje y en la hiedra y avisa de que habla como jardinera; su resumen es limpio, aunque corto."
+     "opinion": "Frenó a tiempo que juntáramos el 17 de abril con un asiento que nadie ha visto, y la distinción que pidió entre «no consta» y «no se movió» es de archivero."
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
@@ -779,7 +795,7 @@
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Es sincero con lo que no ha mirado y no afirma de más; si pide la carta a Remei, se podrá fechar."
+     "opinion": "Reconoce que no sabe lo que no ha mirado y trae la tarjeta en vez de opinar sobre ella; con eso se puede trabajar."
     }
    },
    "cuaderno": [
@@ -893,14 +909,16 @@
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Consultas el archivo en Ateneo. Piensas: Como no he comido ni dormido, la cabeza me va despacio, pero prefiero ver el pie de imprenta de la hoja original que seguir con lo que me cuenta Elisenda de memoria. Le pediré a Remei que me saque el AS-2-08 y que me deje mirar la tinta de los números del 28 y el 29 con la lupa; lo del forastero ya veremos si me toca.",
     "(16:30) Lees en el archivo AS-2-08, AS-2-09, AS-9-02. Hojeas en la biblioteca de consulta: Piedra sagrada (betilo), Serpiente. Te quedas con esta pregunta: ¿Adónde descendieron los invitados con el doctor Rius, y quién cortó con regla lo que lo decía?",
-    "(16:30) Conversación con Elisenda Vidal, Adrià Bernat en Ateneo. Te quedas con esto: Elisenda me leyó con la lupa el pie de la hoja del programa: «Imp.», un hueco de ocho o nueve letras, «Suer» con la r dudosa y un «19» sin más. No hay pie utilizable, pero el hueco cabe en un nombre de impresor. Mañana ella pregunta a Tomàs y a Mercè, y yo pediré a Remei las cuentas de imprenta del Ateneo de 1911."
+    "(16:30) Conversación con Elisenda Vidal, Adrià Bernat en Ateneo. Te quedas con esto: Elisenda me leyó con la lupa el pie de la hoja del programa: «Imp.», un hueco de ocho o nueve letras, «Suer» con la r dudosa y un «19» sin más. No hay pie utilizable, pero el hueco cabe en un nombre de impresor. Mañana ella pregunta a Tomàs y a Mercè, y yo pediré a Remei las cuentas de imprenta del Ateneo de 1911.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Me quedo en el Ateneo y bajo al café para la tertulia, que es lo que toca a estas horas. Si Jordi ha mirado el Diario de presentación, a ver qué dice; yo no pienso reabrir la carpeta hoy sin tener la lupa y la tinta delante. Cansado estoy, pero no es para tanto.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Mañana a las nueve, en el Registro, con la lupa y el libro cerrado hasta que yo llegue. Me quedo con la tarjeta de Tomàs, que miraré a contraluz, y con que un cartón no corriente me importa más que los seis pétalos. Y el 17 de abril de 1911 me da más que pensar de lo que dije en la mesa."
    ],
-   "accion": "archivo",
-   "pensamiento": "Como no he comido ni dormido, la cabeza me va despacio, pero prefiero ver el pie de imprenta de la hoja original que seguir con lo que me cuenta Elisenda de memoria. Le pediré a Remei que me saque el AS-2-08 y que me deje mirar la tinta de los números del 28 y el 29 con la lupa; lo del forastero ya veremos si me toca.",
-   "consulta": "AS-2-08 pie de imprenta, papel y tinta; AS-2-09 folios 28 y 29, tinta de la foliación"
+   "accion": "tertulia",
+   "pensamiento": "Me quedo en el Ateneo y bajo al café para la tertulia, que es lo que toca a estas horas. Si Jordi ha mirado el Diario de presentación, a ver qué dice; yo no pienso reabrir la carpeta hoy sin tener la lupa y la tinta delante. Cansado estoy, pero no es para tanto.",
+   "consulta": null
   },
   "clara": {
-   "lugar": "cafe",
+   "lugar": "ateneo",
    "estado": {
     "energia": 4,
     "animo": 8,
@@ -969,11 +987,11 @@
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Apunta solo lo que hay y separa el dato de la prueba. Con ella no se cuela nada de oídas."
+     "opinion": "Pide fecha, nombre y el «no consta» literal, y no se conforma con menos. Eso me da tranquilidad."
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Reservado y cuidadoso. Me sabe mal lo de la plaza, aunque lo tomó bien. Con él, las cosas claras y que mire a su ritmo."
+     "opinion": "Reconoció a la primera que se estaba juntando cosas por ganas, sin mala cara. Se agradece."
     },
     "anselm": {
      "hecho": "Os conocisteis esta semana.",
@@ -981,15 +999,15 @@
     },
     "elisenda": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Cuenta lo que vio con prudencia y avisa cuando es suposición suya. Quiero saber qué cristales cuenta mañana."
+     "opinion": "Cuenta lo que tiene y avisa cuando es suposición suya; me fío de cómo lo apunta en el Libro."
     },
     "jordi": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "No afirma nada que no tenga delante. Mañana a las nueve veremos qué saca del Diario."
+     "opinion": "No dice nada que no tenga delante y separa lo que certifica de lo que no; con él se puede esperar a mañana sin inventar."
     },
     "gabriel": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Es un hombre campechano y práctico, y su consejo de mirar la ladera me vale; está algo ansioso por lo del programa del 15, pero no lo esconde."
+     "opinion": "Se monta películas y lo sabe, y aun así se para cuando se le dice. Lo de la rosa lo cuenta sin empeñarse."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -1024,14 +1042,16 @@
     "(14:00) Anotas en Café del Rincón: Pep jura que el tren de las 3:14 existe porque un cliente se bajó de él una vez.",
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Buscas a alguien en Café del Rincón. Piensas: Tengo poca energía y hambre, así que me quedo en el Rincón un rato más. Le pregunto a Pep quién llevaba los jardines de los pabellones antes de que cerraran; eso me sirve más que cualquier plano. Lo de las veintitrés flores, de momento, no.",
-    "(16:30) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he preguntado a Pep por quién cuidaba los jardines de los pabellones y me ha dado un nombre, Baldiri, que no conocía; dicen que hablaba con las plantas, pero es lo que le contó un cliente. Pregunta a los jubilados del vermut el jueves por él y por el romero del 6. Me he comido la tortilla sentada al sol, que hoy lo necesitaba."
+    "(16:30) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he preguntado a Pep por quién cuidaba los jardines de los pabellones y me ha dado un nombre, Baldiri, que no conocía; dicen que hablaba con las plantas, pero es lo que le contó un cliente. Pregunta a los jubilados del vermut el jueves por él y por el romero del 6. Me he comido la tortilla sentada al sol, que hoy lo necesitaba.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo poca energía, pero si hay algo en el Diario sobre el 6 quiero oírlo antes que leerlo en el periódico. Iré a la tertulia y me sentaré al fondo. No pienso contar lo de las flores delante de todos, al menos no todavía.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Me tomé el poleo tarde, o no me lo tomé. Yo paré un par de veces la manía de juntar el 6 con 1911 antes de ver ningún papel, y creo que sirvió. Mañana estoy podando y me lo contarán."
    ],
-   "accion": "buscar",
-   "pensamiento": "Tengo poca energía y hambre, así que me quedo en el Rincón un rato más. Le pregunto a Pep quién llevaba los jardines de los pabellones antes de que cerraran; eso me sirve más que cualquier plano. Lo de las veintitrés flores, de momento, no.",
+   "accion": "tertulia",
+   "pensamiento": "Tengo poca energía, pero si hay algo en el Diario sobre el 6 quiero oírlo antes que leerlo en el periódico. Iré a la tertulia y me sentaré al fondo. No pienso contar lo de las flores delante de todos, al menos no todavía.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "estacion",
+   "lugar": "ateneo",
    "estado": {
     "energia": 5,
     "animo": 8,
@@ -1087,31 +1107,31 @@
    "relaciones": {
     "tomas": {
      "hecho": "Hace quince años. Compartís: jordi le encarga ex libris.",
-     "opinion": "Tiene buen ojo para la piedra y no se fía de lo que ve de noche. Se queda conmigo hasta el tren y mañana me trae las pruebas de los ex libris."
+     "opinion": "Trae la tarjeta con la rosa a Anselm sin sacar conclusiones; ya veremos qué dice el cartón."
     },
     "anselm": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": "Hoy me frenó a tiempo con lo del asiento de presentación pendiente. Y lo del lápiz de la tapa lo vio él antes que yo. Conviene tenerlo cerca."
+     "opinion": "Me pidió que no abra el libro sin él y tiene razón; con él al lado, lo que lea irá con doble firma."
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Anota fecha y hora y no le carga intención a un bordillo hasta haberlo medido. Con ella da gusto cotejar."
+     "opinion": "Pide las tres cosas concretas y por escrito, sin adornos; me gusta cotejar con ella."
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Fue el único que preguntó qué alcance tenía la hoja, si el pabellón entero o solo la galería. Esa pregunta mejoró mi respuesta."
+     "opinion": "Lo del informe de 1913 lo dejó como fecha para comparar y nada más, y desconfía de las casualidades de seis pétalos, que me parece sano."
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Cuenta lo que vio en los jardines sin adornos y dice cuándo habla como jardinera. Su resumen para el Libro es limpio."
+     "opinion": "Frena a tiempo y distingue lo que dice un libro de lo que pasó en el pabellón; es la única que hoy ha dicho que un «no consta» no cierra el asunto."
     },
     "elisenda": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Cuenta los cristales con paciencia y avisa de cuándo supone. Eso se agradece y se ve poco."
+     "opinion": "Cuenta los cristales con paciencia y avisa de cuándo supone; su resumen deja cada cosa en su sitio, y el ingreso de 1911 lo puso aparte, como debe ser."
     },
     "gabriel": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Lo de las teselas tibias lo dice sabiendo cómo suena. No digo que no, pero hace falta un termómetro, y me gustaría estar delante cuando se use."
+     "opinion": "Insiste en distinguir entre quien presenta y quien cobra, y eso es de buen lector de papeles aunque diga que solo entiende de cajas."
     },
     "anna": {
      "hecho": "Os conocisteis esta semana.",
@@ -1148,7 +1168,9 @@
     "hierbas",
     "betilo"
    ],
-   "saberes": [],
+   "saberes": [
+    "Clara Montsant dijo que las rosas silvestres tienen cinco pétalos y que la de seis es de compás, es decir, dibujada por alguien; me lo apunto, porque ahí hay un dato que no tenía así de claro."
+   ],
    "plan": "Esperar el tren con Tomàs y apuntar por escrito hora y equipaje de quien baje, para dárselo a Marta. Mañana, si puedo, me paso por el solar a ver la cinta. Y abro una ficha del bordillo y otra de la p",
    "sueno": "Estoy en el registro, pero los libros de inscripciones son anaqueles que no acaban y cada lomo lleva una ficha con el grado de certeza en blanco. Alguien ha dejado una carpeta atada con un cordel y el nudo no sé deshacerlo, aunque lo tengo delante. Dentro hay un candado de latón con un número de asiento que no leo. Desde una ventana que da a poniente se oye la torre de Santa María, y al fondo un animal que no consigo catalogar escucha sentado, con paciencia, como un funcionario. Anna dice desde el pasillo que son las dos y media. Le contesto que aún me falta la fuente.",
    "contar_sueno": null,
@@ -1163,10 +1185,12 @@
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Caminas en Estación. Piensas: Me voy a la estación a ver al forastero antes de que se me enfríe la tarde. Si pregunta por una calle que no está en los planos, quiero saber cuál es y, sobre todo, si alguna vez constó en el registro. Lo que me diga lo apunto como lo que es: lo que él cree que dice, con su nombre y su hora.",
     "(16:30) Anotas en Estación: La plaza 23 del aparcamiento tiene el número pintado a mano, y el forastero aún no ha llegado.",
-    "(16:30) Conversación con Tomàs Ferrer, Marta Soler en Estación. Te quedas con esto: Con Tomàs y Marta encontramos en el solar del Continental un bordillo de piedra tallada, medio tapado por el asfalto. Marta lo medirá mañana con luz y con cinta. La plaza 23 pintada a mano la dije yo, y de momento no sé si es nada."
+    "(16:30) Conversación con Tomàs Ferrer, Marta Soler en Estación. Te quedas con esto: Con Tomàs y Marta encontramos en el solar del Continental un bordillo de piedra tallada, medio tapado por el asfalto. Marta lo medirá mañana con luz y con cinta. La plaza 23 pintada a mano la dije yo, y de momento no sé si es nada.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Son casi las siete y el forastero no ha salido por la puerta del andén; la plaza 23 sigue con el número pintado a mano y nadie se ha acercado a ella. Me voy al Ateneo. La pregunta de hoy es si hay un asiento pendiente sobre el pabellón 6 en el Diario de presentación, y si lo hay, quién lo presentó. Lo miraré con Anselm delante antes de decir nada.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Mañana a las nueve, en el Registro, con Anselm, Adrià y Gabriel, y el Diario cerrado hasta que llegue Anselm. Le dejé a Marta dos líneas en una tarjeta y me apunté lo del 17 de abril de 1911 que trajo Elisenda, sin juntarlo todavía con nada."
    ],
-   "accion": "caminar",
-   "pensamiento": "Me voy a la estación a ver al forastero antes de que se me enfríe la tarde. Si pregunta por una calle que no está en los planos, quiero saber cuál es y, sobre todo, si alguna vez constó en el registro. Lo que me diga lo apunto como lo que es: lo que él cree que dice, con su nombre y su hora.",
+   "accion": "tertulia",
+   "pensamiento": "Son casi las siete y el forastero no ha salido por la puerta del andén; la plaza 23 sigue con el número pintado a mano y nadie se ha acercado a ella. Me voy al Ateneo. La pregunta de hoy es si hay un asiento pendiente sobre el pabellón 6 en el Diario de presentación, y si lo hay, quién lo presentó. Lo miraré con Anselm delante antes de decir nada.",
    "consulta": null
   },
   "adria": {
@@ -1215,11 +1239,11 @@
    "relaciones": {
     "elisenda": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
-     "opinion": "Sigue siendo la misma de clase: prefiere un hueco sin rellenar a una palabra inventada, y me cae mejor por eso; además, me ha invitado a un café."
+     "opinion": "Trae el dato de 1911 y lo marca enseguida como suposición suya; sigue siendo la profesora de siempre."
     },
     "clara": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
-     "opinion": "Fue al pabellón a mirar una planta y por eso me fío más de lo que cuenta. Me dijo lo de la condena sin dramatizar y me dejó pensando."
+     "opinion": "Es la que más frena y la que más me ha hecho pensar hoy: no deja que nos quedemos tranquilos con cualquier respuesta."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -1227,7 +1251,7 @@
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pide fecha y firma antes que nada y no se queja del sueño. Con lo del médico E. R. no va a soltar el hueso."
+     "opinion": "No suelta el hueso: fecha, nombre y que lo apunten literal."
     },
     "anselm": {
      "hecho": "Os conocisteis esta semana.",
@@ -1239,11 +1263,15 @@
     },
     "jordi": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Va al grano y separa lo que ha visto de lo que supone. Mañana a las nueve nos toca el Diario y me quedo más tranquilo yendo con él."
+     "opinion": "Dice «no consta» sin que le moleste, y eso hace que me fíe de él cuando diga que sí consta."
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Un hombre mayor muy majo, de los que te mandan a la cama y se preocupan de que la comida no se les enfríe; tengo que fijarme mejor en él la próxima vez."
+    },
+    "gabriel": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "No lo conocía. Se monta películas y lo dice él mismo, pero fue el único que pensó en distinguir entre quien presenta y quien firma."
     }
    },
    "cuaderno": [
@@ -1308,11 +1336,13 @@
     "(16:30) Se comenta en la ciudad: Llega un forastero.",
     "(16:30) Consultas el archivo en Ateneo. Piensas: Si Remei me deja ver la hoja original del AS-7-05 con guantes, sabré si el informe dice lo que yo creo que dice. Antes de subir a dormir, que a las diez entro de guardia, me paso por el Ateneo.",
     "(16:30) Lees en el archivo AS-7-05. Te quedas con esta pregunta: ¿Qué palabra escribía, y por qué el director, que sería hombre de estudios, no reconocía las letras?",
-    "(16:30) Conversación con Elisenda Vidal, Anselm Roca en Ateneo. Te quedas con esto: Me quedé de testigo mientras Elisenda leía con lupa el pie de imprenta de la hoja del programa de 1911 y Anselm apuntaba: «Imp.», un hueco de ocho o nueve letras, «Suer» con la r dudosa y «19». Ninguno se inventó nada, y yo, que habría rellenado el hueco con algo bonito, me callé. Me ha invitado a un café en el Rincón."
+    "(16:30) Conversación con Elisenda Vidal, Anselm Roca en Ateneo. Te quedas con esto: Me quedé de testigo mientras Elisenda leía con lupa el pie de imprenta de la hoja del programa de 1911 y Anselm apuntaba: «Imp.», un hueco de ocho o nueve letras, «Suer» con la r dudosa y «19». Ninguno se inventó nada, y yo, que habría rellenado el hueco con algo bonito, me callé. Me ha invitado a un café en el Rincón.",
+    "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo energía para una hora de tertulia y poco más. Si alguien sabe si el Diario tiene algún asiento sobre el pabellón 6, mejor preguntarlo aquí que mañana a las nueve con Jordi. Luego a casa a dormir, que entro de guardia a las diez.",
+    "(19:00) Tertulia en el Ateneo sobre «¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?». Te llevas esto: Mañana a las nueve, en el Registro, con Jordi y Anselm. Me da miedo que haya un asiento y más miedo que no lo haya. Hoy me he ido callando lo de la rosa de seis pétalos, y eso que me hacía ilusión."
    ],
-   "accion": "archivo",
-   "pensamiento": "Si Remei me deja ver la hoja original del AS-7-05 con guantes, sabré si el informe dice lo que yo creo que dice. Antes de subir a dormir, que a las diez entro de guardia, me paso por el Ateneo.",
-   "consulta": "AS-7-05"
+   "accion": "tertulia",
+   "pensamiento": "Tengo energía para una hora de tertulia y poco más. Si alguien sabe si el Diario tiene algún asiento sobre el pabellón 6, mejor preguntarlo aquí que mañana a las nueve con Jordi. Luego a casa a dormir, que entro de guardia a las diez.",
+   "consulta": null
   }
  },
  "secundarios_activos": [
@@ -1341,7 +1371,7 @@
    "carga": 1.7
   },
   "ateneo": {
-   "carga": 28
+   "carga": 36
   },
   "cafe": {
    "carga": 31.6
@@ -1450,6 +1480,18 @@
   {
    "dia": 2,
    "texto": "Quién cerró el pabellón. No lo sabe nadie."
+  },
+  {
+   "dia": 3,
+   "texto": "Si hay que poner la fecha que salga junto al 17 de abril de 1911. Gabriel y yo queremos compararlas; Clara y Tomàs prefieren leerla antes sin empujarla hacia 1911."
+  },
+  {
+   "dia": 3,
+   "texto": "La rosa de seis pétalos: Gabriel y Tomàs la vieron y se callan; Adrià y Clara la tienen por dibujo de compás. Queda sin decidir."
+  },
+  {
+   "dia": 3,
+   "texto": "Clara advierte que «no consta en el Diario» no significa que nadie moviera el pabellón. Jordi lo aceptó, pero queda sin saber en qué otro papel mirar."
   }
  ],
  "libro": [
@@ -1518,10 +1560,42 @@
     "Si la carga sin fecha es posterior a la otra. Jordi dice que su sitio en el libro no lo prueba, y Marta lo apunta solo como dato.",
     "Quién cerró el pabellón. No lo sabe nadie."
    ]
+  },
+  {
+   "dia": 3,
+   "cuestion": "¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?",
+   "objetor": "clara",
+   "escribano": "elisenda",
+   "asistentes": [
+    "adria",
+    "anselm",
+    "clara",
+    "elisenda",
+    "gabriel",
+    "jordi",
+    "marta",
+    "tomas"
+   ],
+   "nota": "Se preguntó si el Diario de presentación guarda algún asiento pendiente sobre el pabellón 6, con su fecha y quién lo presentó. Nadie lo ha visto. Jordi no responde de memoria: mañana a las nueve, en el Registro, con Anselm al lado y el libro cerrado hasta que llegue. Irán también Adrià y Gabriel. Si no hay asiento, se escribirá «no consta», literal. Se pidió distinguir entre quien presenta y quien firma. Jordi dejó a Marta dos líneas en una tarjeta. Yo aporté el ingreso del 17 de abril de 1911 en el registro del Sanatorio, «E. R.», con J. Valls, como cosa aparte. Tomàs llevará a Anselm la tarjeta de la rosa de seis pétalos. Fermín tardó con los dulces.",
+   "valoraciones": {
+    "adria": "acepta: el resumen de Elisenda recoge lo que se dijo, incluido que no hay nada visto todavía y que «no consta» se escribirá literal. Solo añadiría que Clara pidió separar «no consta en el Diario» de «no se movió», que es importante y no sale.",
+    "anselm": "acepta: el resumen de Elisenda recoge lo que se dijo y deja cada cosa en su sitio. Distingue la pregunta del resultado, mantiene el «no consta» literal y pone el ingreso de 1911 como cosa aparte. Solo añadiría que Clara pidió separar «no consta en el",
+    "clara": "matiza: el resumen recoge bien lo hablado, pero le falta lo que yo pedí: que «no consta en el Diario» no es lo mismo que «nadie lo movió», y que no esperemos del libro quién cerró el pabellón. Y el 17 de abril de 1911 está puesto como cosa aparte, qu",
+    "elisenda": "acepta: recoge bien lo que se dijo, que nadie ha visto el asiento, que mañana se mira con Anselm y el libro cerrado hasta que llegue, y que «no consta» se escribirá literal. Mi aportación del 17 de abril queda como cosa aparte, que es como la di. Lo ",
+    "gabriel": "matiza: el resumen es fiel y Elisenda lo ha dejado limpio, pero le falta lo de Clara, que «no consta en el Diario» y «no se movió» son dos fichas distintas. Tampoco dice que la rosa de seis pétalos la vi yo en la carpeta, aunque sea casualidad.",
+    "jordi": "acepta: el resumen de Elisenda recoge lo que importa (la pregunta, que no respondo de memoria, la cita de mañana a las nueve con Anselm y el libro cerrado, el «no consta» literal, la distinción entre quien presenta y quien firma). Solo añadiría la di",
+    "marta": "matiza: el resumen recoge bien lo esencial (pregunta, quién va, «no consta» literal, presenta distinto de firma, la tarjeta de Jordi). Le falta lo que dijo Clara, que «no consta en el Diario» no equivale a «no se movió», y que el 17 de abril de 1911 ",
+    "tomas": "acepta: recoge lo que se dijo, que nadie ha visto el asiento y que mañana se mira con el libro delante. Está bien que ponga aparte lo de Elisenda y lo de «no consta». Solo le añadiría que Clara advirtió que «no consta en el Diario» no es lo mismo que"
+   },
+   "desacuerdos": [
+    "Si hay que poner la fecha que salga junto al 17 de abril de 1911. Gabriel y yo queremos compararlas; Clara y Tomàs prefieren leerla antes sin empujarla hacia 1911.",
+    "La rosa de seis pétalos: Gabriel y Tomàs la vieron y se callan; Adrià y Clara la tienen por dibujo de compás. Queda sin decidir.",
+    "Clara advierte que «no consta en el Diario» no significa que nadie moviera el pabellón. Jordi lo aceptó, pero queda sin saber en qué otro papel mirar."
+   ]
   }
  ],
- "cuestion": "¿Hay en el Diario de presentación algún asiento pendiente sobre el pabellón 6? Si lo hay, ¿qué fecha lleva y quién lo presentó?",
- "rotacion": 2,
+ "cuestion": "¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».",
+ "rotacion": 3,
  "noticias": {
   "1": [
    {
@@ -1591,12 +1665,12 @@
   ]
  },
  "tiempo": {
-  "temp": 14,
-  "sensacion": 13,
+  "temp": 12,
+  "sensacion": 11,
   "descripcion": "nubes y claros",
   "categoria": "nubes",
-  "viento": 5,
-  "real": true
+  "viento": 8,
+  "real": false
  },
  "flags": {},
  "pares": {
@@ -1624,7 +1698,7 @@
   "adria|anselm|elisenda": "D3-tarde"
  },
  "ultimo_susurro": null,
- "contador_eventos": 535,
+ "contador_eventos": 552,
  "iniciativas": [],
  "locales": {},
  "visiones": [
