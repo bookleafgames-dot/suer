@@ -17,19 +17,20 @@
   "D2-tarde",
   "D2-crepusculo",
   "D2-noche",
-  "D2-sueno"
+  "D2-sueno",
+  "D3-alba"
  ],
  "saltados": [],
  "coste": {
-  "usd": 6.5973,
-  "llamadas": 576,
+  "usd": 7.0055,
+  "llamadas": 632,
   "por_tipo": {
-   "noticias": 0.0045,
-   "decision": 0.1897,
-   "obra": 0.1471,
-   "contemplacion": 0.3439,
-   "conversacion": 2.6106,
-   "vision": 0.0863,
+   "noticias": 0.0071,
+   "decision": 0.2044,
+   "obra": 0.1665,
+   "contemplacion": 0.3645,
+   "conversacion": 2.9346,
+   "vision": 0.1129,
    "anomalia": 0.0554,
    "tertulia": 1.3087,
    "noche": 0.9207,
@@ -38,21 +39,21 @@
    "archivo": 0.7571
   },
   "tokens": {
-   "entrada": 1606074,
-   "salida": 332075,
-   "cache_leida": 2209641,
-   "cache_escrita": 1395413
+   "entrada": 1749222,
+   "salida": 355177,
+   "cache_leida": 2471850,
+   "cache_escrita": 1469790
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "casa_elisenda",
+   "lugar": "cafe",
    "estado": {
-    "energia": 5,
+    "energia": 4,
     "animo": 7,
-    "inquietud": 9,
-    "apertura": 9,
-    "soledad": 1
+    "inquietud": 10,
+    "apertura": 10,
+    "soledad": 0
    },
    "diario": [
     {
@@ -105,7 +106,7 @@
     },
     "adria": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
-     "opinion": "Me ha contado lo de la ventana porque se lo pregunté sin prisa. Está cansado, y lo de la condena le pesa más de lo que deja ver. Mañana me enseña el banco."
+     "opinion": "Un muchacho cansado que desconfía de sus propios ojos y aun así me trajo al banco sin pedirme nada; hace bien en dudar, y lo del pabellón 6 le pesa."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -179,14 +180,18 @@
     "ciudad"
    ],
    "saberes": [],
-   "plan": "Contar cristales con Adrià en el Sanatorio y ver el banco del ciprés, y dejar para la tarde lo de E. R. y el pliego arrancado.",
+   "plan": "Esta tarde, o mañana, volver al banco del ciprés con las gafas buenas y mirarlo yo sola, a otra hora. Hablar con Adrià ya descansado y dejar que me cuente lo del pabellón 6 a su ritmo.",
    "sueno": "Estoy en la farmacia de Ramon, pero los estantes son de tierra y de raíces. Él cuenta cristales con un cuentagotas y no me mira. Detrás del mostrador hay un pozo con peces de mosaico. Bajo con el cubo y el agua sube oscura, más oscura que el barro. Arriba, en la galería de un edificio largo, se enciende una ventana. Yo sé que son las tres y que no debo contar los cristales hasta el final. Alguien tira habas negras por encima del hombro sin volverse. Un ciprés me roza la manga y huele a la caja del archivo.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Adrià sale del turno de noche a esta hora, si no se ha quedado dormido en la sala de enfermería. Quiero que me enseñe el banco del ciprés antes de contar cristales, porque si cuento primero no sé si cuento lo que hay o lo que espero.",
+    "(07:00) Conversación con Adrià Bernat en Café del Rincón. Te quedas con esto: Adrià me enseñó el banco de piedra bajo el ciprés, con la esquina comida, y dijo que antes de ayer no estaba tan comida, aunque añadió que lleva días viendo cosas que a lo mejor no están. Yo no quise decidir nada: toqué la piedra, lo apunté y lo mandé a dormir.",
+    "(07:00) En Café del Rincón has vivido algo que nadie más ha visto: Elisenda se ha sentado a la mesa del fondo con el café sin tocar. Pep, al otro lado de la barra, está colocando las tazas y no mira. Ella apoya la mano en el mármol para levantarse y nota que la grieta, la que dibuja las Rondas, está húmeda. Fría y húmeda, como una piedra de pozo. Retira los dedos y los tiene mojados.\n\nEntonces el ruido de las tazas se aleja. Oye gotear, muy abajo, con ese eco que espesa en vez de aclarar. Por la grieta sube un olor a tierra removida y a ciprés, y en el trazo má Te queda esto: Los dedos mojados, y que dentro de la grieta alguien le dio la vuelta a un pez. Decides tú si lo cuentas, a quién y cómo."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Adrià sale del turno de noche a esta hora, si no se ha quedado dormido en la sala de enfermería. Quiero que me enseñe el banco del ciprés antes de contar cristales, porque si cuento primero no sé si cuento lo que hay o lo que espero.",
    "consulta": null
   },
   "tomas": {
@@ -299,13 +304,16 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Son las siete y he dormido mal. Saco la hoja del trapo y la miro con la lupa antes de tocarla, que no quiero estropearla. Si el banco está ahí, lo dibujo de memoria y lo comparo con lo que vea a las ocho. Del pulgar mejor no pensar, que me pongo de mal humor.",
+    "(07:00) Trabajas en tu obra: «Cuaderno del taller, 7 h»."
+   ],
+   "accion": "obra",
+   "pensamiento": "Son las siete y he dormido mal. Saco la hoja del trapo y la miro con la lupa antes de tocarla, que no quiero estropearla. Si el banco está ahí, lo dibujo de memoria y lo comparo con lo que vea a las ocho. Del pulgar mejor no pensar, que me pongo de mal humor.",
    "consulta": null
   },
   "marta": {
-   "lugar": "casa_marta",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -363,7 +371,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Me cuida y se ha comprometido a preguntarle al Quimet sin meterle ideas, pero como fuente sigue sin valer: todo lo que cuenta hay que apuntarlo como oídas."
+     "opinion": "Majo y me cuida, y se apunta lo que le pido en una servilleta, pero como testigo no vale: se enrolla y jura sin fecha ni cara."
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
@@ -436,18 +444,21 @@
     "betilo"
    ],
    "saberes": [],
-   "plan": "Dormir lo que pueda, pasar a Jordi lo que salga del Diario a las nueve para cruzarlo con mis carreras, pedirle a Remei la lista de socios y el AS-7-05, y medir el sótano sobre el mapa solo cuando haya descansado.",
+   "plan": "Dormir unas horas. Luego, antes del turno, repasar la libreta y ver si el Quimet suelta algo en el pincho de mediodía. Esta noche, si hay carrera por la estación, mirar la hora del tren y anotarla yo.",
    "sueno": "Estoy en el taxi, en la parada, y sube alguien sin maleta y me da una dirección que es un número de plano, no de calle. Arranco. La calle de la Estación baja y baja y se acaba en una escalera que no está en ninguna planta. El taxímetro corre con nombres en vez de euros: Valls, Rius, E. R. Quiero medir la cota con la cinta del mercado y la cinta no tiene números. Desde abajo, una voz repite lo último que digo, y cuando digo «sótano», ella dice «sótano», y entonces ya no sé quién lo ha dicho primero. Me despierto antes de cobrar.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Cuatro horas de sueño y encima el taxímetro con nombres en vez de euros. Bajo al Rincón, que Pep está ahí a estas horas, y le pregunto por el Quimet otra vez, solo lo que ya me dijo: hora, color de la furgoneta, si fue antes o después de las cinco. Lo apunto como oídas y a dormir hasta la una, que si no mañana no cuento ni un taxi bien.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he sacado a Pep una furgoneta blanca o gris, antes de las cinco, y un tren de las 3:14 que dice haber oído en la barra a un cliente de madrugada sin nombre, lunes o martes. Es todo de oídas sobre oídas y lo he apuntado así, con la fuente sin nombre marcada."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Cuatro horas de sueño y encima el taxímetro con nombres en vez de euros. Bajo al Rincón, que Pep está ahí a estas horas, y le pregunto por el Quimet otra vez, solo lo que ya me dijo: hora, color de la furgoneta, si fue antes o después de las cinco. Lo apunto como oídas y a dormir hasta la una, que si no mañana no cuento ni un taxi bien.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "casa_gabriel",
+   "lugar": "cafe",
    "estado": {
     "energia": 5,
     "animo": 7,
@@ -517,6 +528,10 @@
     "elisenda": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Habló poco en la tertulia, pero lo poco que dijo pesaba; me gustaría tomarme un café con ella sin tanta gente."
+    },
+    "pep": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Pep es buena gente y escucha de verdad. Me quita hierro sin reírse de mí, y le debo el cortado y la tostada."
     }
    },
    "cuaderno": [
@@ -548,18 +563,21 @@
    "saberes": [
     "Marta me contó que en el registro de ingresos del Sanatorio (AS-7-03) hay un «E. R…», médico de la ciudad, ingresado el 17 de abril de 1911 con voces y acompañado de un J. Valls, un día después de acabar el congreso."
    ],
-   "plan": "Ir a las nueve al Ateneo a ver el Diario con Jordi y, en cuanto pueda, contarle a Remei lo del pliego de 1911.",
+   "plan": "Preguntarle a Mariano en el horno a qué hora andaban con las cajas. Luego al Ateneo, que Jordi llegará antes que yo. Esta noche, si vuelve el ruido, me asomo a la calle Mayor, y le dejo el suelto a Pe",
    "sueno": "Estoy en la librería, pero el suelo es de teselas y las baldosas se mueven como una rueda de casino. Las estanterías están vacías y los libros están en la calle, en fila, esperando algo. Carme pasa con una carpeta y me dice que no la abra con las manos sucias. Dentro hay un pliego que empieza a hablar y se corta en mitad de una frase. Yo la termino, pero no oigo lo que digo. En el muro del fondo se abre una mano de piedra, como un buzón. Dentro suena un tren que no llega nunca, y alguien dice mi nombre dos veces, una a cada lado de la pared.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: No he dormido bien y son las siete. Antes de las nueve tengo que estar en el Ateneo con Jordi, así que me tomo un café aquí y le pregunto a Pep si alguien ha pasado por la calle Mayor esta noche con obras o algo raro. Luego ya veré lo del pliego con Remei.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le conté a Pep lo del ruido de arrastre y los dos golpes secos bajo mi altillo. Él no vio nada, y Mariano el de la panadería habló de unas cajas, pero por la tarde, así que a mi ruido de madrugada no le encaja. Me fui sin pagar, y le debo el suelto."
+   ],
+   "accion": "buscar",
+   "pensamiento": "No he dormido bien y son las siete. Antes de las nueve tengo que estar en el Ateneo con Jordi, así que me tomo un café aquí y le pregunto a Pep si alguien ha pasado por la calle Mayor esta noche con obras o algo raro. Luego ya veré lo del pliego con Remei.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "casa_anselm",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 6,
@@ -706,13 +724,15 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: El archivo está cerrado y Jordi no llega hasta más tarde, así que la t de la tapa tendrá que esperar. He dormido mal otra vez. Bajo al Rincón a tomar algo caliente y a preguntarle a Pep si ha visto entrar a alguien en el Ateneo estos días, aunque no sé si se acuerda de algo que no le haya llamado la atención."
+   ],
+   "accion": "buscar",
+   "pensamiento": "El archivo está cerrado y Jordi no llega hasta más tarde, así que la t de la tapa tendrá que esperar. He dormido mal otra vez. Bajo al Rincón a tomar algo caliente y a preguntarle a Pep si ha visto entrar a alguien en el Ateneo estos días, aunque no sé si se acuerda de algo que no le haya llamado la atención.",
    "consulta": null
   },
   "clara": {
-   "lugar": "casa_clara",
+   "lugar": "mercado",
    "estado": {
     "energia": 5,
     "animo": 7,
@@ -817,13 +837,17 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) No puede ir a Sanatorio: Sanatorio está cerrado a esa hora.",
+    "(07:00) Te quedas mirando en Plaza del Mercado. Piensas: Quiero ver el banco del ciprés con la luz de la mañana antes de contarle nada a nadie. Si Tomàs mira despacio, mejor; lo del número en el arco ya lo sabré cuando lo tenga delante.",
+    "(07:00) Anotas en Plaza del Mercado: La plaza a las siete está de paso y no me dice nada; el que me tira es el banco del ciprés."
+   ],
+   "accion": "contemplar",
+   "pensamiento": "Quiero ver el banco del ciprés con la luz de la mañana antes de contarle nada a nadie. Si Tomàs mira despacio, mejor; lo del número en el arco ya lo sabré cuando lo tenga delante.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "casa_jordi",
+   "lugar": "cafe",
    "estado": {
     "energia": 5,
     "animo": 7,
@@ -946,16 +970,18 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Pep ya tendrá el café puesto a estas horas, y si hay coca de ayer, mejor. Antes de ir al registro quiero oír si alguien de la calle Mayor sabe algo del pabellón 6, aunque sea de oídas, para anotarlo con su grado de certeza. A las nueve miro el Diario con la hoja delante y no pienso adelantar nada."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Pep ya tendrá el café puesto a estas horas, y si hay coca de ayer, mejor. Antes de ir al registro quiero oír si alguien de la calle Mayor sabe algo del pabellón 6, aunque sea de oídas, para anotarlo con su grado de certeza. A las nueve miro el Diario con la hoja delante y no pienso adelantar nada.",
    "consulta": null
   },
   "adria": {
-   "lugar": "casa_adria",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
-    "animo": 7,
+    "animo": 8,
     "inquietud": 9,
     "apertura": 10,
     "soledad": 0
@@ -997,7 +1023,7 @@
    "relaciones": {
     "elisenda": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
-     "opinion": "Sigue siendo la profesora a la que se lo cuentas todo sin que te empuje. Me hace ilusión que mañana cuente cristales conmigo y vea el banco del ciprés."
+     "opinion": "Sigue siendo la profesora a la que se lo puedo contar todo sin que me empuje; ha mirado el banco con calma y no se ha reído de lo que le dije."
     },
     "clara": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
@@ -1059,14 +1085,17 @@
    "saberes": [
     "Elisenda me ha contado que, según los papeles del Ateneo, el pabellón 6 se reservaba para los enfermos que oyen, y que en la sección de los planos sale un sótano que no aparece en las plantas."
    ],
-   "plan": "A las nueve ir con Jordi a mirar el Diario del Registro, y por la tarde enseñarle el banco del ciprés a Elisenda y contar cristales con ella.",
+   "plan": "Dormir un rato, quedar a las nueve con Jordi y por la tarde hablar con Elisenda de lo que ha leído. Mañana, lo del banco y los cristales.",
    "sueno": "Estoy en la galería de arriba y la ventana está encendida desde dentro. Elisenda cuenta cristales en voz baja, uno, dos, y siempre le sobra uno que no encuentra. Yo sé que hay un sótano, pero no veo la escalera. El pasillo suena como si alguien acabara de pasar, y huele a romero. Pep sube con una bandeja de tostadas y dice que su madre se acuerda de todo, pero que solo habla con viento de poniente. Abajo, debajo del suelo, algo golpea despacio, como una campana tapada con una manta. Quiero mirar por la ventana y me despierto antes de que se vea qué hay detrás.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Salgo de guardia y no soy persona hasta el segundo café. Bajo al Rincón antes de subir a dormir, que si no a las nueve con Jordi voy hecho polvo. Pep me pone la tostada y no me pregunta, y eso ahora mismo es lo que me hace falta.",
+    "(07:00) Conversación con Elisenda Vidal en Café del Rincón. Te quedas con esto: Le he enseñado a Elisenda el banco del ciprés, con la esquina comida, y le he dicho que me parecía más comida que antes de ayer, aunque igual es el cansancio. Ella no ha dicho ni que sí ni que no, y eso me ha tranquilizado. Hemos quedado en hablar esta tarde, y yo me voy a dormir."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Salgo de guardia y no soy persona hasta el segundo café. Bajo al Rincón antes de subir a dormir, que si no a las nueve con Jordi voy hecho polvo. Pep me pone la tostada y no me pregunta, y eso ahora mismo es lo que me hace falta.",
    "consulta": null
   }
  },
@@ -1086,7 +1115,7 @@
  ],
  "lugares": {
   "mercado": {
-   "carga": 8.75
+   "carga": 11.75
   },
   "campanario": {
    "carga": 4.2
@@ -1095,10 +1124,10 @@
    "carga": 0.7
   },
   "ateneo": {
-   "carga": 38.92
+   "carga": 39.92
   },
   "cafe": {
-   "carga": 12.6
+   "carga": 23.6
   },
   "juderia": {
    "carga": 5.53
@@ -1137,7 +1166,7 @@
    "carga": 0.0
   },
   "casa_tomas": {
-   "carga": 4.27
+   "carga": 5.27
   },
   "casa_marta": {
    "carga": 1.89
@@ -1320,21 +1349,43 @@
     "titulo": "Un candado de 1998 reabre el debate sobre el Sanatorio",
     "texto": "Marta Soler llevó a la tertulia del Ateneo un candado nuevo y una hoja de 1998 que recoge las camas de uno de los pabellones del Sanatorio, sin que aparezca el nombre de quien firmó su derribo. Jordi Mas, registrador de la propiedad, se ha comprometido a identificar hoy al titular a partir de ese documento. La llave del candado no ha aparecido."
    }
+  ],
+  "3": [
+   {
+    "seccion": "Ciudad",
+    "titulo": "Obras y cortes en la calle Mayor esta semana",
+    "texto": "El Ayuntamiento ha comunicado que desde esta mañana queda cortado al tráfico el tramo de la calle Mayor entre la plaza del Mercado y la calle del Pozo, por trabajos de renovación de la acera. Las obras se prolongarán hasta el viernes en horario de ocho a dos. Los autobuses de la línea 2 tendrán desvío por la Ronda Norte. Para hoy, el tiempo previsto es de nubes y claros, con 12 grados y viento flojo del noroeste, así que se recomienda llevar abrigo a quien vaya a pie por la zona."
+   },
+   {
+    "seccion": "Sociedad",
+    "titulo": "El Registro aclara la situación del pabellón 6 del antiguo Sanatorio",
+    "texto": "El registrador Jordi Mas ha consultado el libro de inscripciones del pabellón 6 del antiguo Sanatorio de San Rafael, cerrado desde 2003. Según la hoja registral, el edificio entero tiene un titular y consta una carga inscrita, con fecha, notario y asiento. Hay además una anotación sin inscribir, sin fecha ni firma, que el registro no puede atribuir a nadie. El concejal de Urbanismo, Xavier Prats, no ha querido hacer declaraciones sobre el asunto."
+   },
+   {
+    "seccion": "Cultura",
+    "titulo": "Las actas de 1911, otra vez sobre la mesa",
+    "texto": "La archivera del Ateneo, Remei Gual, recuerda que las actas del Primer Congreso Regional de Ateneos, celebrado en el Ateneo de Suer los días 14, 15 y 16 de abril de 1911, nunca llegaron a publicarse. Gual explica que el libro conservado en el archivo está completo en lo esencial, aunque hay al menos un pliego que no se puede localizar. El Ateneo no ha fijado fecha para una consulta pública del fondo, pero los socios que lo pidan podrán revisar el volumen en la sala de lectura."
+   },
+   {
+    "seccion": "Rumores",
+    "titulo": "Un forastero pregunta por una calle que no existe en los planos",
+    "texto": "Un hombre llegado en el tren de la tarde preguntó ayer en la Estación del Norte por una calle de la Judería que, según el personal de la estación, no figura en ningún plano municipal. Dijo llamarse Isaac Abenafia y venir de Burdeos. Algunos taxistas que esperaban en la parada aseguran haberle oído pronunciar el nombre de la calle con seguridad. Desde el Ayuntamiento no han confirmado si existe un registro antiguo de ese nombre."
+   }
   ]
  },
  "tiempo": {
-  "temp": 9,
-  "sensacion": 7,
-  "descripcion": "cubierto",
+  "temp": 12,
+  "sensacion": 11,
+  "descripcion": "nubes y claros",
   "categoria": "nubes",
   "viento": 8,
-  "real": true
+  "real": false
  },
  "flags": {},
  "pares": {
   "adria": "D1-alba",
   "anselm": "D1-tarde",
-  "marta": "D2-alba",
+  "marta": "D3-alba",
   "clara|marta": "D1-manana",
   "elisenda": "D1-manana",
   "clara|tomas": "D2-noche",
@@ -1344,11 +1395,12 @@
   "anselm|marta": "D2-manana",
   "adria|elisenda|marta": "D2-mediodia",
   "anselm|gabriel": "D2-mediodia",
-  "adria|elisenda": "D2-comida",
-  "gabriel|marta": "D2-noche"
+  "adria|elisenda": "D3-alba",
+  "gabriel|marta": "D2-noche",
+  "gabriel": "D3-alba"
  },
  "ultimo_susurro": null,
- "contador_eventos": 397,
+ "contador_eventos": 424,
  "iniciativas": [],
  "locales": {},
  "visiones": [
@@ -1375,6 +1427,12 @@
    "bloque": "manana",
    "quien": "clara",
    "titulo": "Tierra tibia bajo la escarcha"
+  },
+  {
+   "dia": 3,
+   "bloque": "alba",
+   "quien": "elisenda",
+   "titulo": "La grieta del mármol"
   }
  ],
  "anomalia_dia": 2,
