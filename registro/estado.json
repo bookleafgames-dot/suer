@@ -31,18 +31,19 @@
   "D4-mediodia",
   "D4-comida",
   "D4-tarde",
-  "D4-crepusculo"
+  "D4-crepusculo",
+  "D4-noche"
  ],
  "saltados": [],
  "coste": {
-  "usd": 14.1857,
-  "llamadas": 1213,
+  "usd": 14.5481,
+  "llamadas": 1248,
   "por_tipo": {
    "noticias": 0.0095,
-   "decision": 0.3942,
-   "obra": 0.2476,
+   "decision": 0.4114,
+   "obra": 0.2911,
    "contemplacion": 0.5016,
-   "conversacion": 6.4609,
+   "conversacion": 6.7623,
    "vision": 0.1567,
    "anomalia": 0.0926,
    "tertulia": 2.8719,
@@ -52,15 +53,15 @@
    "archivo": 1.7921
   },
   "tokens": {
-   "entrada": 3888160,
-   "salida": 671072,
-   "cache_leida": 4815181,
-   "cache_escrita": 2719878
+   "entrada": 4041663,
+   "salida": 685564,
+   "cache_leida": 4950110,
+   "cache_escrita": 2809434
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "ateneo",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 10,
@@ -157,6 +158,10 @@
     "pep": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Un hombre sensato y amable, que no se ríe de mis cosas y me da la tostada con aceite sin hacer preguntas de más."
+    },
+    "isaac": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Es amable y no promete más de lo que sabe, y eso me da confianza para enseñarle el folio."
     }
    },
    "cuaderno": [
@@ -260,7 +265,7 @@
    "saberes": [
     "Clara dijo que las rosas silvestres tienen cinco pétalos, así que una de seis no la da el campo y será dibujo de alguien con compás. No lo había pensado."
    ],
-   "plan": "Mirar el folio 30 junto a la ventana mientras quede luz, decirle a Marta lo que vea aunque sea poco, y preguntarle a Remei por el hilo gris antes de que cierren.",
+   "plan": "Ir mañana a las nueve al Ateneo a ver el folio con Remei. Si hay letras, copiarlas bien y llamar a Isaac a media mañana. Si no hay nada, llamarle igual y decírselo.",
    "sueno": "Estoy en el Rincón y la grieta del mármol es una acequia con agua clara. Pep me sirve el café y no levanta la vista. Por la acequia baja un pez de piedra, boca arriba, y alguien detrás lo gira con dos dedos. Salgo a la calle y es un bosque. Hay un pozo entre los troncos y en el brocal una rosa con seis pétalos dibujada con compás. Quiero tocarla y no me atrevo, porque tengo las manos mojadas. Ramon está al otro lado del pozo con la bata blanca y dice, muy práctico, que primero tengo que apuntar la signatura. Yo la busco por los bolsillos y no la encuentro.",
    "contar_sueno": null,
    "susurro": null,
@@ -280,14 +285,16 @@
     "(16:30) Lees en el archivo AS-7-05. Te quedas con esta pregunta: ¿Quién sacó la hoja del expediente, y cuándo, si el director dice que la adjuntaba?",
     "(16:30) Conversación con Marta Soler en Ateneo. Te quedas con esto: Le he dicho a Marta que el hilo gris es del folio 29 y que Remei me pidió no atribuírselo a nadie, y ella ha prometido apuntarlo como «hilo distinto, sin autor». Me he quedado junto a la ventana esperando a ver el folio 30 con la poca luz que queda, con las piernas pesadas de no haber dormido.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: No he visto el folio 30 y la luz ya no da para más, así que me quedo en el café del Ateneo. Del Diario no sé nada más que lo que pone en el AS-7-05, y en la tertulia lo diré así, sin completarlo.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Salí con poco en las manos, pero con lo que hay que hacer mañana a las nueve ya bien dicho. Me quedo con que acabamos pidiendo copiar los encabezados y no ponerle nombre a nada antes de verlo."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Salí con poco en las manos, pero con lo que hay que hacer mañana a las nueve ya bien dicho. Me quedo con que acabamos pidiendo copiar los encabezados y no ponerle nombre a nada antes de verlo.",
+    "(21:30) Buscas a alguien en Café del Rincón. Piensas: No he visto el folio 30 y ya es de noche. Voy al Rincón a ver si está Isaac; si la palabra que escribe el enfermo no es latín ni griego, él puede reconocer alguna letra de otra lengua. No le diré todavía lo que pone el expediente, solo le pediré que mire una cosa.",
+    "(21:30) Conversación con Isaac Abenafia en Café del Rincón. Te quedas con esto: Le he pedido a Isaac que mire unas letras raras de un folio del Ateneo que ni yo he visto todavía. Ha dicho que sí, aunque avisa de que su hebreo es de rezo y de papeles de familia. Quedamos en que le llamo mañana a media mañana, haya letras o no."
    ],
-   "accion": "tertulia",
-   "pensamiento": "No he visto el folio 30 y la luz ya no da para más, así que me quedo en el café del Ateneo. Del Diario no sé nada más que lo que pone en el AS-7-05, y en la tertulia lo diré así, sin completarlo.",
+   "accion": "buscar",
+   "pensamiento": "No he visto el folio 30 y ya es de noche. Voy al Rincón a ver si está Isaac; si la palabra que escribe el enfermo no es latín ni griego, él puede reconocer alguna letra de otra lengua. No le diré todavía lo que pone el expediente, solo le pediré que mire una cosa.",
    "consulta": null
   },
   "tomas": {
-   "lugar": "ateneo",
+   "lugar": "casa_tomas",
    "estado": {
     "energia": 5,
     "animo": 10,
@@ -449,17 +456,19 @@
     "(16:30) Consultas el archivo en Ateneo. Piensas: Mira, la carta de Rius la tengo leída, pero no me cuadra la fecha ni a quién iba. Voy al Ateneo, que Remei me la saque otra vez y miro el sello y la firma con calma, antes de abrir la boca en la tertulia. Si no lo encuentro, pues no lo encuentro, y lo pongo como «no consta».",
     "(16:30) Lees en el archivo AS-2-03. Te quedas con esta pregunta: ¿Qué contestó el presidente a Rius, y quién bajó al sótano aquella noche?",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Ya estoy aquí, con el frío en las manos y la carta de Rius en el bolsillo. Voy a decir lo que sé y lo que no: la fecha no me cuadra y el sello lo tengo que volver a mirar. Lo que no sé, lo pongo como no consta, aunque me moleste.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hemos quedado en no decir nada del Diario hasta que se abra mañana a las nueve. Yo llevo la carta de Rius en el bolsillo y me quema un poco, pero se enseña con el sello delante, no antes."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hemos quedado en no decir nada del Diario hasta que se abra mañana a las nueve. Yo llevo la carta de Rius en el bolsillo y me quema un poco, pero se enseña con el sello delante, no antes.",
+    "(21:30) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Me voy al taller a dibujar la rosa de la tarjeta, del natural, con la lámpara encendida. Mañana veo el sello del Diario y hasta entonces no quiero pensar en Rius. Si Mercè está durmiendo, mejor, que no me pregunte qué busco. Y a ver si el cobre me deja tranquilo un rato.",
+    "(21:30) Trabajas en tu obra: «Cuaderno del taller, noche»."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Ya estoy aquí, con el frío en las manos y la carta de Rius en el bolsillo. Voy a decir lo que sé y lo que no: la fecha no me cuadra y el sello lo tengo que volver a mirar. Lo que no sé, lo pongo como no consta, aunque me moleste.",
+   "accion": "obra",
+   "pensamiento": "Me voy al taller a dibujar la rosa de la tarjeta, del natural, con la lámpara encendida. Mañana veo el sello del Diario y hasta entonces no quiero pensar en Rius. Si Mercè está durmiendo, mejor, que no me pregunte qué busco. Y a ver si el cobre me deja tranquilo un rato.",
    "consulta": null
   },
   "marta": {
-   "lugar": "ateneo",
+   "lugar": "estacion",
    "estado": {
     "energia": 4,
-    "animo": 8,
+    "animo": 9,
     "inquietud": 8,
     "apertura": 4,
     "soledad": 0
@@ -520,7 +529,7 @@
     },
     "gabriel": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Dice que son cañerías, pero vino a buscarme a la estación. Pregunta sin inflar nada y me fío de eso."
+     "opinion": "Pregunta antes de inflar nada y reconoce que se le va la cabeza con las cuentas; me fío de eso, aunque le tengo que vigilar el lápiz."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -627,7 +636,7 @@
    "saberes": [
     "Clara dijo que las rosas silvestres tienen cinco pétalos y que la de seis sale de un compás, así que es dibujo de alguien y no del campo. Eso no lo sabía."
    ],
-   "plan": "Pedir a Remei la caja AS-7-05, preguntarle por el hilo del folio 29 sin nombrar a nadie en voz alta, y volver con Elisenda para ver qué sale del 30.",
+   "plan": "Mirar con él cómo acaba el pliego y la tarjeta, y mañana pasar por la hemeroteca y preguntarle a Remei por la fecha de salida de la carpeta sin catalogar. Antes del turno, apuntar en la libreta lo de ",
    "sueno": "Estoy en el coche y el taxímetro marca nombres en vez de euros, uno detrás de otro, y yo los voy apuntando en una servilleta de Pep. El cliente de atrás no habla. Llegamos a la estación y no hay andén, solo el bordillo, que sube como una escalera de piedra hasta una plaza con el número 23 pintado a mano. Alguien dice que son las 3:14 y yo miro el reloj, que no tiene agujas. Quiero cobrar y no me acuerdo de cuánto es. En el suelo hay una rosa con seis pétalos, y pienso que eso lo ha dibujado alguien con un compás.",
    "contar_sueno": null,
    "susurro": null,
@@ -644,17 +653,19 @@
     "(16:30) Lees en el archivo AS-7-05, AS-7-03, AS-2-10. Hojeas en la biblioteca de consulta: Espiritismo, Libro. Te quedas con esta pregunta: ¿Quién bajó a esa sesión extraordinaria del 15, y quién estuvo con Rius el 16, entre que sale del Ateneo y ingresa en el pabellón 6?",
     "(16:30) Conversación con Elisenda Vidal en Ateneo. Te quedas con esto: Elisenda me ha dicho que el hilo gris es del folio 29, no del 30, y que Remei le pidió no atribuirlo a nadie todavía. Yo voy a por la caja de 1911 y lo apunto como «hilo distinto, sin autor». Ella me avisa cuando vea el 30 con luz, aunque sea para decir que no se ve nada.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Son las siete y no tengo ganas, pero la pregunta de la tertulia es mía. Llevo la libreta con lo copiado a lápiz y lo separo: lo que dice el Diario, lo que dice el conserje y lo que no consta. Si preguntan por el pabellón 6, digo la fecha, quién lo presentó y quién lo firma, y si no sé, digo que no consta.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hoy la respuesta a mi pregunta es «no consta, sin abrir», y la verdad es que no hay otra. Mañana a las nueve, con Anselm delante, se copia lo que salga con su fecha, y yo me aguanto las ganas de cotejar."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hoy la respuesta a mi pregunta es «no consta, sin abrir», y la verdad es que no hay otra. Mañana a las nueve, con Anselm delante, se copia lo que salga con su fecha, y yo me aguanto las ganas de cotejar.",
+    "(21:30) Trabajas en Estación. Piensas: Turno de noche con cuatro horas de sueño encima. Me pongo en la parada de la estación, a ver quién baja con maleta y a qué hora; lo que oiga del tren de las 3:14 lo apunto como oído, no como visto.",
+    "(21:30) Conversación con Gabriel Puig en Estación. Te quedas con esto: Gabriel me ha leído lo que copió de la carpeta del 1911: el pliego se corta en «una lengua que ninguno», con la tarjeta en blanco y la rosa de seis pétalos. Le he dado la nota de Ginés (AS-2-10) con la llave a las 3:14 y le he pedido que apunte la fecha en que Remei le sacó la carpeta. Le he pedido cómo acaba el pliego y qué tinta tiene la tarjeta."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Son las siete y no tengo ganas, pero la pregunta de la tertulia es mía. Llevo la libreta con lo copiado a lápiz y lo separo: lo que dice el Diario, lo que dice el conserje y lo que no consta. Si preguntan por el pabellón 6, digo la fecha, quién lo presentó y quién lo firma, y si no sé, digo que no consta.",
+   "accion": "trabajar",
+   "pensamiento": "Turno de noche con cuatro horas de sueño encima. Me pongo en la parada de la estación, a ver quién baja con maleta y a qué hora; lo que oiga del tren de las 3:14 lo apunto como oído, no como visto.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "ateneo",
+   "lugar": "estacion",
    "estado": {
     "energia": 4,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 10,
     "apertura": 10,
     "soledad": 0
@@ -710,7 +721,7 @@
    "relaciones": {
     "marta": {
      "hecho": "Desde que ella dejó el periódico. Compartís: ella le lleva libros que encuentra.",
-     "opinion": "Su pregunta ha quedado clara y no la ha alargado; sus tres signaturas son lo único con papel que teníamos."
+     "opinion": "Marta no me deja hacer cuentas y se lo agradezco: pregunta por el borde del papel y por quién firma, y a mí me hace falta alguien así al lado."
     },
     "anselm": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
@@ -794,7 +805,7 @@
     "Clara me recordó que las rosas silvestres tienen cinco pétalos, así que una de seis es dibujo hecho con compás, no cosa del campo.",
     "Elisenda ha avisado de que la memoria de 1891 habla de «los enfermos que oyen», así que el asiento del Diario podría no decir «pabellón 6» y hay que buscar también por esa expresión."
    ],
-   "plan": "Subir a abrir la librería, que llevo dos días cerrando cuando me da la gana, y quedarme hasta la hora de comer.",
+   "plan": "Mañana pedirle a Remei que me apunte el día en que me sacó la carpeta, volver a mirar el borde del pliego y la tarjeta de la rosa (si hay tinta o papel timbrado) y contárselo a Marta tal cual, sin dec",
    "sueno": "Estoy en la Madriguera y el suelo es un tablero blanco y negro que no recuerdo haber puesto. Entra un hombre con maleta y pregunta por una calle que no existe. Yo le digo que sí, que es la siguiente. Pep me tiende la cuenta y es una rueda con seis pétalos. Pago con tebeos del Oeste y no le llegan. Debajo del suelo alguien arrastra una caja, dos golpes, y el hombre de la maleta se agacha a escuchar y dice que es mi turno. Trece campanadas. Me despierto con el viento de poniente y sigo debiendo el suelto.",
    "contar_sueno": "pep",
    "susurro": null,
@@ -810,14 +821,16 @@
     "(14:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he pagado a Pep el suelto de estos días y me he comido una magdalena de ayer. Me ha hecho gracia que alguien pregunte si he cerrado para siempre, porque en enero igual es verdad y sigo sin decírselo a nadie.",
     "(16:30) Trabajas en La Madriguera. Piensas: Pues a la Madriguera, que ya es la hora y Pep me mira como si fuera yo el cliente. Subo, levanto la persiana y si entra alguien que quiera novelas del Oeste le vendo una, que para eso es mi negocio; la tarjeta de la rosa la miro esta tarde con calma, que el cartón no se va a ir a ningún lado.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Me voy a la tertulia del Ateneo, que llevo todo el día con el cartón de la rosa en la cabeza y necesito oírlo en voz alta. Del Diario no sé nada todavía, así que lo que diga será lo que consta en los papeles que he leído, y lo demás, suposición mía, que lo diré así.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hoy nadie ha leído el Diario y hemos escrito «no consta, sin abrir» entre ocho, que da hasta risa. Me llevo lo de copiar encabezados, tachaduras y tinta tal cual, y me guardo las ganas de comparar fechas para después."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hoy nadie ha leído el Diario y hemos escrito «no consta, sin abrir» entre ocho, que da hasta risa. Me llevo lo de copiar encabezados, tachaduras y tinta tal cual, y me guardo las ganas de comparar fechas para después.",
+    "(21:30) Buscas a alguien en Estación. Piensas: Son más de las diez y media y lo que tengo en la cabeza es la rosa. Marta trabaja esta noche y seguro que está en la parada de la estación. Le pregunto si alguna vez ha oído lo del tren de las 3:14 y le enseño lo que apuntó Remei, a ver si se ríe o se queda callada.",
+    "(21:30) Conversación con Marta Soler en Estación. Te quedas con esto: Marta me ha subido al taxi con el termo y me ha hecho separar lo que copié de lo que me parece: dos papeles distintos, ninguno firma al otro, y la nota de Ginés, AS-2-10, la ha visto ella con sus ojos el miércoles. Me ha preguntado cómo acaba el pliego, si en borde limpio o roto, y si la tarjeta tiene tinta, y no sé contestarle sin mirarlo otra vez."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Me voy a la tertulia del Ateneo, que llevo todo el día con el cartón de la rosa en la cabeza y necesito oírlo en voz alta. Del Diario no sé nada todavía, así que lo que diga será lo que consta en los papeles que he leído, y lo demás, suposición mía, que lo diré así.",
+   "accion": "buscar",
+   "pensamiento": "Son más de las diez y media y lo que tengo en la cabeza es la rosa. Marta trabaja esta noche y seguro que está en la parada de la estación. Le pregunto si alguna vez ha oído lo del tren de las 3:14 y le enseño lo que apuntó Remei, a ver si se ríe o se queda callada.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "ateneo",
+   "lugar": "casa_anselm",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -1040,14 +1053,15 @@
     "(16:30) Buscas a alguien en Ateneo. Piensas: Subo al Ateneo a buscar a Remei y le pregunto quién encuadernó el AS-2-09 y cuándo, sin contarle lo del folio 28 ni lo del corte. Si tiene las notas de traslado de 1938, me ahorran suponer. Las rodillas no ayudan con la cuesta, pero es lo que toca.",
     "(16:30) Conversación con Remei Gual en Ateneo. Te quedas con esto: El AS-2-09 tiene dos numeraciones: una en lápiz, posterior, y otra más vieja en tinta marrón, y el cosido pisa la de tinta justo en los folios 28 y 29. Remei lo miró con calma, sin sacar conclusiones, y lo apuntó en la ficha. Yo me quedé más quieto de lo que me conviene.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia y digo lo que hay en AS-2-09 y no más: el folio 28 corta en el nombre del sitio, y el 29 sigue sin salto. Si me preguntan por el pabellón 6, contestaré que no consta, que es lo único que consta. Y procuraré no mirar la puerta.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hoy he hablado de memoria sobre cómo se llevan estos libros y me han parado, con razón. Mañana a las nueve veremos el Diario abierto; esta noche, que lea otro."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Hoy he hablado de memoria sobre cómo se llevan estos libros y me han parado, con razón. Mañana a las nueve veremos el Diario abierto; esta noche, que lea otro.",
+    "(21:30) Te retiras en Casa de Anselm. Piensas: Me voy a casa, que tengo las rodillas peor que la cabeza y la cuesta de la calle de las Columnas no me la quita nadie. Esta noche no leo más papeles: lo del folio 28 lo miro mañana a las nueve con la lupa y con el Diario abierto, no de memoria."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia y digo lo que hay en AS-2-09 y no más: el folio 28 corta en el nombre del sitio, y el 29 sigue sin salto. Si me preguntan por el pabellón 6, contestaré que no consta, que es lo único que consta. Y procuraré no mirar la puerta.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa, que tengo las rodillas peor que la cabeza y la cuesta de la calle de las Columnas no me la quita nadie. Esta noche no leo más papeles: lo del folio 28 lo miro mañana a las nueve con la lupa y con el Diario abierto, no de memoria.",
    "consulta": null
   },
   "clara": {
-   "lugar": "ateneo",
+   "lugar": "casa_clara",
    "estado": {
     "energia": 4,
     "animo": 9,
@@ -1187,14 +1201,15 @@
     "(16:30) En el Ateneo no encuentras nada nuevo con lo que buscabas.",
     "(16:30) Conversación con Adrià Bernat, Remei Gual en Ateneo. Te quedas con esto: Remei no me dio la signatura de palabra, pero dejó claro que el papel AS-7-05 lo puede pedir cualquiera con la hoja de petición, y que mañana a primera hora lo tiene. Adrià me ha mandado al cristal nuevo de la galería del pabellón 6, para mirarlo yo sola y con calma.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo poca fuerza, pero me quedo a la tertulia, que ya está aquí al lado. Si preguntan por el pabellón 6 diré lo que sé, que es poco: el romero, las flores, y que no tengo ningún papel. Mañana a primera hora, AS-7-05 con Remei, y luego el cristal del 6 con calma.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Salí sin saber nada del Diario, y creo que eso estuvo bien. Yo solo aporté el romero del 6, que no va en el libro, y pedí que se copie lo que salga sin mirar antes si cuadra."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Salí sin saber nada del Diario, y creo que eso estuvo bien. Yo solo aporté el romero del 6, que no va en el libro, y pedí que se copie lo que salga sin mirar antes si cuadra.",
+    "(21:30) Te retiras en Masía de Clara. Piensas: Estoy baja de fuerzas y con la cabeza llena de flores y de cifras. Me voy a casa, hago una sopa y me acuesto pronto. Mañana a primera hora paso por el Ateneo a por el AS-7-05 con Remei, y el cristal del 6 lo miro con luz de día."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo poca fuerza, pero me quedo a la tertulia, que ya está aquí al lado. Si preguntan por el pabellón 6 diré lo que sé, que es poco: el romero, las flores, y que no tengo ningún papel. Mañana a primera hora, AS-7-05 con Remei, y luego el cristal del 6 con calma.",
+   "accion": "retirarse",
+   "pensamiento": "Estoy baja de fuerzas y con la cabeza llena de flores y de cifras. Me voy a casa, hago una sopa y me acuesto pronto. Mañana a primera hora paso por el Ateneo a por el AS-7-05 con Remei, y el cristal del 6 lo miro con luz de día.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "ateneo",
+   "lugar": "casa_jordi",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -1352,14 +1367,16 @@
     "(16:30) Consultas el archivo en Ateneo. Piensas: Son casi las cuatro y media y no he pasado por el Ateneo a preguntarle a Remei por la carpeta del 11, así que lo hago ahora. Mientras, vuelvo a los planos del 6 para ver si el sótano de la sección aparece en alguna otra hoja, y la memoria de 1891 para no fiarme de mi recuerdo de lo que dice sobre los enfermos que oyen.",
     "(16:30) Lees en el archivo AS-5-14, AS-7-01. Te quedas con esta pregunta: ¿Por qué a una habitación del pabellón 6 se le pidió mirar a la torre de Santa María, y para qué servía un sótano que no está en las plantas?",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy a la tertulia con lo que tengo en papel: los planos del 6, la memoria de 1891 y el recorte de 2003. Lo de la ventana y el sótano lo digo como sospecha, porque no hay ninguna hoja que lo apoye, y lo que no conste, que conste como no consta.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Salgo con el encargo claro para mañana a las nueve: copiar los encabezados tal cual, buscar por tres vías y apuntar lo tachado y la tinta. Y con la sensación de que hoy el «no consta» ha quedado bien dicho, como «sin abrir», que es lo que había."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Salgo con el encargo claro para mañana a las nueve: copiar los encabezados tal cual, buscar por tres vías y apuntar lo tachado y la tinta. Y con la sensación de que hoy el «no consta» ha quedado bien dicho, como «sin abrir», que es lo que había.",
+    "(21:30) Trabajas en lo tuyo en Casa de Jordi. Piensas: Me voy a casa a pasar las fichas a limpio: Baldiri con certeza baja, el sótano como sospecha y el «exactamente» de la ventana como dato, cada cosa con su fuente. Mañana a las nueve Anselm y yo copiamos encabezados, y de noche no pienso mirar más planos.",
+    "(21:30) Trabajas en tu obra: «Fichas del 6, a limpio»."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy a la tertulia con lo que tengo en papel: los planos del 6, la memoria de 1891 y el recorte de 2003. Lo de la ventana y el sótano lo digo como sospecha, porque no hay ninguna hoja que lo apoye, y lo que no conste, que conste como no consta.",
+   "accion": "obra",
+   "pensamiento": "Me voy a casa a pasar las fichas a limpio: Baldiri con certeza baja, el sótano como sospecha y el «exactamente» de la ventana como dato, cada cosa con su fuente. Mañana a las nueve Anselm y yo copiamos encabezados, y de noche no pienso mirar más planos.",
    "consulta": null
   },
   "adria": {
-   "lugar": "ateneo",
+   "lugar": "sanatorio",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -1511,10 +1528,11 @@
     "(16:30) Buscas a alguien en Ateneo. Piensas: Clara sale del jardín sobre las cinco, así que llego a tiempo si me doy prisa. Le enseño la galería desde fuera y que mire ella sola; lo de la lámpara no se lo digo hasta que lo vea por su cuenta. Luego a casa a intentar dormir, que a las diez tengo guardia y voy fatal.",
     "(16:30) Conversación con Clara Montsant, Remei Gual en Ateneo. Te quedas con esto: Le dije a Clara dónde mirar en la galería del pabellón 6, el cristal nuevo entre los viejos, sin contarle más. Remei me dejó claro que el AS-7-05 puede pedirlo cualquiera con la hoja de petición, así que mañana relleno la hoja con mi nombre.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy fatal de sueño, pero si no bajo a la tertulia me quedo solo con lo de la lámpara dando vueltas. Diré lo que pone el papel del 1911 y del 2003 y nada más; lo que me ha contado Clara no sale de aquí. Lo del pabellón 6 que tenga fecha y firma, o que ponga que no consta.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Nos hemos pasado la tarde diciendo «no consta, sin abrir» y la verdad es que me ha dejado tranquilo. Mañana a las nueve, si llego despierto, veremos qué hay en el libro."
+    "(19:00) Tertulia en el Ateneo sobre «¿Qué dice el Diario, literalmente? Si hay asiento sobre el pabellón 6, qué fecha lleva, quién lo presentó y quién lo firma; y si no hay, que quede escrito «no consta».». Te llevas esto: Nos hemos pasado la tarde diciendo «no consta, sin abrir» y la verdad es que me ha dejado tranquilo. Mañana a las nueve, si llego despierto, veremos qué hay en el libro.",
+    "(21:30) Trabajas en Sanatorio. Piensas: Son casi las diez y media y tengo que salir ya, que llego justo al cambio de turno. Me sobra energía para todo menos para dormir. Esta noche pasaré por la galería, pero sin mirar demasiado, que ya sé lo que pasa cuando me quedo mirando."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy fatal de sueño, pero si no bajo a la tertulia me quedo solo con lo de la lámpara dando vueltas. Diré lo que pone el papel del 1911 y del 2003 y nada más; lo que me ha contado Clara no sale de aquí. Lo del pabellón 6 que tenga fecha y firma, o que ponga que no consta.",
+   "accion": "trabajar",
+   "pensamiento": "Son casi las diez y media y tengo que salir ya, que llego justo al cambio de turno. Me sobra energía para todo menos para dormir. Esta noche pasaré por la galería, pero sin mirar demasiado, que ya sé lo que pasa cuando me quedo mirando.",
    "consulta": null
   }
  },
@@ -1544,13 +1562,13 @@
    "carga": 2.19
   },
   "ateneo": {
-   "carga": 30
+   "carga": 32
   },
   "cafe": {
-   "carga": 42.120000000000005
+   "carga": 44.120000000000005
   },
   "juderia": {
-   "carga": 5.57
+   "carga": 8.57
   },
   "puente": {
    "carga": 4.75
@@ -1565,10 +1583,10 @@
    "carga": 0.0
   },
   "estacion": {
-   "carga": 13.96
+   "carga": 16.46
   },
   "sanatorio": {
-   "carga": 35.879999999999995
+   "carga": 36.379999999999995
   },
   "cementerio": {
    "carga": 0.0
@@ -1586,7 +1604,7 @@
    "carga": 1.0
   },
   "casa_tomas": {
-   "carga": 7.09
+   "carga": 8.09
   },
   "casa_marta": {
    "carga": 3.17
@@ -1595,13 +1613,13 @@
    "carga": 4.37
   },
   "casa_anselm": {
-   "carga": 1.53
+   "carga": 2.5300000000000002
   },
   "casa_clara": {
-   "carga": 1.04
+   "carga": 2.04
   },
   "casa_jordi": {
-   "carga": 6.1
+   "carga": 7.1
   },
   "casa_adria": {
    "carga": 1.26
@@ -1904,11 +1922,11 @@
   ]
  },
  "tiempo": {
-  "temp": 13,
-  "sensacion": 13,
+  "temp": 12,
+  "sensacion": 11,
   "descripcion": "cubierto",
   "categoria": "nubes",
-  "viento": 3,
+  "viento": 5,
   "real": true
  },
  "flags": {
@@ -1919,7 +1937,7 @@
   "anselm": "D4-tarde",
   "marta": "D4-comida",
   "clara|marta": "D1-manana",
-  "elisenda": "D4-mediodia",
+  "elisenda": "D4-noche",
   "clara|tomas": "D2-noche",
   "anselm|jordi": "D2-tarde",
   "jordi": "D4-alba",
@@ -1928,7 +1946,7 @@
   "adria|elisenda|marta": "D2-mediodia",
   "anselm|gabriel": "D2-mediodia",
   "adria|elisenda": "D3-mediodia",
-  "gabriel|marta": "D3-noche",
+  "gabriel|marta": "D4-noche",
   "gabriel": "D4-comida",
   "clara|gabriel": "D3-mediodia",
   "anselm|marta|tomas": "D3-mediodia",
@@ -1941,7 +1959,7 @@
   "elisenda|marta": "D4-tarde"
  },
  "ultimo_susurro": null,
- "contador_eventos": 738,
+ "contador_eventos": 764,
  "iniciativas": [],
  "locales": {},
  "visiones": [
