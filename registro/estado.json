@@ -25,18 +25,19 @@
   "D3-tarde",
   "D3-crepusculo",
   "D3-noche",
-  "D3-sueno"
+  "D3-sueno",
+  "D4-alba"
  ],
  "saltados": [],
  "coste": {
-  "usd": 10.9848,
-  "llamadas": 920,
+  "usd": 11.3922,
+  "llamadas": 975,
   "por_tipo": {
-   "noticias": 0.0071,
-   "decision": 0.3049,
-   "obra": 0.2084,
-   "contemplacion": 0.4548,
-   "conversacion": 4.6892,
+   "noticias": 0.0095,
+   "decision": 0.3178,
+   "obra": 0.2277,
+   "contemplacion": 0.4756,
+   "conversacion": 5.041,
    "vision": 0.1287,
    "anomalia": 0.0705,
    "tertulia": 2.057,
@@ -46,15 +47,15 @@
    "archivo": 1.4065
   },
   "tokens": {
-   "entrada": 2851651,
-   "salida": 536206,
-   "cache_leida": 3595831,
-   "cache_escrita": 2166394
+   "entrada": 2995391,
+   "salida": 557127,
+   "cache_leida": 3854893,
+   "cache_escrita": 2234113
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "casa_elisenda",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 10,
@@ -147,6 +148,10 @@
     "gabriel": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Un librero con cara de haber tocado algo que no esperaba; no me hizo gracia que se le quitara el hambre."
+    },
+    "pep": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Un hombre sensato y amable, que no se ríe de mis cosas y me da la tostada con aceite sin hacer preguntas de más."
     }
    },
    "cuaderno": [
@@ -227,14 +232,17 @@
    "saberes": [
     "Clara dijo que las rosas silvestres tienen cinco pétalos, así que una de seis no la da el campo y será dibujo de alguien con compás. No lo había pensado."
    ],
-   "plan": "Volver al Ateneo a primera hora para ver con Remei el original del AS-7-05 y preguntarle por las notas de traslado de la caja de la cúpula.",
+   "plan": "Terminar la tostada, ir al Ateneo a las nueve a mirar los papeles y volver mañana al Rincón a ver si la grieta sigue húmeda.",
    "sueno": "Estoy en el Rincón y la grieta del mármol es una acequia con agua clara. Pep me sirve el café y no levanta la vista. Por la acequia baja un pez de piedra, boca arriba, y alguien detrás lo gira con dos dedos. Salgo a la calle y es un bosque. Hay un pozo entre los troncos y en el brocal una rosa con seis pétalos dibujada con compás. Quiero tocarla y no me atrevo, porque tengo las manos mojadas. Ramon está al otro lado del pozo con la bata blanca y dice, muy práctico, que primero tengo que apuntar la signatura. Yo la busco por los bolsillos y no la encuentro.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: El archivo está cerrado en este bloque, así que no voy a quedarme esperando en la puerta del Ateneo. Antes de nada quiero ver la grieta del mármol con luz de día y preguntarle a Pep si ha notado algo, sin contarle lo del sueño. Si está seca, me quedo más tranquila; si no, tampoco sé qué hago.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le he tocado la grieta de la barra a Pep: está húmeda y fría, como piedra que ha pasado la noche a la sombra, y ayer me pasó lo mismo. Él también oyó un goteo una vez y le he pedido que no diga nada al dueño; luego me quedé más callada de la cuenta."
+   ],
+   "accion": "buscar",
+   "pensamiento": "El archivo está cerrado en este bloque, así que no voy a quedarme esperando en la puerta del Ateneo. Antes de nada quiero ver la grieta del mármol con luz de día y preguntarle a Pep si ha notado algo, sin contarle lo del sueño. Si está seca, me quedo más tranquila; si no, tampoco sé qué hago.",
    "consulta": null
   },
   "tomas": {
@@ -370,12 +378,15 @@
    ],
    "plan": "Ir al Ateneo a las nueve, ver el libro y pedirle a Remei la carta de Rius, y llevarle a Anselm la tarjeta de la rosa.",
    "sueno": "Estoy en un sótano con bóveda y no hay puertas. Mercè pone la sopa en una mesa de piedra, un bordillo tallado, y la sopa se enfría sin que nadie la toque. En la cornisa, arriba, hay un hombre sentado con un compás en la mano. Dibuja una rosa en el aire, y le salen seis pétalos. Yo quiero decirle que las rosas de verdad tienen cinco, pero no me sale la voz. Suena un tren que no llega. El hombre me mira, deja el compás sobre la piedra y me dice la hora sin abrir la boca. Intento apuntarla en la plancha y la plancha está en blanco.",
-   "contar_sueno": null,
+   "contar_sueno": "merce",
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Hoy no hay luz hasta las nueve, así que el pulgar se queda en el trapo. Me pongo con los ex libris de Jordi y tiro dos pruebas antes de tocar la plancha grande, que esa no se toca con el día cubierto.",
+    "(07:00) Trabajas en tu obra: «Cuaderno del taller, lunes»."
+   ],
+   "accion": "obra",
+   "pensamiento": "Hoy no hay luz hasta las nueve, así que el pulgar se queda en el trapo. Me pongo con los ex libris de Jordi y tiro dos pruebas antes de tocar la plancha grande, que esa no se toca con el día cubierto.",
    "consulta": null
   },
   "marta": {
@@ -533,17 +544,19 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Te retiras en Casa de Marta. Piensas: Cuatro horas de sueño y otra vez el bordillo en la cabeza. Me meto en la cama ya, que a las dos de la tarde hay que estar con la cinta y la libreta, no con esta cara. Lo del 23 y la rosa lo apunto cuando me acuerde de algo más que el dibujo."
+   ],
+   "accion": "retirarse",
+   "pensamiento": "Cuatro horas de sueño y otra vez el bordillo en la cabeza. Me meto en la cama ya, que a las dos de la tarde hay que estar con la cinta y la libreta, no con esta cara. Lo del 23 y la rosa lo apunto cuando me acuerde de algo más que el dibujo.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "casa_gabriel",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 8,
-    "inquietud": 9,
+    "inquietud": 10,
     "apertura": 10,
     "soledad": 0
    },
@@ -683,16 +696,19 @@
    ],
    "plan": "Pagar a Pep nada más abrir y estar a las nueve en el Registro con Anselm y Jordi, callado y mirando.",
    "sueno": "Estoy en la Madriguera y el suelo es un tablero blanco y negro que no recuerdo haber puesto. Entra un hombre con maleta y pregunta por una calle que no existe. Yo le digo que sí, que es la siguiente. Pep me tiende la cuenta y es una rueda con seis pétalos. Pago con tebeos del Oeste y no le llegan. Debajo del suelo alguien arrastra una caja, dos golpes, y el hombre de la maleta se agacha a escuchar y dice que es mi turno. Trece campanadas. Me despierto con el viento de poniente y sigo debiendo el suelto.",
-   "contar_sueno": null,
+   "contar_sueno": "pep",
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Primero pagarle a Pep lo del suelto, que se me ha olvidado cuatro veces y ya le debo el café de tres días. Luego al Registro con Anselm y Jordi, a mirar y a callar. Y si me pregunta por el sueño le cuento lo de la rueda de seis pétalos, que se va a reír.",
+    "(07:00) Anotas en Café del Rincón: Pagarle a Pep antes de nada, y en el Registro mirar y callar."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Primero pagarle a Pep lo del suelto, que se me ha olvidado cuatro veces y ya le debo el café de tres días. Luego al Registro con Anselm y Jordi, a mirar y a callar. Y si me pregunta por el sueño le cuento lo de la rueda de seis pétalos, que se va a reír.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "casa_anselm",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -888,16 +904,18 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Bajo al Rincón a tomar algo antes de las nueve, que no he desayunado como es debido y Pep ya me tendrá la tostada. Del sueño no digo nada; si lo cuento, me va a sonar a excusa para no mirar el libro."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Bajo al Rincón a tomar algo antes de las nueve, que no he desayunado como es debido y Pep ya me tendrá la tostada. Del sueño no digo nada; si lo cuento, me va a sonar a excusa para no mirar el libro.",
    "consulta": null
   },
   "clara": {
-   "lugar": "casa_clara",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
-    "animo": 8,
+    "animo": 9,
     "inquietud": 8,
     "apertura": 10,
     "soledad": 0
@@ -973,7 +991,7 @@
    "relaciones": {
     "adria": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
-     "opinion": "Me fío de lo que cuenta de noche. Mañana me enseña la ventana de la galería y el banco del ciprés."
+     "opinion": "Me fío de él: cuenta lo que vio en la página sin adornarlo y no se rió de lo mío, aunque ande medio dormido."
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
@@ -1013,19 +1031,24 @@
    "aprendido": [
     "hierbas"
    ],
-   "saberes": [],
-   "plan": "Mirar el romero del 6 con luz, ir con Adrià a la ventana de la galería y al banco del ciprés, y preguntar por Baldiri a los jubilados del vermut.",
+   "saberes": [
+    "Adrià me contó que el registro de ingresos del Sanatorio de 1911, que leyó en el archivo del Ateneo, recoge el ingreso el 17 de abril de un médico de Suer, «E. R.», con estupor y alucinaciones auditivas tras una impresión, llevado por un tal J. Valls al pabellón 6."
+   ],
+   "plan": "Ir con Adrià al Sanatorio, ver el romero del 6 mojado, mirar la esquina comida junto al banco del ciprés del fondo y luego leer yo misma las iniciales en la página del registro.",
    "sueno": "Estoy en la ladera y no hay nadie. El romero del 6 ha crecido hasta ser un seto largo, y las flores son azules y están alineadas como las casillas de un cuaderno. Las cuento y la cuenta no sale, y no me importa. La tierra está tibia. Al fondo hay un banco debajo de un ciprés, con la madera caliente, como si alguien acabara de irse. El viento no se mueve. Me siento. Las flores siguen contándose solas, en voz muy baja, y yo no entiendo el idioma pero sí el ritmo.",
-   "contar_sueno": null,
+   "contar_sueno": "adria",
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Entro al Sanatorio antes de las siete y media con la luz todavía sin salir. Adrià acaba el turno a esta hora; le pido que me enseñe la galería antes de irse a dormir. Quiero ver el romero del 6 con la luz de la mañana y contarlo otra vez, aunque no sé si lo que cuente me sirva de algo.",
+    "(07:00) Conversación con Adrià Bernat en Café del Rincón. Te quedas con esto: Adrià soñó una ventana con una golondrina y un banco bajo el ciprés, y yo soñé el mismo banco con la madera caliente. Me contó que en el registro de ingresos de 1911 figura un médico de Suer, «E. R.», ingresado el 17 de abril en el pabellón 6. Yo le conté lo de las flores del romero, que no se lo había dicho a nadie."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Entro al Sanatorio antes de las siete y media con la luz todavía sin salir. Adrià acaba el turno a esta hora; le pido que me enseñe la galería antes de irse a dormir. Quiero ver el romero del 6 con la luz de la mañana y contarlo otra vez, aunque no sé si lo que cuente me sirva de algo.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "casa_jordi",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -1123,6 +1146,10 @@
     "remei": {
      "hecho": "Os conocisteis esta semana.",
      "opinion": "Es estricta y no suposa nada de más, y por eso me fío de lo que dice de la carpeta: nudo ajeno, letra ajena, sin hoja de petición."
+    },
+    "pep": {
+     "hecho": "Os conocisteis esta semana.",
+     "opinion": "Buena persona y buen oído, pero rellena los huecos de memoria con lo que le suena. Todo lo que diga hay que ficharlo con certeza baja y buscarle un papel que lo respalde."
     }
    },
    "cuaderno": [
@@ -1154,18 +1181,21 @@
    "saberes": [
     "Clara Montsant dijo que las rosas silvestres tienen cinco pétalos y que la de seis es de compás, es decir, dibujada por alguien; me lo apunto, porque ahí hay un dato que no tenía así de claro."
    ],
-   "plan": "A las nueve, en el Registro con Anselm, Adrià y Gabriel, abrir el Diario solo cuando esté Anselm, y antes pasar a Marta el bordillo medido.",
+   "plan": "Anotar la ficha de Baldiri (celador, carajillo a las siete, jubilado en 2003, hija en farmacia o gestoría, Girona o Tarragona; certeza baja). Después buscar en el archivo del Ateneo o en la hemeroteca",
    "sueno": "Estoy en el Registro, pero los anaqueles no acaban y cada libro es un animal dormido. El Diario está en la mesa con la tapa cerrada y Anselm no llega. Pep pasa con una bandeja de coca y no me deja abrirlo. Salgo al solar y el bordillo de piedra es el lomo de algo grande, y la plaza 23 tiene el número pintado a mano que cambia cada vez que lo miro. Una rosa de seis pétalos, hecha a compás, flota sobre la ficha. Anna me dice que son las dos y media y la mesa está puesta. Yo busco la ficha y solo encuentro un espejo.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Antes de las nueve quiero tomarme un café y preguntarle a Pep si se acuerda de algo del pabellón 6 o de quién iba al Sanatorio en los noventa. Lo del sueño lo apunto en el diario con la fecha, y no lo cuento hasta tener algo que enseñar.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le pregunté a Pep por quién hacía la noche en el pabellón 6 del Sanatorio en los noventa y solo me dio a Baldiri, un celador de carajillo a las siete que se jubiló en 2003 y se fue con una hija a Girona o a Tarragona. Pep admitió que lo del 6 lo había añadido él, así que de ese dato no tengo nada."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Antes de las nueve quiero tomarme un café y preguntarle a Pep si se acuerda de algo del pabellón 6 o de quién iba al Sanatorio en los noventa. Lo del sueño lo apunto en el diario con la fecha, y no lo cuento hasta tener algo que enseñar.",
    "consulta": null
   },
   "adria": {
-   "lugar": "casa_adria",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 10,
@@ -1224,7 +1254,7 @@
     },
     "clara": {
      "hecho": "Hace dos años. Compartís: se cruzan en el sanatorio al cambio de turno.",
-     "opinion": "Es la que más frena y la que más me ha hecho pensar: no nos deja quedarnos tranquilos con cualquier respuesta. Y la veo en el cambio de turno, que me da cosa."
+     "opinion": "Me frena justo donde hace falta y esta mañana se ha fiado de mí con lo de las flores; con ella me da menos cosa el cambio de turno."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -1300,14 +1330,18 @@
    "saberes": [
     "Elisenda me ha contado que, según los papeles del Ateneo, el pabellón 6 se reservaba para los enfermos que oyen, y que en la sección de los planos sale un sótano que no aparece en las plantas."
    ],
-   "plan": "Dormir lo que pueda al salir de guardia y estar a las nueve en el Registro con Jordi y Anselm, sin rellenar ningún hueco que no esté en el papel.",
+   "plan": "Ir con Clara al jardín del Sanatorio, enseñarle el banco del ciprés y la esquina de la galería desde fuera, y después enseñarle la página del registro con la signatura para que lea ella las iniciales.",
    "sueno": "Estoy sentado en el banco del ciprés y la esquina comida es ahora una ventana. Dentro hay una luz encendida y en el alféizar hay una golondrina, quieta, mirándome. Pep me trae la tostada en una bandeja que pesa como una piedra. Pregunto cuántas letras tiene la palabra del hueco y Anselm me dice ocho, o nueve, pero no hay que decirla. Abajo suena agua y alguien en el pasillo cuenta las campanadas: van por la trece. Hay una rosa de seis pétalos en mi mano y no recuerdo quién me la ha dado. Quiero subir a la galería, pero los pies me pesan. Alguien cierra la ventana desde dentro con mucho cuidado.",
-   "contar_sueno": null,
+   "contar_sueno": "pep",
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Salgo de guardia hecho polvo y lo primero es el café. Pep me pone la tostada sin preguntar, y eso me vale. Luego a dormir un rato antes de las nueve en el Registro, aunque no sé si me va a dar tiempo a cerrar los ojos de verdad.",
+    "(07:00) Conversación con Clara Montsant en Café del Rincón. Te quedas con esto: Le he contado a Clara el sueño de la ventana con la golondrina y el banco del ciprés, y ella ha soñado con el mismo banco sin ventana. Le he dicho lo del registro de 1911, el médico «E. R.» ingresado el 17 de abril en el 6, y ella ha pedido leerlo con sus ojos y que no lo junte con lo suyo. Me ha confesado lo de contar las flores tres veces con resultados distintos, y no lo había dicho a nadie.",
+    "(07:00) Clara Montsant te ha confiado algo en privado (flores del romero); no lo lleves a la tertulia sin su permiso."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Salgo de guardia hecho polvo y lo primero es el café. Pep me pone la tostada sin preguntar, y eso me vale. Luego a dormir un rato antes de las nueve en el Registro, aunque no sé si me va a dar tiempo a cerrar los ojos de verdad.",
    "consulta": null
   }
  },
@@ -1337,10 +1371,10 @@
    "carga": 1.19
   },
   "ateneo": {
-   "carga": 25.2
+   "carga": 27.2
   },
   "cafe": {
-   "carga": 22.12
+   "carga": 34.120000000000005
   },
   "juderia": {
    "carga": 4.57
@@ -1361,7 +1395,7 @@
    "carga": 13.96
   },
   "sanatorio": {
-   "carga": 21.88
+   "carga": 23.88
   },
   "cementerio": {
    "carga": 0.0
@@ -1373,16 +1407,16 @@
    "carga": 0.0
   },
   "registro": {
-   "carga": 6.28
+   "carga": 8.280000000000001
   },
   "casa_elisenda": {
    "carga": 0.0
   },
   "casa_tomas": {
-   "carga": 5.09
+   "carga": 6.09
   },
   "casa_marta": {
-   "carga": 1.67
+   "carga": 2.67
   },
   "casa_gabriel": {
    "carga": 2.37
@@ -1628,15 +1662,37 @@
     "titulo": "Un forastero pregunta por una calle que no existe en los planos",
     "texto": "Un hombre llegado en el tren de la tarde preguntó ayer en la Estación del Norte por una calle de la Judería que, según el personal de la estación, no figura en ningún plano municipal. Dijo llamarse Isaac Abenafia y venir de Burdeos. Algunos taxistas que esperaban en la parada aseguran haberle oído pronunciar el nombre de la calle con seguridad. Desde el Ayuntamiento no han confirmado si existe un registro antiguo de ese nombre."
    }
+  ],
+  "4": [
+   {
+    "seccion": "Ciudad",
+    "titulo": "Mercado extraordinario de invierno en la Plaza del Mercado",
+    "texto": "Hoy, jueves, se celebra en la Plaza del Mercado el mercado extraordinario de invierno, con puestos de avellanas, cerámica y libros viejos. El Ayuntamiento prevé mucha afluencia durante toda la mañana, así que recomienda usar el aparcamiento de la estación y subir a pie por la calle Mayor. Los puestos estarán abiertos hasta las dos de la tarde."
+   },
+   {
+    "seccion": "Ciudad",
+    "titulo": "Día cubierto y fresco, sin lluvia prevista",
+    "texto": "El cielo estará cubierto durante toda la jornada, con temperaturas de 9 grados y sensación térmica de 7. El viento soplará flojo, a unos 7 kilómetros por hora. No se esperan precipitaciones. Protección Civil recuerda que las Rondas pueden estar húmedas por la mañana en las zonas de sombra."
+   },
+   {
+    "seccion": "Cultura",
+    "titulo": "La tertulia del Ateneo vuelve sobre el Congreso de 1911",
+    "texto": "La tertulia del Ateneo de Suer se reunió ayer para revisar las anotaciones que quedan del Primer Congreso Regional de Ateneos, celebrado en abril de 1911. Se habló del diario de presentación y de si conserva algún asiento sin resolver. Mañana a las nueve se revisará en el Registro de la Propiedad. Remei Gual, archivera del Ateneo, indicó que, si no hay asiento, se dejará constancia de ello."
+   },
+   {
+    "seccion": "Rumores",
+    "titulo": "Vecinos de la Judería hablan de las campanadas con poniente",
+    "texto": "Algunos vecinos de la Judería comentan que, cuando sopla poniente, las campanadas de Santa María del Campanario suenan más tarde de lo habitual. El párroco, el padre Joaquín, no ha querido pronunciarse y se ha limitado a recordar que el reloj fue revisado el pasado otoño. La costumbre sigue viva entre las familias de más edad del barrio."
+   }
   ]
  },
  "tiempo": {
-  "temp": 12,
-  "sensacion": 11,
-  "descripcion": "nubes y claros",
+  "temp": 9,
+  "sensacion": 7,
+  "descripcion": "cubierto",
   "categoria": "nubes",
-  "viento": 8,
-  "real": false
+  "viento": 7,
+  "real": true
  },
  "flags": {},
  "pares": {
@@ -1644,11 +1700,11 @@
   "anselm": "D1-tarde",
   "marta": "D3-alba",
   "clara|marta": "D1-manana",
-  "elisenda": "D3-manana",
+  "elisenda": "D4-alba",
   "clara|tomas": "D2-noche",
   "anselm|jordi": "D2-tarde",
-  "jordi": "D2-alba",
-  "adria|clara": "D2-alba",
+  "jordi": "D4-alba",
+  "adria|clara": "D4-alba",
   "anselm|marta": "D2-manana",
   "adria|elisenda|marta": "D2-mediodia",
   "anselm|gabriel": "D2-mediodia",
@@ -1664,7 +1720,7 @@
   "adria|anselm|elisenda": "D3-tarde"
  },
  "ultimo_susurro": null,
- "contador_eventos": 604,
+ "contador_eventos": 628,
  "iniciativas": [],
  "locales": {},
  "visiones": [
