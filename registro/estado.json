@@ -33,19 +33,20 @@
   "D4-tarde",
   "D4-crepusculo",
   "D4-noche",
-  "D4-sueno"
+  "D4-sueno",
+  "D5-alba"
  ],
  "saltados": [],
  "coste": {
-  "usd": 15.0676,
-  "llamadas": 1260,
+  "usd": 15.5875,
+  "llamadas": 1324,
   "por_tipo": {
-   "noticias": 0.0095,
-   "decision": 0.4114,
-   "obra": 0.2911,
-   "contemplacion": 0.5016,
-   "conversacion": 6.7623,
-   "vision": 0.1567,
+   "noticias": 0.0119,
+   "decision": 0.4274,
+   "obra": 0.3109,
+   "contemplacion": 0.5854,
+   "conversacion": 7.1272,
+   "vision": 0.1895,
    "anomalia": 0.0926,
    "tertulia": 2.8719,
    "noche": 1.8135,
@@ -54,15 +55,15 @@
    "archivo": 1.7921
   },
   "tokens": {
-   "entrada": 4092593,
-   "salida": 712996,
-   "cache_leida": 4964807,
-   "cache_escrita": 2866176
+   "entrada": 4263666,
+   "salida": 740384,
+   "cache_leida": 5258567,
+   "cache_escrita": 2953730
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "casa_elisenda",
+   "lugar": "cafe",
    "estado": {
     "energia": 3,
     "animo": 7,
@@ -280,9 +281,12 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Son las siete y no he dormido bien. Me voy al Rincón a por un café antes de que se me pase el cuerpo, y de paso miro otra vez la grieta de la barra. Lo del sueño me tiene inquieta, pero no sé todavía qué es ni quiero contarlo a medias.",
+    "(07:00) Anotas en Café del Rincón: La grieta de la barra sigue igual que ayer; lo que ha cambiado es lo poco que he dormido."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Son las siete y no he dormido bien. Me voy al Rincón a por un café antes de que se me pase el cuerpo, y de paso miro otra vez la grieta de la barra. Lo del sueño me tiene inquieta, pero no sé todavía qué es ni quiero contarlo a medias.",
    "consulta": null
   },
   "tomas": {
@@ -441,22 +445,25 @@
    ],
    "plan": "Ir al Ateneo a las nueve a ver el Diario con el sello delante y, antes, tirar una prueba más de los ex libris de Jordi.",
    "sueno": "Estoy en el taller y la lámpara está apagada, pero hay luz sobre la mesa, sin saber de dónde viene. En el cobre hay una rosa y le cuento los pétalos: cinco, seis, otra vez cinco. Alguien baja una escalera de piedra detrás de la pared y oigo los pasos, pero no la voz. Mercè encuaderna sin levantar la vista y me dice que no abra la puerta, que ya está abierta. Por la ventana, en la cornisa de enfrente, hay un hombre sentado con una carta en la mano. No la lee, la sostiene al sol para ver el sello. El cobre pesa como una losa y por el cristal sube el agua.",
-   "contar_sueno": null,
+   "contar_sueno": "merce",
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Mercè ya tiene la prensa puesta y no me ha dicho nada, así que pinto. Con el cielo así voy a tirar una prueba más de los ex libris de Jordi antes de bajar al Ateneo. Y el sueño de la rosa lo tengo en la cabeza; a ver si al cobre le da por decir algo.",
+    "(07:00) Trabajas en tu obra: «Prueba de ex libris, tercera tirada»."
+   ],
+   "accion": "obra",
+   "pensamiento": "Mercè ya tiene la prensa puesta y no me ha dicho nada, así que pinto. Con el cielo así voy a tirar una prueba más de los ex libris de Jordi antes de bajar al Ateneo. Y el sueño de la rosa lo tengo en la cabeza; a ver si al cobre le da por decir algo.",
    "consulta": null
   },
   "marta": {
-   "lugar": "casa_marta",
+   "lugar": "cafe",
    "estado": {
-    "energia": 3,
+    "energia": 2,
     "animo": 8,
-    "inquietud": 8,
-    "apertura": 4,
-    "soledad": 1
+    "inquietud": 10,
+    "apertura": 5,
+    "soledad": 0
    },
    "diario": [
     {
@@ -527,7 +534,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Majo y me cuida, y se apunta lo que le pido en una servilleta, pero como testigo no vale: se enrolla y jura sin fecha ni cara."
+     "opinion": "Majo y generoso, pero de testigo no sirve: jura sin fecha ni cara, y hasta me ha colocado a mí como fuente del rumor."
     },
     "clara": {
      "hecho": "Os conocisteis esta semana.",
@@ -630,14 +637,18 @@
    "saberes": [
     "Clara dijo que las rosas silvestres tienen cinco pétalos y que la de seis sale de un compás, así que es dibujo de alguien y no del campo. Eso no lo sabía."
    ],
-   "plan": "A las nueve en el Ateneo con Anselm a copiar lo que salga con su fecha, y luego preguntar a Gabriel por la fecha de la carpeta y la tinta de la tarjeta.",
+   "plan": "Pasar por el kiosco de la estación a preguntarle al chaval, o a su primo, si cuentan lo del tren de las 3:14, quién se lo contó y cuándo. Apuntar nombre y hora. Después, hemeroteca del Ateneo.",
    "sueno": "Estoy en la parada de la estación y sube un hombre sin cara con el libro de visitas debajo del brazo. Me dice que a la línea en blanco, entre el quince y el dieciséis. Pongo el taxímetro y marca una rosa de seis pétalos en lugar de euros. Le digo que eso no es tarifa. Dice que es de compás. Arranco y la calle de la Estación es más larga de lo normal, y cada farola lleva pegada una hoja con una sola palabra que no logro leer porque pasamos muy rápido. Al llegar, no pago yo ni él. Alguien en el andén me da un recibo sin fecha.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: Cuatro horas de sueño y encima el archivo cerrado hasta el mediodía, así que lo de las nueve se cae. Voy al Rincón a por un café que me pague Pep y le pregunto si alguna vez ha oído el tren de las 3:14 de noche. Si no lo ha oído, lo apunto igual, pero que no me venga con cuentos.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le pregunté a Pep por el tren de las 3:14 y no me dio nada con nombre: un chaval del kiosco de la estación, o su primo, y un sábado o un jueves por la tarde, con el de los toldos. Me invitó a la tostada. Paso por el kiosco.",
+    "(07:00) En Café del Rincón has vivido algo que nadie más ha visto: Pep arrastra la persiana hasta arriba y el ruido sigue un segundo de más, como un freno largo de tren. Marta tiene el café en la mano y no lo levanta. Debajo del suelo, bajo las baldosas, suenan pasos. Van de dos en dos, sin prisa, y nadie habla. Las cucharillas tintinean en los platos al compás. Huele a tabaco de pipa, a lana mojada, y por debajo a algo frío, de sótano.\n\nLa cuenta le sale sola, como en el taxi: once pares, doce. Al final llega uno arrastrado, de alguien que no pisa del todo y a Te queda esto: Salían de abajo de dos en dos, y el último no iba solo. Decides tú si lo cuentas, a quién y cómo."
+   ],
+   "accion": "buscar",
+   "pensamiento": "Cuatro horas de sueño y encima el archivo cerrado hasta el mediodía, así que lo de las nueve se cae. Voy al Rincón a por un café que me pague Pep y le pregunto si alguna vez ha oído el tren de las 3:14 de noche. Si no lo ha oído, lo apunto igual, pero que no me venga con cuentos.",
    "consulta": null
   },
   "gabriel": {
@@ -798,16 +809,19 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Te quedas mirando en La Madriguera. Piensas: Antes de ir a nada, miro la tarjeta aquí, con la lámpara de la mesa baja, por el borde y contra la luz. Si la tinta está por el reverso, lo sabré sin contarlo. Luego, a las nueve, con Jordi. Tengo la energía en el suelo, pero me apetece más esto que el café.",
+    "(07:00) Anotas en La Madriguera: Contra la luz la tarjeta no tiene nada por detrás; hay que preguntarle a Jordi a las nueve."
+   ],
+   "accion": "contemplar",
+   "pensamiento": "Antes de ir a nada, miro la tarjeta aquí, con la lámpara de la mesa baja, por el borde y contra la luz. Si la tinta está por el reverso, lo sabré sin contarlo. Luego, a las nueve, con Jordi. Tengo la energía en el suelo, pero me apetece más esto que el café.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "casa_anselm",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
-    "animo": 7,
+    "animo": 8,
     "inquietud": 10,
     "apertura": 6,
     "soledad": 0
@@ -898,7 +912,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Un hombre atento y de buena fe que oye mucho, aunque a medias, y me cuida con las tostadas; me fío de lo que dice mientras no lo tome al pie de la letra."
+     "opinion": "Buen hombre, me pone la tostada sin pedírsela y me ahorra hablar de más; con lo que cuenta de oídas conviene tener cuidado."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -914,7 +928,7 @@
     },
     "adria": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Quiere que se apunte por separado quién presenta y quién firma, y eso es de buen archivero. Le debo todavía la explicación de esta mañana. Lo de la luz de las tres lo tengo en la cabeza."
+     "opinion": "Un muchacho despierto, que pregunta bien y se calla lo que no sabe; si de verdad apunta la hora y el color sin adornar, me será útil."
     },
     "tomas": {
      "hecho": "Os conocisteis esta semana.",
@@ -1029,18 +1043,21 @@
    "saberes": [
     "Adrià dijo que lleva tres noches viendo luz hacia las tres en una ventana del pabellón 6 donde no hay instalación eléctrica; no lo sabía y me interesa, porque tiene hora fija."
    ],
-   "plan": "Estar a las nueve en el Ateneo con la lupa y mirar el Diario abierto: qué dice del pabellón 6, quién lo presenta y quién lo firma, y si no hay nada, que se escriba «no consta».",
+   "plan": "Subir al Ateneo y mirar con lupa, junto a la ventana, la tinta de la foliación del 29 comparada con la del texto; averiguar quién puede prestarme una lámpara de luz ultravioleta.",
    "sueno": "Estoy en la sala del Ateneo y la tertulia entera me aplaude sin hacer ruido. Yo sostengo la lupa y no sé qué hay debajo. Alguien me dice que lea el folio 28, y el corte de la regla pasa justo por donde debería ir un nombre. Bajo una escalera con las rodillas bien, cosa rara, y no hay luz. Delante de mí van doce hombres con el sombrero en la mano, y el último se vuelve y tiene la tinta parda en los dedos. Quiero preguntarle por el doctor Rius y me sale una frase en latín que no entiendo. Abajo huele a calderas.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: El archivo está cerrado en este bloque, así que la lupa se queda en casa hasta la tarde. Bajo al Rincón despacio, que las rodillas no están para escaleras, y a ver si Pep tiene el café puesto. Lo de Elisenda sigue pendiente: hoy se lo digo, aunque sea de pie en la barra.",
+    "(07:00) Conversación con Adrià Bernat, Pep Llorens en Café del Rincón. Te quedas con esto: Le expliqué a Adrià lo de los folios: el 28 está cortado con regla y el 29 sigue sin salto de numeración, así que falta el texto pero no el número. Él me ofreció apuntar la luz de las tres desde la galería, con hora y sin adornos, y quedé en contarle lo que salga de la tinta."
+   ],
+   "accion": "caminar",
+   "pensamiento": "El archivo está cerrado en este bloque, así que la lupa se queda en casa hasta la tarde. Bajo al Rincón despacio, que las rodillas no están para escaleras, y a ver si Pep tiene el café puesto. Lo de Elisenda sigue pendiente: hoy se lo digo, aunque sea de pie en la barra.",
    "consulta": null
   },
   "clara": {
-   "lugar": "casa_clara",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 9,
@@ -1161,7 +1178,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pep es amable y se toma en serio lo poco que le pido, aunque de Baldiri sabe lo que le han contado y nada más."
+     "opinion": "Pep es amable y no se inventa lo que no sabe: dice qué le contaron y qué duda, y se ofrece a preguntar a los viejos del casino."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -1176,18 +1193,21 @@
    "saberes": [
     "Adrià me contó que el registro de ingresos del Sanatorio de 1911, que leyó en el archivo del Ateneo, recoge el ingreso el 17 de abril de un médico de Suer, «E. R.», con estupor y alucinaciones auditivas tras una impresión, llevado por un tal J. Valls al pabellón 6."
    ],
-   "plan": "Pasar a primera hora por el Ateneo a por el AS-7-05 con Remei y luego mirar con luz de día el cristal nuevo de la galería del 6.",
+   "plan": "Subir al Sanatorio, y esta tarde ir al Ateneo a preguntarle a Remei por el mosaico del 22 y por quién mandó taparlo. Si no sabe, avisar a Pep para que pregunte en el casino.",
    "sueno": "Estoy sentada en el banco bajo el ciprés y no hay nadie en todo el jardín. La madera está caliente, como si acabaran de levantarse. El romero del 6 florece entero, azul, y al lado se abre el suelo y salen teselas pequeñas, una a una, como semillas. Sopla un viento de poniente que no mueve el ciprés. En la galería hay una ventana sin cristal y una golondrina entra y sale. No tengo miedo. Solo pienso que tengo que regar y no encuentro la manguera.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: El Ateneo no abre hasta esta tarde y no voy a esperar sentada. Bajo al Rincón a tomar algo caliente y a preguntarle a Pep por las teselas de la plaza, que lleva aquí toda la vida. Tengo las piernas flojas, pero el cuerpo me pide moverme antes de ir al Sanatorio.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Pep no vio el mosaico, solo lo oyó de su abuelo, que lo situaba hacia los soportales y otro día junto a la fuente. Me ha mandado a Remei, y voy esta tarde cuando abran el Ateneo."
+   ],
+   "accion": "buscar",
+   "pensamiento": "El Ateneo no abre hasta esta tarde y no voy a esperar sentada. Bajo al Rincón a tomar algo caliente y a preguntarle a Pep por las teselas de la plaza, que lleva aquí toda la vida. Tengo las piernas flojas, pero el cuerpo me pide moverme antes de ir al Sanatorio.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "casa_jordi",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 7,
@@ -1349,16 +1369,19 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Son las siete y he dormido mal. Bajo al Rincón antes de ir al Registro a tomarme un café con leche y a preguntarle a Pep si se acuerda de algún otro nombre de aquellos años, un papel de turnos o un recibo, lo que sea. Lo del sueño no se lo cuento; ya tengo bastante con la casilla en blanco.",
+    "(07:00) Anotas en Café del Rincón: Pregunta pendiente a Pep: otro nombre, un papel de turnos o un recibo de aquellos años."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Son las siete y he dormido mal. Bajo al Rincón antes de ir al Registro a tomarme un café con leche y a preguntarle a Pep si se acuerda de algún otro nombre de aquellos años, un papel de turnos o un recibo, lo que sea. Lo del sueño no se lo cuento; ya tengo bastante con la casilla en blanco.",
    "consulta": null
   },
   "adria": {
-   "lugar": "casa_adria",
+   "lugar": "cafe",
    "estado": {
     "energia": 3,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 9,
     "apertura": 10,
     "soledad": 0
@@ -1433,7 +1456,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pep me sirvió la tostada sin hacer preguntas, y con él se está tranquilo, aunque del Sanatorio no sabe más que yo."
+     "opinion": "Pep es de los que te ponen el cortado y te dejan en paz, y a estas horas se agradece."
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
@@ -1441,7 +1464,7 @@
     },
     "anselm": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Retiró lo de la costumbre sin ponerse digno y me gustó. Me debe una explicación de lo de esta mañana, y tengo curiosidad."
+     "opinion": "Me trata de usted y me explica las cosas con paciencia, sin hacerme sentir tonto, y se nota que no suelta nada que no pueda sostener."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -1505,14 +1528,17 @@
    "saberes": [
     "Elisenda me ha contado que, según los papeles del Ateneo, el pabellón 6 se reservaba para los enfermos que oyen, y que en la sección de los planos sale un sótano que no aparece en las plantas."
    ],
-   "plan": "Dormir lo que pueda al salir de guardia, rellenar la hoja del AS-7-05 con mi nombre en el Ateneo y estar a las nueve en el libro.",
+   "plan": "Dormir un rato y esta noche, desde la galería, apuntar con la hora el color de la luz de las tres y si se mueve o está quieta, sin adornos. Luego contárselo a Anselm.",
    "sueno": "Estoy en el banco del ciprés, pero detrás hay una ventana, y sé que no debería haberla. Una golondrina entra y sale por ella con un hilo de romero en el pico. Dentro, alguien escribe a la luz de una lámpara de aceite, de espaldas, y yo oigo la pluma rascar el papel. Quiero acercarme, pero el banco se hunde despacio en el suelo, como si debajo hubiera una escalera. Clara pasa con la regadera y me dice que cuente las flores otra vez. Las cuento: salen siete, luego doce, luego ninguna. La pluma deja de rascar. Se vuelve la luz, y me despierto antes de ver la cara.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Ni dormido ni despierto, con el turno todavía en el cuerpo. El archivo está cerrado hasta la tarde, así que no voy a poder rellenar nada en el Ateneo; me paso por el Rincón, me tomo el segundo café y se lo pregunto a Pep, que a estas horas lo sabe todo de quién entra. Luego a casa a dormir de verdad.",
+    "(07:00) Conversación con Anselm Roca, Pep Llorens en Café del Rincón. Te quedas con esto: Anselm me ha explicado lo de los folios: el corte del 28 está hecho con regla, a propósito, y el 29 no salta en la numeración, así que quien cortó y quien foliaba se entendían o son la misma mano. Le he prometido apuntar esta noche hora, color y movimiento de la luz de las tres, sin adornar."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Ni dormido ni despierto, con el turno todavía en el cuerpo. El archivo está cerrado hasta la tarde, así que no voy a poder rellenar nada en el Ateneo; me paso por el Rincón, me tomo el segundo café y se lo pregunto a Pep, que a estas horas lo sabe todo de quién entra. Luego a casa a dormir de verdad.",
    "consulta": null
   }
  },
@@ -1533,7 +1559,7 @@
  ],
  "lugares": {
   "mercado": {
-   "carga": 14.57
+   "carga": 15.57
   },
   "campanario": {
    "carga": 5.63
@@ -1542,10 +1568,10 @@
    "carga": 1.53
   },
   "ateneo": {
-   "carga": 22.4
+   "carga": 24.4
   },
   "cafe": {
-   "carga": 30.88
+   "carga": 45.879999999999995
   },
   "juderia": {
    "carga": 6.0
@@ -1557,16 +1583,16 @@
    "carga": 0.0
   },
   "casino": {
-   "carga": 0.0
+   "carga": 1.0
   },
   "teatro": {
    "carga": 0.0
   },
   "estacion": {
-   "carga": 11.52
+   "carga": 12.52
   },
   "sanatorio": {
-   "carga": 25.47
+   "carga": 26.47
   },
   "cementerio": {
    "carga": 0.0
@@ -1584,13 +1610,13 @@
    "carga": 0.7
   },
   "casa_tomas": {
-   "carga": 5.66
+   "carga": 6.66
   },
   "casa_marta": {
    "carga": 2.22
   },
   "casa_gabriel": {
-   "carga": 3.06
+   "carga": 6.0600000000000005
   },
   "casa_anselm": {
    "carga": 1.77
@@ -1899,21 +1925,43 @@
     "titulo": "Vecinos de la Judería hablan de las campanadas con poniente",
     "texto": "Algunos vecinos de la Judería comentan que, cuando sopla poniente, las campanadas de Santa María del Campanario suenan más tarde de lo habitual. El párroco, el padre Joaquín, no ha querido pronunciarse y se ha limitado a recordar que el reloj fue revisado el pasado otoño. La costumbre sigue viva entre las familias de más edad del barrio."
    }
+  ],
+  "5": [
+   {
+    "seccion": "Cultura",
+    "titulo": "Estreno de «El agua muerta» en el Teatro de las Musas",
+    "texto": "La compañía local estrena esta noche en el Teatro de las Musas «El agua muerta», una obra sobre la riada de la rambla de 1874, que dejó unos treinta muertos. Las funciones serán los viernes y sábados de esta semana. El director, que no ha querido dar su nombre antes del estreno, explica que encontró el texto en una caja del Ateneo de Suer y que lo ha ido adaptando durante los últimos meses. Las entradas se pueden comprar en taquilla desde las siete de la tarde."
+   },
+   {
+    "seccion": "Ciudad",
+    "titulo": "Viernes cubierto y sin lluvia prevista",
+    "texto": "El cielo estará cubierto durante toda la jornada, con una temperatura de 10 grados y sensación térmica de 9. El viento soplará flojo, a unos 7 kilómetros por hora. Por otra parte, el Ayuntamiento recuerda que la antigua consigna de la calle de la Estación, cerrada desde que se modernizó la estación, puede cederse para usos culturales a quien lo solicite por escrito en el registro municipal."
+   },
+   {
+    "seccion": "Sociedad",
+    "titulo": "Los jardines del Sanatorio de San Rafael siguen abiertos al público",
+    "texto": "Los jardines del antiguo Sanatorio de San Rafael permanecen abiertos a paseantes en horario de mañana y tarde. Los pabellones siguen cerrados desde el cierre parcial de 2003 y no hay previsión de nuevas obras. Los trabajos de la jardinería municipal esta semana se centran en la poda de los olmos del paseo central. Quien quiera visitar el recinto puede hacerlo sin cita previa."
+   },
+   {
+    "seccion": "Rumores",
+    "titulo": "Vecinos preguntan por las campanadas de la torre",
+    "texto": "Algunos vecinos de la zona vieja comentan que esta noche podrían oírse las trece campanadas de Santa María del Campanario, el fenómeno que dicen que aparece cuando sopla poniente. Desde la parroquia no han confirmado nada y recuerdan que la torre está abierta a las visitas los sábados. Según la tradición, el dato se sabe solo por quien ha estado allí en la hora exacta, algo que la redacción no ha podido comprobar."
+   }
   ]
  },
  "tiempo": {
-  "temp": 11,
-  "sensacion": 10,
+  "temp": 10,
+  "sensacion": 9,
   "descripcion": "cubierto",
   "categoria": "nubes",
-  "viento": 6,
+  "viento": 7,
   "real": true
  },
  "flags": {},
  "pares": {
   "adria": "D1-alba",
   "anselm": "D4-tarde",
-  "marta": "D4-comida",
+  "marta": "D5-alba",
   "clara|marta": "D1-manana",
   "elisenda": "D4-noche",
   "clara|tomas": "D2-noche",
@@ -1930,14 +1978,15 @@
   "anselm|marta|tomas": "D3-mediodia",
   "adria|tomas": "D3-comida",
   "anselm|elisenda": "D4-manana",
-  "clara": "D3-tarde",
+  "clara": "D5-alba",
   "jordi|marta|tomas": "D3-tarde",
   "adria|anselm|elisenda": "D3-tarde",
   "tomas": "D4-comida",
-  "elisenda|marta": "D4-tarde"
+  "elisenda|marta": "D4-tarde",
+  "adria|anselm": "D5-alba"
  },
  "ultimo_susurro": null,
- "contador_eventos": 795,
+ "contador_eventos": 822,
  "iniciativas": [],
  "locales": {},
  "visiones": [
@@ -1982,6 +2031,12 @@
    "bloque": "mediodia",
    "quien": "adria",
    "titulo": "El cristal nuevo entre los viejos"
+  },
+  {
+   "dia": 5,
+   "bloque": "alba",
+   "quien": "marta",
+   "titulo": "Pasos de dos en dos"
   }
  ],
  "anomalia_dia": 4,
