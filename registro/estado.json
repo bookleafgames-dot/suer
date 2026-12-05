@@ -47,18 +47,19 @@
   "D6-mediodia",
   "D6-comida",
   "D6-tarde",
-  "D6-crepusculo"
+  "D6-crepusculo",
+  "D6-noche"
  ],
  "saltados": [],
  "coste": {
-  "usd": 23.0003,
-  "llamadas": 1966,
+  "usd": 23.1646,
+  "llamadas": 1989,
   "por_tipo": {
    "noticias": 0.0144,
-   "decision": 0.6313,
+   "decision": 0.6476,
    "obra": 0.4737,
-   "contemplacion": 0.7113,
-   "conversacion": 11.1528,
+   "contemplacion": 0.7533,
+   "conversacion": 11.2585,
    "vision": 0.1895,
    "anomalia": 0.0926,
    "tertulia": 4.1646,
@@ -68,10 +69,10 @@
    "archivo": 2.8301
   },
   "tokens": {
-   "entrada": 6622962,
-   "salida": 1064000,
-   "cache_leida": 7906684,
-   "cache_escrita": 4187071
+   "entrada": 6712674,
+   "salida": 1073443,
+   "cache_leida": 7970908,
+   "cache_escrita": 4263578
   }
  },
  "agentes": {
@@ -345,14 +346,17 @@
     "(14:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Me he comido dos tostadas con aceite en el Rincón y Pep me ha dejado en paz con lo mío. Ya se sabe en el café lo de la puerta baja de la calle del Pozo, y no sé quién lo ha ido contando. Con las cuatro tengo que ir a verla otra vez.",
     "(16:30) Caminas en La Judería. Piensas: Son más de las cuatro y media y sigo en el Rincón con el café frío. Voy a la calle del Pozo a ver si Isaac ya está allí; si no, miraré yo sola el dintel, aunque sin su papel no sé qué voy buscando.",
     "(19:00) Buscas a alguien en La Judería. Piensas: Son casi las siete y no ha aparecido. Me quedé esperando en el Pozo hasta que me pudieron las piernas, y luego volví a casa con el dintel en la cabeza sin haberlo mirado bien. Voy a buscarlo por la Judería antes de que refresque; quiero saber si se olvidó o si pasó algo que no me cuenta.",
-    "(19:00) Conversación con Isaac Abenafia en La Judería. Te quedas con esto: Isaac me esperó mal pero me trató bien: me apuntó su teléfono y me fue avisando de los adoquines. Me ha dicho que la cruz de su bisabuelo es más apretada y rápida que el nombre de la calle, y quiero mirar si la mano es la misma cuando lleguemos al dintel."
+    "(19:00) Conversación con Isaac Abenafia en La Judería. Te quedas con esto: Isaac me esperó mal pero me trató bien: me apuntó su teléfono y me fue avisando de los adoquines. Me ha dicho que la cruz de su bisabuelo es más apretada y rápida que el nombre de la calle, y quiero mirar si la mano es la misma cuando lleguemos al dintel.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Caminas en La Judería. Piensas: Con el apagón no veo bien, pero iré despacio hasta la calle del Pozo y miraré el dintel con la linterna del móvil, sin prisa. Estoy agotada y no he comido bien; si no encuentro nada en diez minutos, me vuelvo a casa.",
+    "(21:30) Anotas en La Judería: El agua de la rambla sonaba muy cerca y la calle estaba en un silencio de pasillo, sin nada que ver todavía."
    ],
-   "accion": "buscar",
-   "pensamiento": "Son casi las siete y no ha aparecido. Me quedé esperando en el Pozo hasta que me pudieron las piernas, y luego volví a casa con el dintel en la cabeza sin haberlo mirado bien. Voy a buscarlo por la Judería antes de que refresque; quiero saber si se olvidó o si pasó algo que no me cuenta.",
+   "accion": "caminar",
+   "pensamiento": "Con el apagón no veo bien, pero iré despacio hasta la calle del Pozo y miraré el dintel con la linterna del móvil, sin prisa. Estoy agotada y no he comido bien; si no encuentro nada en diez minutos, me vuelvo a casa.",
    "consulta": null
   },
   "tomas": {
-   "lugar": "ateneo",
+   "lugar": "cafe",
    "estado": {
     "energia": 5,
     "animo": 10,
@@ -467,7 +471,7 @@
     },
     "isaac": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Prudente como pocos: no me dio una tonada que no se sabía, y sus preguntas me hacen mirar mejor el papel; me fío de él."
+     "opinion": "Un hombre cuidadoso y sin prisa; no promete más de lo que sabe y se ofrece a que otro mire lo que él ya lee de memoria."
     },
     "merce": {
      "hecho": "Os conocisteis esta semana.",
@@ -528,9 +532,10 @@
    "saberes": [
     "Clara dijo que las rosas silvestres tienen cinco pétalos y que una de seis sale de un compás, de mano de alguien. No lo había pensado así.",
     "Isaac Abenafia me ha dicho que una lengua de casa, aunque no la entiendas, se reconoce por la música, por cómo suben las frases y dónde se paran; de niño distinguía el rezo de su abuela de la regañina sin entender nada.",
-    "Isaac me dijo que su abuela cantaba cosas que ya no entendía ni ella y que la tonada seguía diciendo lo que tocaba, si llorar o callar; que la música se aguanta algo sin las palabras, aunque oír no es entender."
+    "Isaac me dijo que su abuela cantaba cosas que ya no entendía ni ella y que la tonada seguía diciendo lo que tocaba, si llorar o callar; que la música se aguanta algo sin las palabras, aunque oír no es entender.",
+    "Que el papel del bisabuelo de Isaac está en aljamía, o sea, letra hebrea con palabras castellanas (me lo dijo Isaac)."
    ],
-   "plan": "Después de comer, mirar la firma del papel de Isaac con la lupa junto a la ventana y contárselo a Mercè.",
+   "plan": "Mañana a las diez, en el taller, con luz del este y Mercè delante, desdoblar el papel despacio y mirar cómo carga la pluma el que escribió las iniciales, mientras Isaac me lee lo que pone.",
    "sueno": "Mercè encuaderna en la ventana sin levantar la vista y la puerta ya está abierta. Yo cuento pétalos sobre el cobre y siempre me salen seis, pero uno es de pan y se deshace en los dedos. Abajo, en la rambla, alguien habla en una lengua que no entiendo y sé que es de casa: sube, se para, vuelve a subir. Quiero preguntarle qué dice y me da vergüenza porque llevo las manos sucias de tinta. Mercè dice sin mirarme: «El compás lo has dejado en la tienda».",
    "contar_sueno": null,
    "susurro": null,
@@ -548,10 +553,13 @@
     "(16:30) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Con la sopa todavía en el cuerpo, me pongo junto a la ventana con la lupa y miro la firma del papel de Isaac, aunque no lo tengo delante; me acuerdo de lo que me describió y de lo que pregunté. Si no la puedo ver, por lo menos apunto las preguntas para cuando lo vea. Mercè dice que primero el pan, y tiene razón, pero el pan ya está hecho.",
     "(16:30) Trabajas en tu obra: «Cuaderno del taller, martes (tarde)».",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Me voy a la tertulia, que preguntan quién abre el Diario y eso me toca de cerca, que con la tinta no se juega. La lupa me la llevo en el bolsillo, pero no la saco delante de todos.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Hoy la tinta ha agarrado y la tarde ha ido bien. Me quedo con lo de dejar por escrito, antes de abrir nada, quién abre, quién mira y una palabra para parar. Lo del nudo flojo no prueba nada, pero no me gusta."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Hoy la tinta ha agarrado y la tarde ha ido bien. Me quedo con lo de dejar por escrito, antes de abrir nada, quién abre, quién mira y una palabra para parar. Lo del nudo flojo no prueba nada, pero no me gusta.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Buscas a alguien en Café del Rincón. Piensas: Con el apagón no veo ni la lupa, así que la firma tendrá que esperar. Isaac suele estar en el Rincón a estas horas; le pregunto por el papel de su bisabuelo, aunque sea de memoria. Si no está, me vuelvo a casa y Mercè me dice algo.",
+    "(21:30) Conversación con Isaac Abenafia en Café del Rincón. Te quedas con esto: Isaac traerá mañana a las diez el papel de su bisabuelo, doblado en cuatro y sin abrir de más. Está en aljamía: no lo leeré, pero la mano sí la miraré, y él me dirá lo que pone. Se lo dije a Mercè que se prepare."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Me voy a la tertulia, que preguntan quién abre el Diario y eso me toca de cerca, que con la tinta no se juega. La lupa me la llevo en el bolsillo, pero no la saco delante de todos.",
+   "accion": "buscar",
+   "pensamiento": "Con el apagón no veo ni la lupa, así que la firma tendrá que esperar. Isaac suele estar en el Rincón a estas horas; le pregunto por el papel de su bisabuelo, aunque sea de memoria. Si no está, me vuelvo a casa y Mercè me dice algo.",
    "consulta": null
   },
   "marta": {
@@ -782,14 +790,16 @@
     "(16:30) Buscas a alguien en Estación. Piensas: Isaac suele andar por la estación a estas horas, así que voy a verle antes de que se me acabe la energía. Le pregunto quién firma el informe de 1913 y qué tienen que ver los amigos de Burdeos con Quer, sin contarle más de lo necesario. Luego paso por el kiosco, que queda a cien metros, y miro quién cobra el aparcamiento.",
     "(16:30) Conversación con Isaac Abenafia en Estación. Te quedas con esto: Isaac no sabe nada del informe de 1913 ni de los amigos de Burdeos de Quer, pero me soltó que su familia llegó a Suer en 1913, el mismo año que Quer compra San Miguel, y de oídas, sin saber el porqué. Lo apunto como coincidencia y nada más. También vio un trozo de adoquín viejo junto al bordillo del aparcamiento del Continental, y me lo tengo que fotografiar antes de que lo asfalten.",
     "(19:00) Te quedas mirando en Estación. Piensas: Tengo la energía en dos y el archivo cerrado. Me quedo aquí en el solar del Continental, fotografío el adoquín del bordillo antes de que oscurezca y miro quién cobra en el kiosco del aparcamiento. Si me llega, paso un rato por la tertulia del Ateneo, y a las diez al taxi, que hoy es sábado y la gente sale tarde.",
-    "(19:00) Anotas en Estación: Quedan unos veinte adoquines con marca de cantero en el bordillo del solar, y el aparcamiento cobra 9 € el día."
+    "(19:00) Anotas en Estación: Quedan unos veinte adoquines con marca de cantero en el bordillo del solar, y el aparcamiento cobra 9 € el día.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Trabajas en Estación. Piensas: Dos horas de sueño y el turno de noche encima. Parada de la estación, tres coches esperando y el apagón del casco que ha dejado a medio Suer en la calle con linternas, así que la gente sale tarde y paga con tarjeta. Lo apunto: la hora, el destino de cada carrera y que nadie lleva maleta. Si alguien me pide ir al Continental le digo que no hay nada que ver, y mentiría a medias."
    ],
-   "accion": "contemplar",
-   "pensamiento": "Tengo la energía en dos y el archivo cerrado. Me quedo aquí en el solar del Continental, fotografío el adoquín del bordillo antes de que oscurezca y miro quién cobra en el kiosco del aparcamiento. Si me llega, paso un rato por la tertulia del Ateneo, y a las diez al taxi, que hoy es sábado y la gente sale tarde.",
+   "accion": "trabajar",
+   "pensamiento": "Dos horas de sueño y el turno de noche encima. Parada de la estación, tres coches esperando y el apagón del casco que ha dejado a medio Suer en la calle con linternas, así que la gente sale tarde y paga con tarjeta. Lo apunto: la hora, el destino de cada carrera y que nadie lleva maleta. Si alguien me pide ir al Continental le digo que no hay nada que ver, y mentiría a medias.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "ateneo",
+   "lugar": "casa_gabriel",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -997,14 +1007,16 @@
     "(14:00) Conversación con Isaac Abenafia en Café del Rincón. Te quedas con esto: Le he contado a Isaac lo de la lista de sesenta y tres con su «sesenta y dos y uno», y me ha hecho separar lo que vi de lo que supongo: el tachón de Rius es de otra tinta y la carta de Quer no la he visto. También le solté el sueño, y me dejó con la espina de revisar las otras hojas con lupa.",
     "(16:30) Trabajas en La Madriguera. Piensas: Son y media y me toca volver a la tienda, que el sábado algo se vende siempre y a esta hora ya se ha ido media clientela. Esta tarde llamo a Jordi sí o sí, que ya van dos días de excusas. Lo de la noche del 15 me sigue dando vueltas, aunque no sé si es la lista o que llevo el sueño atrasado.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Con la energía en los tobillos me apetece más la cama que una tertulia, pero no me la pierdo: lo del Diario y la tinta lo quiero soltar delante de Anselm y de Remei. Y mañana sí llamo a Jordi, aunque sea desde la puerta del Registro.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Me voy con cuatro líneas por escribir: quién abre, quién mira la tinta y una palabra de parada. Y con el nudo flojo de la caja de Remei, que no prueba nada pero me da vueltas, igual que el 1911."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Me voy con cuatro líneas por escribir: quién abre, quién mira la tinta y una palabra de parada. Y con el nudo flojo de la caja de Remei, que no prueba nada pero me da vueltas, igual que el 1911.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Te retiras en La Madriguera. Piensas: Con el apagón y la energía en los tobillos, lo que me pide el cuerpo es irme a casa por la calle Mayor sin linterna y subir al altillo. La lista y la noche del 15 se quedan para mañana, que el archivo abre cuando abre."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Con la energía en los tobillos me apetece más la cama que una tertulia, pero no me la pierdo: lo del Diario y la tinta lo quiero soltar delante de Anselm y de Remei. Y mañana sí llamo a Jordi, aunque sea desde la puerta del Registro.",
+   "accion": "retirarse",
+   "pensamiento": "Con el apagón y la energía en los tobillos, lo que me pide el cuerpo es irme a casa por la calle Mayor sin linterna y subir al altillo. La lista y la noche del 15 se quedan para mañana, que el archivo abre cuando abre.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "ateneo",
+   "lugar": "casa_anselm",
    "estado": {
     "energia": 4,
     "animo": 10,
@@ -1352,10 +1364,12 @@
     "(16:30) Trabajas en lo tuyo en Casa de Anselm. Piensas: Las rodillas han aguantado la escalera, y eso ya es algo. Saco los protocolos de mi abuelo, miro las escrituras de septiembre de 1913 y anoto una a una lo que dice cada una de la casa del Limonero, sin conclusiones todavía. Si la venta no nombra la calle, quiero saber si la omitió él o si se la dictaron; una tontería, quizá, pero lo apunto igualmente.",
     "(16:30) Trabajas en tu obra: «Protocolos de mi abuelo, septiembre de 1913».",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Iré a la tertulia como cada noche, aunque las rodillas no quieran la cuesta. Si saco el Limonero delante de todos me dirán que es una tontería, y puede que lo sea, pero no quiero volver a los protocolos de mi abuelo esta noche con la cabeza así.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Salí con las rodillas peor de lo que entré y con la sensación de que lo del nudo y la hoja de traslado, por pequeño que sea, es lo único concreto que hemos tenido hoy. Mañana recibo a Jordi y esta noche miraré mis protocolos con más atención de la que pensaba."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Salí con las rodillas peor de lo que entré y con la sensación de que lo del nudo y la hoja de traslado, por pequeño que sea, es lo único concreto que hemos tenido hoy. Mañana recibo a Jordi y esta noche miraré mis protocolos con más atención de la que pensaba.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Te retiras en Casa de Anselm. Piensas: Con el apagón en el casco antiguo y las rodillas como están, lo sensato es ir a casa por la calle sin farolas y no pensar en el Limonero hasta mañana. Si me da tiempo, miraré la escritura de septiembre con la lámpara de la mesa, aunque sé que a estas horas lo que más cuesta es no ver fantasmas en cada folio."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Iré a la tertulia como cada noche, aunque las rodillas no quieran la cuesta. Si saco el Limonero delante de todos me dirán que es una tontería, y puede que lo sea, pero no quiero volver a los protocolos de mi abuelo esta noche con la cabeza así.",
+   "accion": "retirarse",
+   "pensamiento": "Con el apagón en el casco antiguo y las rodillas como están, lo sensato es ir a casa por la calle sin farolas y no pensar en el Limonero hasta mañana. Si me da tiempo, miraré la escritura de septiembre con la lámpara de la mesa, aunque sé que a estas horas lo que más cuesta es no ver fantasmas en cada folio.",
    "consulta": null
   },
   "clara": {
@@ -1363,7 +1377,7 @@
    "estado": {
     "energia": 4,
     "animo": 10,
-    "inquietud": 9,
+    "inquietud": 10,
     "apertura": 10,
     "soledad": 0
    },
@@ -1576,14 +1590,17 @@
     "(16:30) Buscas a alguien en Ateneo. Piensas: Me quedan las piernas hechas polvo, pero Remei está en el Ateneo y prefiero preguntarle hoy por las signaturas que dejarlo para el domingo sin saber nada. Si ella tampoco sabe de dónde salen, lo apunto como duda y me voy a casa.",
     "(16:30) Conversación con Remei Gual en Ateneo. Te quedas con esto: Le he preguntado a Remei por las signaturas y me ha dicho que AS-5 y AS-7 son del Ateneo, pero que AS-2-SN no la reconoce ni sabe de ninguna carpeta sin catalogar de 1911. Mañana mira la estantería y preguntará a Jordi y a Adrià por el color de la cubierta. Yo lo dejo apuntado como duda, sin añadir nada.",
     "(19:00) Te retiras en Masía de Clara. Piensas: Me voy a casa a descansar las piernas, que no me sostienen. La tertulia la dejo para otro día, que hoy no tengo nada que aportar sobre el Diario. Mañana, si Remei dice algo de la cubierta, ya veré.",
-    "(19:00) Conversación con Laia Riera en Masía de Clara. Te quedas con esto: Cené sopa y queso en el porche con Laia, cansada de algo más que de las piernas. Le dije que el pabellón 6 me pesa y que mañana voy con luz a mirar el suelo de la galería; ella viene conmigo."
+    "(19:00) Conversación con Laia Riera en Masía de Clara. Te quedas con esto: Cené sopa y queso en el porche con Laia, cansada de algo más que de las piernas. Le dije que el pabellón 6 me pesa y que mañana voy con luz a mirar el suelo de la galería; ella viene conmigo.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Te quedas mirando en Masía de Clara. Piensas: Me siento en el porche con las piernas estiradas, que ya no me dan para más. Desde aquí se ve la ciudad abajo y se ha ido la luz del casco antiguo, por bloques, hasta quedar una franja oscura donde antes estaban las calles. La luna está menguando y apenas alumbra el camino. Mañana con luz, como le dije a Laia.",
+    "(21:30) Anotas en Masía de Clara: Se apagó el casco antiguo por bloques y desde el porche no se oyó nada de la ciudad."
    ],
-   "accion": "retirarse",
-   "pensamiento": "Me voy a casa a descansar las piernas, que no me sostienen. La tertulia la dejo para otro día, que hoy no tengo nada que aportar sobre el Diario. Mañana, si Remei dice algo de la cubierta, ya veré.",
+   "accion": "contemplar",
+   "pensamiento": "Me siento en el porche con las piernas estiradas, que ya no me dan para más. Desde aquí se ve la ciudad abajo y se ha ido la luz del casco antiguo, por bloques, hasta quedar una franja oscura donde antes estaban las calles. La luna está menguando y apenas alumbra el camino. Mañana con luz, como le dije a Laia.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "ateneo",
+   "lugar": "casa_jordi",
    "estado": {
     "energia": 4,
     "animo": 9,
@@ -1772,14 +1789,16 @@
     "(16:30) Trabajas en lo tuyo en Casa de Jordi. Piensas: Con la energía en cuatro y la cabeza llena de Baldiri, no voy a ver nada en el archivo que no vea mañana con más calma. Me siento aquí, paso a limpio las fichas de hoy, pongo a Baldiri con certeza baja y la fuente de Pep, y dejo la hoja de 1913 para cuando la tenga delante.",
     "(16:30) Trabajas en tu obra: «Fichas del martes, a limpio».",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo la energía por los suelos, pero la tertulia es esta noche y la pregunta del Diario es la mía de siempre: sin la firma de Anselm no lo abro. Iré a escuchar, pediré que me digan qué día y con quién, y el Baldiri lo dejo con certeza baja hasta que haya papel.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Salgo con tres cosas en ficha: primero hay que encontrar el Diario, luego fijar por escrito quién abre, quién mira y la palabra de parada, y el nudo flojo con la hoja de traslado que falta, que no prueba nada pero va anotado con hora. Mañana a las nueve, a casa de Anselm, y sigo sin saber cómo plantearle lo del nombre."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Salgo con tres cosas en ficha: primero hay que encontrar el Diario, luego fijar por escrito quién abre, quién mira y la palabra de parada, y el nudo flojo con la hoja de traslado que falta, que no prueba nada pero va anotado con hora. Mañana a las nueve, a casa de Anselm, y sigo sin saber cómo plantearle lo del nombre.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Te retiras en Casa de Jordi. Piensas: Con el apagón del casco antiguo y la energía en cuatro, no me quedo aquí a mirar fichas a oscuras. Vuelvo a casa, le digo a Anna dónde he estado y lo de la hoja de 1913 lo dejo para mañana a las nueve, antes de ir a casa de Anselm."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo la energía por los suelos, pero la tertulia es esta noche y la pregunta del Diario es la mía de siempre: sin la firma de Anselm no lo abro. Iré a escuchar, pediré que me digan qué día y con quién, y el Baldiri lo dejo con certeza baja hasta que haya papel.",
+   "accion": "retirarse",
+   "pensamiento": "Con el apagón del casco antiguo y la energía en cuatro, no me quedo aquí a mirar fichas a oscuras. Vuelvo a casa, le digo a Anna dónde he estado y lo de la hoja de 1913 lo dejo para mañana a las nueve, antes de ir a casa de Anselm.",
    "consulta": null
   },
   "adria": {
-   "lugar": "ateneo",
+   "lugar": "juderia",
    "estado": {
     "energia": 3,
     "animo": 9,
@@ -1960,10 +1979,12 @@
     "(16:30) Buscas a alguien en Ateneo. Piensas: Me he dormido. Son casi las cinco y Remei me habrá esperado con el carrito libre y cara de no sorprenderse. No sé si la alarma sonó o la apagué medio dormido. Bajo al Ateneo con la libreta en el bolsillo a ver si la caja sigue donde estaba y si ella aún está allí.",
     "(16:30) Conversación con Remei Gual en Ateneo. Te quedas con esto: Me quedé dormido y llegué corriendo al Ateneo, pero Remei me esperaba con los guantes, el lápiz afilado y la lámpara verde. Abrí la caja despacio y el cordel estaba suelto, con un nudo flojo que ella dice que no dejó así el jueves, y eso me ha dejado inquieto.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Son las siete y tengo energía de pan mojado, pero la tertulia es aquí abajo y no me voy a subir a la cama sin oír qué dicen de lo del cordel. Si alguien sabe quién movió la caja, que lo diga, que yo ya no sé si el nudo flojo lo hice yo al cerrar.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Salí con la sensación de que hemos hablado mucho de abrir algo que ni sabemos si existe. Me quedo con lo de dejar por escrito quién abre y la palabra de parada, y con el nudo flojo, que apunté con hora aunque no prueba nada."
+    "(19:00) Tertulia en el Ateneo sobre «¿Quién consigue abrir el Diario, qué día, y con quién al lado para mirar la tinta?». Te llevas esto: Salí con la sensación de que hemos hablado mucho de abrir algo que ni sabemos si existe. Me quedo con lo de dejar por escrito quién abre y la palabra de parada, y con el nudo flojo, que apunté con hora aunque no prueba nada.",
+    "(21:30) Se comenta en la ciudad: Apagón en el casco antiguo.",
+    "(21:30) Caminas en La Judería. Piensas: Con el apagón no se ve el campanario, y eso me apetece más que irme a dormir con esta energía. Bajo a la Judería con la libreta en el bolsillo a ver qué se oye sin luz. Si me quedo en el sofá del Ateneo me duermo del todo."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Son las siete y tengo energía de pan mojado, pero la tertulia es aquí abajo y no me voy a subir a la cama sin oír qué dicen de lo del cordel. Si alguien sabe quién movió la caja, que lo diga, que yo ya no sé si el nudo flojo lo hice yo al cerrar.",
+   "accion": "caminar",
+   "pensamiento": "Con el apagón no se ve el campanario, y eso me apetece más que irme a dormir con esta energía. Bajo a la Judería con la libreta en el bolsillo a ver qué se oye sin luz. Si me quedo en el sofá del Ateneo me duermo del todo.",
    "consulta": null
   }
  },
@@ -1984,7 +2005,7 @@
  ],
  "lugares": {
   "mercado": {
-   "carga": 14.35
+   "carga": 16.35
   },
   "campanario": {
    "carga": 9.34
@@ -1996,10 +2017,10 @@
    "carga": 87.58
   },
   "cafe": {
-   "carga": 52.02
+   "carga": 54.02
   },
   "juderia": {
-   "carga": 24.9
+   "carga": 28.9
   },
   "puente": {
    "carga": 4.02
@@ -2014,7 +2035,7 @@
    "carga": 4.2
   },
   "estacion": {
-   "carga": 24.11
+   "carga": 24.61
   },
   "sanatorio": {
    "carga": 35.980000000000004
@@ -2041,16 +2062,16 @@
    "carga": 3.4
   },
   "casa_gabriel": {
-   "carga": 6.94
+   "carga": 7.94
   },
   "casa_anselm": {
-   "carga": 5.24
+   "carga": 6.24
   },
   "casa_clara": {
-   "carga": 3.7
+   "carga": 6.7
   },
   "casa_jordi": {
-   "carga": 7.58
+   "carga": 8.58
   },
   "casa_adria": {
    "carga": 3.37
@@ -2487,15 +2508,16 @@
   ]
  },
  "tiempo": {
-  "temp": 10,
-  "sensacion": 9,
+  "temp": 9,
+  "sensacion": 7,
   "descripcion": "nubes y claros",
   "categoria": "nubes",
-  "viento": 5,
+  "viento": 7,
   "real": true
  },
  "flags": {
-  "torre_abierta": true
+  "torre_abierta": true,
+  "apagon": true
  },
  "pares": {
   "adria": "D6-tarde",
@@ -2520,7 +2542,7 @@
   "clara": "D6-crepusculo",
   "jordi|marta|tomas": "D3-tarde",
   "adria|anselm|elisenda": "D3-tarde",
-  "tomas": "D6-comida",
+  "tomas": "D6-noche",
   "elisenda|marta": "D4-tarde",
   "adria|anselm": "D5-alba",
   "anselm|elisenda|tomas": "D5-mediodia",
@@ -2528,7 +2550,7 @@
   "adria|clara|jordi": "D6-manana"
  },
  "ultimo_susurro": null,
- "contador_eventos": 1131,
+ "contador_eventos": 1152,
  "iniciativas": [],
  "locales": {},
  "visiones": [
