@@ -41,18 +41,19 @@
   "D5-tarde",
   "D5-crepusculo",
   "D5-noche",
-  "D5-sueno"
+  "D5-sueno",
+  "D6-alba"
  ],
  "saltados": [],
  "coste": {
-  "usd": 19.7219,
-  "llamadas": 1639,
+  "usd": 20.1827,
+  "llamadas": 1697,
   "por_tipo": {
-   "noticias": 0.0119,
-   "decision": 0.5312,
-   "obra": 0.3519,
-   "contemplacion": 0.6492,
-   "conversacion": 8.9466,
+   "noticias": 0.0144,
+   "decision": 0.5463,
+   "obra": 0.3712,
+   "contemplacion": 0.6901,
+   "conversacion": 9.3294,
    "vision": 0.1895,
    "anomalia": 0.0926,
    "tertulia": 3.738,
@@ -62,21 +63,21 @@
    "archivo": 2.4711
   },
   "tokens": {
-   "entrada": 5478049,
-   "salida": 933716,
-   "cache_leida": 6538815,
-   "cache_escrita": 3597434
+   "entrada": 5646520,
+   "salida": 956735,
+   "cache_leida": 6807814,
+   "cache_escrita": 3675869
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "casa_elisenda",
+   "lugar": "juderia",
    "estado": {
     "energia": 3,
-    "animo": 8,
+    "animo": 9,
     "inquietud": 8,
     "apertura": 9,
-    "soledad": 1
+    "soledad": 0
    },
    "diario": [
     {
@@ -157,7 +158,7 @@
    "relaciones": {
     "anselm": {
      "hecho": "Hace treinta años, en el Ateneo. Compartís: tertulias, préstamos de libros.",
-     "opinion": "Sigue sin afirmar lo que no sabe, y en la Judería me trató con paciencia; me preocupa que ande tanto y sin cenar."
+     "opinion": "Un hombre de rodillas malas y paciencia buena, que reconoce sin dolor que no ha leído lo que no ha leído, y a quien da gusto contarle las cosas."
     },
     "adria": {
      "hecho": "Fue su profesora en el instituto. Compartís: algún café cuando se cruzan.",
@@ -321,14 +322,17 @@
     "Clara dijo que las rosas silvestres tienen cinco pétalos, así que una de seis no la da el campo y será dibujo de alguien con compás. No lo había pensado.",
     "Isaac me ha contado que en su familia se decía que volvieron a Suer para cerrar una puerta, y que su bisabuelo dejó escrita una calle y una llave."
    ],
-   "plan": "Ir temprano al archivo, comer algo antes, y ver con Anselm y Remei la AS-3-07 y la carta de Quer, apuntando yo misma lo que se saque esta vez.",
+   "plan": "Desayunar con Anselm en el Rincón y contarle la AS-3-07 entera, tal como la leí, antes de que él ponga sus adornos. Después, volver a mirar con calma cómo es de verdad la calle del Pozo.",
    "sueno": "Bajaba por la calle del Pozo y la puerta baja daba a un patio con un limonero sin hojas. Debajo, la tierra era un suelo de teselas con peces, y yo pisaba con cuidado. La gata iba delante, enfadada. Alguien, que no vi, iba echando habas negras por encima del hombro sin volverse. En el brocal del pozo había una llave, pero no la cogí porque no era mía. Se oyó una campana dando más veces de las que toca y desperté con hambre.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en La Judería. Piensas: El archivo está cerrado hasta el lunes, así que no voy a poder mirar la AS-3-07 con Anselm. Me voy a dar una vuelta por la Judería antes de que haya gente, a ver si la puerta baja de la calle del Pozo sigue donde la dejé anoche y si el sueño me ha dejado algo más que hambre.",
+    "(07:00) Conversación con Anselm Roca en La Judería. Te quedas con esto: Fui a mirar la puerta baja de la calle del Pozo con Anselm y resultó vieja: clavo con óxido de años, canto negro de humedad. Me alegré y me fastidié a la vez. Luego íbamos al Rincón y le empecé a contar la AS-3-07, lo de los Abenafia y la casa del Limonero."
+   ],
+   "accion": "caminar",
+   "pensamiento": "El archivo está cerrado hasta el lunes, así que no voy a poder mirar la AS-3-07 con Anselm. Me voy a dar una vuelta por la Judería antes de que haya gente, a ver si la puerta baja de la calle del Pozo sigue donde la dejé anoche y si el sueño me ha dejado algo más que hambre.",
    "consulta": null
   },
   "tomas": {
@@ -514,9 +518,12 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Primero el pan, que Mercè ya me ha dicho lo del compás. Acabo la tirada de Jordi y luego la rambla, que el sueño de la lengua me sigue dando vueltas, pero en ayunas no lo cuento.",
+    "(07:00) Trabajas en tu obra: «Tirada de Jordi, pruebas del lunes»."
+   ],
+   "accion": "obra",
+   "pensamiento": "Primero el pan, que Mercè ya me ha dicho lo del compás. Acabo la tirada de Jordi y luego la rambla, que el sueño de la lengua me sigue dando vueltas, pero en ayunas no lo cuento.",
    "consulta": null
   },
   "marta": {
@@ -719,13 +726,15 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Te retiras en Casa de Marta. Piensas: Dos horas de sueño y encima el sueño de la máquina de tickets y el andén sin tren. Me acuesto ya y a mediodía paso por el kiosco, que a esa hora hay más gente. Si sigo así no distingo un testigo de Pep."
+   ],
+   "accion": "retirarse",
+   "pensamiento": "Dos horas de sueño y encima el sueño de la máquina de tickets y el andén sin tren. Me acuesto ya y a mediodía paso por el kiosco, que a esa hora hay más gente. Si sigo así no distingo un testigo de Pep.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "casa_gabriel",
+   "lugar": "cafe",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -909,16 +918,19 @@
    ],
    "plan": "A las nueve estar en el Registro con Jordi, callarme mientras lee y preguntarle por el alquiler; luego mirar el «uno» con Isaac a la luz de la puerta, sin adelantar conclusiones.",
    "sueno": "Estoy en la librería, pero los estantes son camas de hospital con las sábanas muy tiradas. En cada una hay una caja de novelas del Oeste. Abro una y dentro hay una lista muy larga; cuento sesenta y dos nombres y cuando llego al final sigue habiendo uno más, pero no logro leer de quién es la letra. Jordi lee en voz alta desde el mostrador y yo tengo la boca llena de lentejas, así que me callo. Debajo de la puerta entra agua por la calle Mayor, tibia, y flota una rosa de seis pétalos. Alguien dice que ya es hora de cerrar y yo contesto que todavía no he terminado de contar.",
-   "contar_sueno": null,
+   "contar_sueno": "tertulia",
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Llego con la energía en los tobillos y la cabeza dando vueltas por el sueño. Ni Jordi ni el Registro hasta las nueve, así que primero un café con leche y algo de comer en el Rincón. Pep no me preguntará nada, que hoy me va bien.",
+    "(07:00) Anotas en Café del Rincón: Siete de la mañana, café y tostada, y nada raro que contar de momento."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Llego con la energía en los tobillos y la cabeza dando vueltas por el sueño. Ni Jordi ni el Registro hasta las nueve, así que primero un café con leche y algo de comer en el Rincón. Pep no me preguntará nada, que hoy me va bien.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "casa_anselm",
+   "lugar": "juderia",
    "estado": {
     "energia": 4,
     "animo": 10,
@@ -1020,7 +1032,7 @@
    "relaciones": {
     "elisenda": {
      "hecho": "Hace treinta años, en el Ateneo. Compartís: tertulias, préstamos de libros.",
-     "opinion": "Cansada y con la cabeza clara. Me dio la AS-3-07 sin darse importancia y sin burlarse de que yo no la hubiera leído. Mañana la miramos juntos."
+     "opinion": "Cansada pero muy clara de cabeza; no se deja adelantar y no adorna lo que lee, que es lo que hay que pedirle a quien lee un documento."
     },
     "gabriel": {
      "hecho": "Hace veinte años. Compartís: la tertulia del ateneo.",
@@ -1222,21 +1234,24 @@
     "Elisenda me contó que un centro de Barcelona pedía copia de lo que se observase en el Sanatorio, y que el papel solo dice «de Barcelona»; yo lo ignoraba.",
     "Elisenda me contó que en la AS-3-07 los Abenafia piden a Quer comprar la casa del Limonero y dejarla cerrada, porque en 1492 quedó algo abierto; Quer solo promete obedecer."
    ],
-   "plan": "Ir temprano al archivo con la lupa y leer con Elisenda la AS-3-07, y mirar de nuevo la tinta del folio 29 con Remei.",
+   "plan": "Ir con Elisenda al Rincón, tomar el café y dejar que me cuente la carta entera sin interrumpirla; luego apuntar en el cuaderno qué pidieron exactamente los Abenafia y buscar en los inventarios notaria",
    "sueno": "Estoy en el Ateneo, pero la escalera tiene los peldaños de la calle de las Columnas y subo sin dolor de rodillas, lo cual me escama. Remei me da una lupa y dice que no es la mía. En la mesa hay un folio con el número 29 y nada más, un cuadrado blanco bien escrito. Huele a limón. Al fondo del pasillo hay una puerta con una llave puesta, y yo sé que es de otra casa y que no debo girarla. Alguien empieza a escribir una palabra en el papel, de espaldas a mí, y me despierto antes de verla. Sobre el cristal de la ventana hay una luz pequeña, como a las tres.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en La Judería. Piensas: El archivo está cerrado hasta el lunes y no pienso quedarme en casa dando vueltas a la AS-3-07. Si Elisenda ha bajado a desayunar, le pido que la leamos juntos en una mesa; si no, Pep me dirá por dónde ha pasado.",
+    "(07:00) Conversación con Elisenda Vidal en La Judería. Te quedas con esto: Elisenda me corrigió con suavidad: la AS-3-07 la leyó ella sola, y yo se la había pedido como si fuera mía. Comprobamos la puerta baja de la calle del Pozo, que resultó vieja, con la madera negra de humedad y el clavo oxidado. Al final me dijo que Quer escribe que los Abenafia le pidieron comprar la casa del Limonero y dejarla cerrada, y eso me ronda."
+   ],
+   "accion": "buscar",
+   "pensamiento": "El archivo está cerrado hasta el lunes y no pienso quedarme en casa dando vueltas a la AS-3-07. Si Elisenda ha bajado a desayunar, le pido que la leamos juntos en una mesa; si no, Pep me dirá por dónde ha pasado.",
    "consulta": null
   },
   "clara": {
-   "lugar": "casa_clara",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 9,
     "apertura": 10,
     "soledad": 0
@@ -1373,7 +1388,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Pep es amable y no se inventa lo que no sabe: dice qué le contaron y qué duda, y se ofrece a preguntar a los viejos del casino."
+     "opinion": "Es amable y dice con claridad lo que sabe y lo que duda; me fío de él por eso, aunque se líe con los nombres."
     },
     "remei": {
      "hecho": "Os conocisteis esta semana.",
@@ -1414,18 +1429,21 @@
    "saberes": [
     "Adrià me contó que el registro de ingresos del Sanatorio de 1911, que leyó en el archivo del Ateneo, recoge el ingreso el 17 de abril de un médico de Suer, «E. R.», con estupor y alucinaciones auditivas tras una impresión, llevado por un tal J. Valls al pabellón 6."
    ],
-   "plan": "Ir al Ateneo con Remei a ver el libro de consultas y apuntar qué signaturas constan y cuáles no, y luego enseñarle a Elisenda la ventana del pabellón 6 desde el jardín.",
+   "plan": "Pasar por la panadería de Rosa a comprar pan y preguntarle, sin insistir, si su padre trabajó de noche en el Sanatorio. Mañana subir a la sierra por el barranco con el gorro, y contárselo a Pep el lun",
    "sueno": "Estoy en el Teatro, pero no hay butacas, solo tierra suelta, y no se ve a nadie. El foso está lleno de agua quieta y no la mueve el viento que entra por el techo. En el escenario hay un romero muy grande, floreciendo, y huele a diciembre. Me meto en el agua hasta los tobillos y está helada, pero no me da miedo. Al fondo hay una puerta tapiada con raíces que salen entre los ladrillos. Alguien ha escrito dos letras en la hoja de una planta, pero no consigo leerlas. Me despierto con los pies fríos.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: El Ateneo está cerrado hasta el lunes, así que no veo el libro de consultas hoy. Bajo al Rincón a preguntarle a Pep otra vez dónde decía su abuelo que estaba el mosaico, que lo ponía en dos sitios distintos, y a tomarme un café antes de hacer nada, que tengo las piernas como el viernes.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Pep me confundió con Marta a las siete, y quedamos en que el mosaico de su abuelo estaba junto a los soportales, no junto a la fuente. Me dio una tostada con aceite y me dijo que quizá el padre de Rosa, la de la panadería, fue enfermero en el Sanatorio, aunque él mismo no lo tiene claro."
+   ],
+   "accion": "buscar",
+   "pensamiento": "El Ateneo está cerrado hasta el lunes, así que no veo el libro de consultas hoy. Bajo al Rincón a preguntarle a Pep otra vez dónde decía su abuelo que estaba el mosaico, que lo ponía en dos sitios distintos, y a tomarme un café antes de hacer nada, que tengo las piernas como el viernes.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "casa_jordi",
+   "lugar": "cafe",
    "estado": {
     "energia": 4,
     "animo": 8,
@@ -1549,7 +1567,7 @@
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Buena persona y buen oído, pero rellena los huecos de memoria con lo que le suena. Todo lo que diga hay que ficharlo con certeza baja y buscarle un papel que lo respalde."
+     "opinion": "Buena persona y buen oído, pero rellena los huecos de memoria; lo que cuenta va a la ficha con certeza baja hasta que aparezca un papel."
     }
    },
    "cuaderno": [
@@ -1591,18 +1609,21 @@
    "saberes": [
     "Clara Montsant dijo que las rosas silvestres tienen cinco pétalos y que la de seis es de compás, es decir, dibujada por alguien; me lo apunto, porque ahí hay un dato que no tenía así de claro."
    ],
-   "plan": "A las nueve leer el Diario con Anselm a mi lado y fichar lo que salga; después, al mercado con Anna, contándole el resto por el camino.",
+   "plan": "Ir a casa de Anselm y preguntarle por Baldiri, a ver si le suena de algún papel. Esta tarde, en el archivo del Ateneo, buscar el nombre en los índices, y si encuentro algo, mirarlo también en el regis",
    "sueno": "Estoy en el registro, pero los anaqueles bajan en vez de subir. Anna me lleva de la mano por una escalera que no está en ningún plano. Abajo hay una sala con una piedra del tamaño de una mesa y encima, en vez de un libro, una ficha en blanco. Pep, detrás de la barra, me va dictando nombres: Baldiri, Baldiri, Baldiri. Yo los apunto todos con certeza baja. En la pared hay una rosa de seis pétalos y alguien ha dejado el compás sobre la piedra, todavía caliente. Quiero firmar la compraventa y no encuentro el sello.",
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Buscas a alguien en Café del Rincón. Piensas: He soñado con Baldiri toda la noche y no quiero llegar a casa de Anselm con la cabeza llena de nombres sueltos. Bajo al Rincón antes de las nueve y le pregunto a Pep de dónde sale ese nombre, si es algo que vio escrito o algo que le suena. Si no hay papel, lo fichó con certeza baja y se acabó.",
+    "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le pregunté a Pep por un Baldiri que me salió en el sueño. Dice que le suena de la barra, entre semana, dicho en voz baja por más de uno, y quizá por alguien que venía de la estación de madrugada. Todo con certeza baja, porque Pep rellena huecos con lo que le suena."
+   ],
+   "accion": "buscar",
+   "pensamiento": "He soñado con Baldiri toda la noche y no quiero llegar a casa de Anselm con la cabeza llena de nombres sueltos. Bajo al Rincón antes de las nueve y le pregunto a Pep de dónde sale ese nombre, si es algo que vio escrito o algo que le suena. Si no hay papel, lo fichó con certeza baja y se acabó.",
    "consulta": null
   },
   "adria": {
-   "lugar": "casa_adria",
+   "lugar": "cafe",
    "estado": {
     "energia": 3,
     "animo": 8,
@@ -1771,9 +1792,12 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
-   "pensamiento": "",
+   "hoy": [
+    "(07:00) Caminas en Café del Rincón. Piensas: Tengo energía de pan mojado y el sueño del formulario todavía pegado. Bajo al Rincón a por un cortado antes de decidir nada, que a Pep le da igual la hora y yo no soy persona hasta el segundo café.",
+    "(07:00) Anotas en Café del Rincón: El campanario naranja visto desde la puerta del Rincón, y el sueño del formulario que no sé de qué era."
+   ],
+   "accion": "caminar",
+   "pensamiento": "Tengo energía de pan mojado y el sueño del formulario todavía pegado. Bajo al Rincón a por un cortado antes de decidir nada, que a Pep le da igual la hora y yo no soy persona hasta el segundo café.",
    "consulta": null
   }
  },
@@ -1806,10 +1830,10 @@
    "carga": 48.58
   },
   "cafe": {
-   "carga": 37.02
+   "carga": 47.02
   },
   "juderia": {
-   "carga": 11.9
+   "carga": 15.9
   },
   "puente": {
    "carga": 3.02
@@ -1824,10 +1848,10 @@
    "carga": 4.2
   },
   "estacion": {
-   "carga": 16.11
+   "carga": 17.11
   },
   "sanatorio": {
-   "carga": 27.98
+   "carga": 28.98
   },
   "cementerio": {
    "carga": 0.0
@@ -1845,16 +1869,16 @@
    "carga": 0.49
   },
   "casa_tomas": {
-   "carga": 6.06
+   "carga": 7.06
   },
   "casa_marta": {
-   "carga": 1.9
+   "carga": 2.9
   },
   "casa_gabriel": {
-   "carga": 4.94
+   "carga": 5.94
   },
   "casa_anselm": {
-   "carga": 1.24
+   "carga": 2.24
   },
   "casa_clara": {
    "carga": 1.7
@@ -2229,14 +2253,36 @@
     "titulo": "Vecinos preguntan por las campanadas de la torre",
     "texto": "Algunos vecinos de la zona vieja comentan que esta noche podrían oírse las trece campanadas de Santa María del Campanario, el fenómeno que dicen que aparece cuando sopla poniente. Desde la parroquia no han confirmado nada y recuerdan que la torre está abierta a las visitas los sábados. Según la tradición, el dato se sabe solo por quien ha estado allí en la hora exacta, algo que la redacción no ha podido comprobar."
    }
+  ],
+  "6": [
+   {
+    "seccion": "Ciudad",
+    "titulo": "La Torre de las Seis Caras abre sus puertas este sábado",
+    "texto": "Como cada sábado, el padre Joaquín abrirá la Torre de las Seis Caras de Santa María del Campanario a las visitas, tanto por la mañana como por la tarde. La subida se hace por la escalera de caracol, así que se recomienda calzado cómodo y no llevar niños pequeños sin acompañante. El tiempo será casi despejado, con 8 grados y viento flojo, un día bueno para subir a la terraza."
+   },
+   {
+    "seccion": "Ciudad",
+    "titulo": "Apagón de dos horas en el casco antiguo",
+    "texto": "Una avería en la red eléctrica dejará sin luz durante dos horas el casco antiguo de Suer, desde la Judería hasta la calle Mayor y la zona de la calle de las Columnas. La compañía suministradora pide paciencia y recuerda que no hay que manipular los cuadros de las fincas. Los vecinos que necesiten medicación que requiera frío deben avisar a sus farmacias. El Ayuntamiento ha habilitado un teléfono de atención para incidencias."
+   },
+   {
+    "seccion": "Cultura",
+    "titulo": "El Ateneo revisa documentación del antiguo Sanatorio",
+    "texto": "La tertulia de los viernes del Ateneo de Suer se alargó anoche con el examen de documentos procedentes del antiguo Sanatorio de San Rafael. Según explicó la archivera Remei Gual, el grupo acordó criterios comunes para copiar y describir los papeles, y se comprometió a no publicar nada hasta cerrar la revisión. La sesión terminó pasadas las diez."
+   },
+   {
+    "seccion": "Rumores",
+    "titulo": "Se comenta un diario sin localizar",
+    "texto": "Circula por el Café del Rincón la noticia de que existiría un diario escrito por un médico del antiguo sanatorio. Quienes lo han oído dicen que nadie lo ha visto en persona y que todo procede de terceros. Desde el Ateneo no quieren confirmar ni desmentir la existencia del texto, y piden prudencia a quien tenga información al respecto."
+   }
   ]
  },
  "tiempo": {
   "temp": 8,
-  "sensacion": 7,
-  "descripcion": "despejado",
+  "sensacion": 6,
+  "descripcion": "casi despejado",
   "categoria": "sol",
-  "viento": 6,
+  "viento": 4,
   "real": true
  },
  "flags": {},
@@ -2248,7 +2294,7 @@
   "elisenda": "D5-comida",
   "clara|tomas": "D2-noche",
   "anselm|jordi": "D2-tarde",
-  "jordi": "D5-crepusculo",
+  "jordi": "D6-alba",
   "adria|clara": "D4-tarde",
   "anselm|marta": "D2-manana",
   "adria|elisenda|marta": "D2-mediodia",
@@ -2259,8 +2305,8 @@
   "clara|gabriel": "D3-mediodia",
   "anselm|marta|tomas": "D3-mediodia",
   "adria|tomas": "D3-comida",
-  "anselm|elisenda": "D5-noche",
-  "clara": "D5-manana",
+  "anselm|elisenda": "D6-alba",
+  "clara": "D6-alba",
   "jordi|marta|tomas": "D3-tarde",
   "adria|anselm|elisenda": "D3-tarde",
   "tomas": "D5-comida",
@@ -2270,7 +2316,7 @@
   "clara|elisenda": "D5-tarde"
  },
  "ultimo_susurro": null,
- "contador_eventos": 993,
+ "contador_eventos": 1019,
  "iniciativas": [],
  "locales": {},
  "visiones": [
