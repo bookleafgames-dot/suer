@@ -51,18 +51,19 @@
   "D6-noche",
   "D6-sueno",
   "D7-alba",
-  "D7-manana"
+  "D7-manana",
+  "D7-mediodia"
  ],
  "saltados": [],
  "coste": {
-  "usd": 24.4515,
-  "llamadas": 2102,
+  "usd": 24.8556,
+  "llamadas": 2147,
   "por_tipo": {
    "noticias": 0.0174,
-   "decision": 0.6796,
-   "obra": 0.4932,
-   "contemplacion": 0.7947,
-   "conversacion": 11.9625,
+   "decision": 0.6972,
+   "obra": 0.514,
+   "contemplacion": 0.8368,
+   "conversacion": 12.2857,
    "vision": 0.1895,
    "anomalia": 0.0926,
    "tertulia": 4.1646,
@@ -72,18 +73,18 @@
    "archivo": 2.8301
   },
   "tokens": {
-   "entrada": 7080825,
-   "salida": 1139869,
-   "cache_leida": 8443241,
-   "cache_escrita": 4461928
+   "entrada": 7243353,
+   "salida": 1155337,
+   "cache_leida": 8627562,
+   "cache_escrita": 4558210
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "juderia",
+   "lugar": "ateneo",
    "estado": {
     "energia": 3,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 8,
     "apertura": 9,
     "soledad": 0
@@ -212,7 +213,7 @@
     },
     "isaac": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Mira despacio, sin decir más de lo que ve y sin quitarle valor a un sueño; da gusto acompañarle y me gustaría ayudarle a encontrar su calle."
+     "opinion": "Es un hombre que pregunta con cuidado y no da por sentado nada, y que me ha enseñado el papel sin pedirme nada a cambio; me fío de él."
     }
    },
    "cuaderno": [
@@ -341,7 +342,7 @@
     "Isaac me ha contado que en su familia se decía que volvieron a Suer para cerrar una puerta, y que su bisabuelo dejó escrita una calle y una llave.",
     "Anselm me contó que en 1491 ya se hablaba de «la puerta que da abajo», y que su abuelo, notario, firmó en 1913 la escritura de la casa del Limonero, sin calle ni dueño anterior."
    ],
-   "plan": "Prestarle a Isaac las gafas o la linterna del móvil para mirar el dintel, y después ayudarle a buscar por los portales de la Judería el nombre de la calle de su bisabuelo.",
+   "plan": "Volver a la lista de congresistas protectores del Ateneo para mirar si Valls figura como socio o invitado y si el Rius está de la misma mano, y mirar el Rius con luz de lado. Después buscar en la Jude",
    "sueno": "Bajo por la calle del Pozo y no hay casas, hay árboles, y el dintel es una rama gruesa atravesada. Debajo hay una cruz pequeña, hecha con prisa. Ramon está en la puerta de la farmacia, que ahora es un cobertizo con peces en el suelo, y me da una llave envuelta en papel de estraza. «Esto no es tuyo, pero llévalo», dice. Se oye el agua muy cerca. La gata va delante y se para en cada adoquín, como si contara. Quiero mirar arriba y no me acuerdo de cómo se hace.",
    "contar_sueno": null,
    "susurro": null,
@@ -349,10 +350,12 @@
    "hoy": [
     "(07:00) Buscas a alguien en Plaza del Mercado. Piensas: Poco he dormido y tengo las piernas como de trapo, pero Isaac dijo a primera luz y a primera luz iré. Quiero ver la cruz con mis propios ojos antes de que se me olvide el sueño, que ya se me va.",
     "(09:30) Buscas a alguien en La Judería. Piensas: Son más de las nueve y media y Isaac no ha aparecido por la plaza. Me siento en un banco con las piernas de trapo, y si no está en la Judería iré yo sola hasta la calle del Pozo a mirar la cruz, aunque sea con este sueño que llevo encima.",
-    "(09:30) Conversación con Isaac Abenafia en La Judería. Te quedas con esto: He ido con Isaac a la calle del Pozo y él ha mirado la puerta baja, la piedra con la muesca y el dintel, donde cree ver un rasguño largo y vertical. Yo me he quedado apartada, y la cruz del sueño no la he podido concretar. Me ha contado que solo trae un papel de su bisabuelo con el nombre de una calle que ya no existe."
+    "(09:30) Conversación con Isaac Abenafia en La Judería. Te quedas con esto: He ido con Isaac a la calle del Pozo y él ha mirado la puerta baja, la piedra con la muesca y el dintel, donde cree ver un rasguño largo y vertical. Yo me he quedado apartada, y la cruz del sueño no la he podido concretar. Me ha contado que solo trae un papel de su bisabuelo con el nombre de una calle que ya no existe.",
+    "(12:00) Buscas a alguien en Ateneo. Piensas: Tengo las piernas de trapo y apenas he comido, pero le prometí a Isaac lo de la linterna y los portales. Si está en el Ateneo, me siento un rato con él y luego me voy a casa a dormir.",
+    "(12:00) Conversación con Isaac Abenafia en Ateneo. Te quedas con esto: Le conté a Isaac lo del informe del pabellón 6, el 17 de abril del 11 y el Rius tachado, y me hizo preguntas que yo no me había hecho: si Valls va de socio o de invitado y si la mano del Rius es la misma que la de los demás. Me ha dado un papel de su bisabuelo con la calle de los Tintoreros y una llave, y que volvieron a Suer en 1913 para cerrar una puerta; me he quedado sin decir nada un momento."
    ],
    "accion": "buscar",
-   "pensamiento": "Son más de las nueve y media y Isaac no ha aparecido por la plaza. Me siento en un banco con las piernas de trapo, y si no está en la Judería iré yo sola hasta la calle del Pozo a mirar la cruz, aunque sea con este sueño que llevo encima.",
+   "pensamiento": "Tengo las piernas de trapo y apenas he comido, pero le prometí a Isaac lo de la linterna y los portales. Si está en el Ateneo, me siento un rato con él y luego me voy a casa a dormir.",
    "consulta": null
   },
   "tomas": {
@@ -558,14 +561,15 @@
     "(07:00) Trabajas en lo tuyo en Taller de Tomàs. Piensas: Son las siete y el taller huele a aguarrás. Voy a tirar un par de pruebas de la plancha de Jordi que no me convencieron, y luego pienso en la firma del papel de Isaac, que la tengo en la cabeza desde anoche. Tengo la cabeza espesa, pero la mano va bien.",
     "(07:00) Trabajas en tu obra: «Cuaderno del taller, 7 h».",
     "(09:30) Buscas a alguien en La Judería. Piensas: Son las nueve y media y a las diez tengo que ver el papel de Isaac con la lupa. Isaac anda por la Judería a estas horas, así que voy a buscarlo y que me enseñe la firma, no lo que se acuerda de memoria.",
-    "(09:30) Conversación con Isaac Abenafia en La Judería. Te quedas con esto: Me he llevado a Isaac al taller para ver su papel con la lupa, sin tocarlo. Me ha dicho que la calle que ya no existe tiene nombre de oficio, 'de manos', y que lo tiene apuntado en la libreta. Yo ni sé qué calle es ni prometo nada."
+    "(09:30) Conversación con Isaac Abenafia en La Judería. Te quedas con esto: Me he llevado a Isaac al taller para ver su papel con la lupa, sin tocarlo. Me ha dicho que la calle que ya no existe tiene nombre de oficio, 'de manos', y que lo tiene apuntado en la libreta. Yo ni sé qué calle es ni prometo nada.",
+    "(12:00) Caminas en La Judería. Piensas: Isaac dice que la calle sin nombre se llamaba 'de manos' y lo tiene en la libreta. Voy a dar una vuelta por aquí antes de comer, a ver si algún muro o alguna puerta me dice algo. Si no, mañana le pido a Jordi el plano viejo del Arrabal."
    ],
-   "accion": "buscar",
-   "pensamiento": "Son las nueve y media y a las diez tengo que ver el papel de Isaac con la lupa. Isaac anda por la Judería a estas horas, así que voy a buscarlo y que me enseñe la firma, no lo que se acuerda de memoria.",
+   "accion": "caminar",
+   "pensamiento": "Isaac dice que la calle sin nombre se llamaba 'de manos' y lo tiene en la libreta. Voy a dar una vuelta por aquí antes de comer, a ver si algún muro o alguna puerta me dice algo. Si no, mañana le pido a Jordi el plano viejo del Arrabal.",
    "consulta": null
   },
   "marta": {
-   "lugar": "casa_marta",
+   "lugar": "estacion",
    "estado": {
     "energia": 2,
     "animo": 8,
@@ -793,10 +797,12 @@
    "ausente_hasta": null,
    "hoy": [
     "(07:00) Te retiras en Casa de Marta. Piensas: Tengo la energía en dos y el turno empieza esta noche. Me acuesto ya, con las persianas bajadas, y el sueño de la rosa lo apunto en el cuaderno y no le doy más vueltas.",
-    "(09:30) Duermes en Casa de Marta. Piensas: "
+    "(09:30) Duermes en Casa de Marta. Piensas: ",
+    "(12:00) Caminas en Estación. Piensas: Tengo la energía en dos y el turno empieza esta noche, así que bajo solo al kiosco del aparcamiento a ver quién cobra y cuánto, y vuelvo antes de comer. Si está cerrado, lo apunto igual y ya.",
+    "(12:00) Anotas en Estación: Aparcamiento de 31 plazas con máquina de una empresa que no conozco; kiosco cerrado sin cartel."
    ],
-   "accion": "duerme",
-   "pensamiento": "",
+   "accion": "caminar",
+   "pensamiento": "Tengo la energía en dos y el turno empieza esta noche, así que bajo solo al kiosco del aparcamiento a ver quién cobra y cuánto, y vuelvo antes de comer. Si está cerrado, lo apunto igual y ya.",
    "consulta": null
   },
   "gabriel": {
@@ -1009,10 +1015,11 @@
    "hoy": [
     "(07:00) Haces una visita en Café del Rincón. Piensas: Son las siete y he dormido fatal, pero el Registro no abre hasta el lunes y Jordi no es de los que se hacen rogar, así que voy a su casa con la copia de la lista. Que me diga si puede mirar algo del tachón sin tocar el papel, y si Rius tiene algo a su nombre. Lo del uno no me lo quito de la cabeza, y el sueño menos.",
     "(07:00) Conversación con Jordi Mas en Café del Rincón. Te quedas con esto: Mañana a las nueve, en el registro y con Remei delante, miramos el tachón con luz rasante. Jordi no me dio la razón de más: lo de Marta queda como «de oídas», y el informe de 1913 con el Sanatorio ya cerrado en 1912 me escama más que la hoja que falta. Eso lo he apuntado a lápiz, como suposición mía.",
-    "(09:30) Trabajas en La Madriguera. Piensas: Hoy el Registro está cerrado y el Ateneo también, así que me toca la tienda: ordenar las cajas de tebeos y abrir por la tarde, aunque tenga los tobillos hechos polvo. Esta noche hay tertulia y tengo que llevar el borrador de las cuatro líneas, así que mejor que no me pase el día dándole vueltas al uno sin nombre."
+    "(09:30) Trabajas en La Madriguera. Piensas: Hoy el Registro está cerrado y el Ateneo también, así que me toca la tienda: ordenar las cajas de tebeos y abrir por la tarde, aunque tenga los tobillos hechos polvo. Esta noche hay tertulia y tengo que llevar el borrador de las cuatro líneas, así que mejor que no me pase el día dándole vueltas al uno sin nombre.",
+    "(12:00) Trabajas en La Madriguera. Piensas: Tengo los tobillos hechos polvo y poca energía, así que me toca ordenar las cajas de tebeos y abrir por la tarde. Luego llevo el borrador de las cuatro líneas a la tertulia. El uno sin nombre me sigue dando vueltas, pero no me voy a pasar el día con él."
    ],
    "accion": "trabajar",
-   "pensamiento": "Hoy el Registro está cerrado y el Ateneo también, así que me toca la tienda: ordenar las cajas de tebeos y abrir por la tarde, aunque tenga los tobillos hechos polvo. Esta noche hay tertulia y tengo que llevar el borrador de las cuatro líneas, así que mejor que no me pase el día dándole vueltas al uno sin nombre.",
+   "pensamiento": "Tengo los tobillos hechos polvo y poca energía, así que me toca ordenar las cajas de tebeos y abrir por la tarde. Luego llevo el borrador de las cuatro líneas a la tertulia. El uno sin nombre me sigue dando vueltas, pero no me voy a pasar el día con él.",
    "consulta": null
   },
   "anselm": {
@@ -1140,7 +1147,7 @@
     },
     "jordi": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": "Viene mañana a las nueve con una pregunta de nombre que no quiso hacer en la tertulia. Tendré que pensar qué nombre será."
+     "opinion": "Mira con cuidado y dice cuándo no está seguro. Con la lupa en la mano se porta mejor que muchos paleógrafos que conocí."
     },
     "pep": {
      "hecho": "Os conocisteis esta semana.",
@@ -1360,7 +1367,7 @@
     "Elisenda me contó que un centro de Barcelona pedía copia de lo que se observase en el Sanatorio, y que el papel solo dice «de Barcelona»; yo lo ignoraba.",
     "Elisenda me contó que en la AS-3-07 los Abenafia piden a Quer comprar la casa del Limonero y dejarla cerrada, porque en 1492 quedó algo abierto; Quer solo promete obedecer."
    ],
-   "plan": "Terminar el desayuno con calma, leer lo del pleno y luego ir al archivo del Ateneo, como casi todas las mañanas.",
+   "plan": "Mañana a las nueve, con Jordi y la ficha, volver a mirar la tinta con la luz de la mañana y compararla con otros papeles del Sanatorio del archivo del Ateneo. Revisar también si hay otros documentos d",
    "sueno": "Estoy en la calle de las Columnas, pero las casas son las de la Judería. Mi abuelo, con su bata de notario, me dicta una escritura en latín. Cada vez que llega a la calle, el papel se raspa solo y queda un hueco blanco con forma de puerta baja. Yo escribo con la mano de otro. Abajo, detrás del clavo oxidado, alguien espera con paciencia, sin llamar. Mi abuelo dice que no hay que hacerle esperar y firma con una llave en lugar de pluma. Quiero preguntarle por la calle y solo me sale pedirle disculpas por las rodillas. Se apaga la lámpara.",
    "contar_sueno": null,
    "susurro": null,
@@ -1368,10 +1375,13 @@
    "hoy": [
     "(07:00) Buscas a alguien en Café del Rincón. Piensas: He dormido mal y las rodillas no me dejan bajar deprisa por la calle. Iré al Rincón a tomar algo caliente antes de que se llene; Pep me pondrá la tostada sin preguntar, y si cuenta cosas que ha oído, las escucharé sin apuntarlas como si fueran un documento.",
     "(07:00) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Desayuné en el Café del Rincón con la tostada crujiente, el tomate aparte y el periódico de ayer. Pep me contó, a su manera, que Marta vino sin haber dormido y que Adrià y Clara estuvieron hablando bajito el viernes, y que Clara traía mala cara. No le pregunté más, aunque me quedé con ello.",
-    "(09:30) Caminas en Casa de Anselm. Piensas: Hoy no abre el archivo, así que subo a casa despacio, con las rodillas como están, y busco entre los papeles de mi padre algo de don Anselmo Roca, notario. Que sea mi abuelo es suposición mía, y no lo diré hasta verlo escrito."
+    "(09:30) Caminas en Casa de Anselm. Piensas: Hoy no abre el archivo, así que subo a casa despacio, con las rodillas como están, y busco entre los papeles de mi padre algo de don Anselmo Roca, notario. Que sea mi abuelo es suposición mía, y no lo diré hasta verlo escrito.",
+    "(12:00) Trabajas en lo tuyo en Casa de Anselm. Piensas: Me quedo en casa con los papeles de mi padre, que es lo que tengo pendiente desde esta mañana. Si encuentro algo escrito de don Anselmo Roca, lo diré; hasta entonces, suposición.",
+    "(12:00) Trabajas en tu obra: «Ficha: papeles de mi padre, caja 3».",
+    "(12:00) Conversación con Jordi Mas en Casa de Anselm. Te quedas con esto: Jordi vino un domingo con una ficha del pabellón 6: un informe del director fechado en 1913, con el Sanatorio cerrado desde 1912. Miramos la fecha con la lupa de mi padre y no vi retoque en el 3. Si la fecha es del redactor, alguien siguió escribiendo desde un sitio cerrado, y no sé a quién se lo mandaba. Falta además la hoja adjunta, sin nota de salida."
    ],
-   "accion": "caminar",
-   "pensamiento": "Hoy no abre el archivo, así que subo a casa despacio, con las rodillas como están, y busco entre los papeles de mi padre algo de don Anselmo Roca, notario. Que sea mi abuelo es suposición mía, y no lo diré hasta verlo escrito.",
+   "accion": "obra",
+   "pensamiento": "Me quedo en casa con los papeles de mi padre, que es lo que tengo pendiente desde esta mañana. Si encuentro algo escrito de don Anselmo Roca, lo diré; hasta entonces, suposición.",
    "consulta": null
   },
   "clara": {
@@ -1379,7 +1389,7 @@
    "estado": {
     "energia": 3,
     "animo": 6,
-    "inquietud": 8,
+    "inquietud": 9,
     "apertura": 7,
     "soledad": 1
    },
@@ -1593,17 +1603,19 @@
     "(07:00) Te quedas mirando en Masía de Clara. Piensas: Tengo las piernas igual que ayer y poca cabeza. Hoy me quedo en casa: miro el huerto, riego los tiestos y dejo que se me asiente el sueño. Lo del 6 lo veo mañana, con luz y con Laia. Lo del sótano sigue siendo un dibujo en un plano.",
     "(07:00) Anotas en Masía de Clara: El perro se paró en la esquina del huerto y siguió sin ladrar.",
     "(09:30) Te quedas mirando en Masía de Clara. Piensas: Tengo poca energía, así que me quedo en casa. He regado los tiestos y la esquina del huerto sigue igual, el perro pasa de largo sin ladrar y yo no sé qué decirle. Esta tarde abren los jardines del Sanatorio, pero no pienso ir. Mañana, con Laia, a primera hora, al 6.",
-    "(09:30) Anotas en Masía de Clara: La esquina de la tapia sigue fría y sin hierba, y el perro no se acerca."
+    "(09:30) Anotas en Masía de Clara: La esquina de la tapia sigue fría y sin hierba, y el perro no se acerca.",
+    "(12:00) Te quedas mirando en Masía de Clara. Piensas: Me quedo en el huerto con el café frío. La esquina de la tapia sigue sin hierba y el perro no pasa por ahí. No tengo fuerzas para la tertulia de esta tarde ni para ir a los jardines del Sanatorio, así que lo miro desde aquí y espero a mañana.",
+    "(12:00) Anotas en Masía de Clara: La esquina de la tapia sigue pelada y el perro sigue sin pasar por ahí."
    ],
    "accion": "contemplar",
-   "pensamiento": "Tengo poca energía, así que me quedo en casa. He regado los tiestos y la esquina del huerto sigue igual, el perro pasa de largo sin ladrar y yo no sé qué decirle. Esta tarde abren los jardines del Sanatorio, pero no pienso ir. Mañana, con Laia, a primera hora, al 6.",
+   "pensamiento": "Me quedo en el huerto con el café frío. La esquina de la tapia sigue sin hierba y el perro no pasa por ahí. No tengo fuerzas para la tertulia de esta tarde ni para ir a los jardines del Sanatorio, así que lo miro desde aquí y espero a mañana.",
    "consulta": null
   },
   "jordi": {
    "lugar": "casa_anselm",
    "estado": {
     "energia": 4,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 8,
     "apertura": 7,
     "soledad": 0
@@ -1701,7 +1713,7 @@
     },
     "anselm": {
      "hecho": "Hace diez años. Compartís: la junta del ateneo.",
-     "opinion": "Firma de testigo y no de quien abre, y escribe el acta con precisión; con él al lado sí me atrevo."
+     "opinion": "Pregunta primero por la mano y la tinta antes de aventurar nada, y con él al lado me atrevo a mirar lo que a solas dejaría en un cajón."
     },
     "marta": {
      "hecho": "Os conocisteis esta semana.",
@@ -1781,7 +1793,7 @@
    "saberes": [
     "Clara Montsant dijo que las rosas silvestres tienen cinco pétalos y que la de seis es de compás, es decir, dibujada por alguien; me lo apunto, porque ahí hay un dato que no tenía así de claro."
    ],
-   "plan": "Mañana a las nueve, en el registro, buscar si Rius consta a su nombre y mirar el tachón con luz rasante junto a Gabriel y Remei. Preguntar a Marta de dónde sacó la signatura AS-7-03 y revisar por qué ",
+   "plan": "Mañana a las nueve vuelvo con Anselm y el resto del expediente. Mientras tanto reviso en el registro si hay algo del Sanatorio a nombre de alguien en 1913, y miro si en el expediente consta a quién ib",
    "sueno": "Estoy en un anaquel que no acaba y busco una ficha que lleva el nombre de Baldiri. Cada vez que la saco, es la de otra cosa: un basilisco con su epígrafe, una rosa de seis pétalos dibujada a compás, una llave sin casa. Pep, detrás de la barra, me sirve una coca de verduras en un estante y dice que le suena. Se va la luz y las fichas siguen legibles. En la última, la letra es la mía y pone «hoja de traslado: ver anaquel siguiente». Hay otro anaquel igual.",
    "contar_sueno": null,
    "susurro": null,
@@ -1789,14 +1801,16 @@
    "hoy": [
     "(07:00) Caminas en Café del Rincón. Piensas: A las siete no voy a llamar a casa de Anselm. Me tomo un café en el Rincón, miro las fichas del Baldiri otra vez con calma y ya iré a las nueve. El sueño no es un dato; lo apunto en el diario como sueño y nada más.",
     "(07:00) Conversación con Gabriel Puig en Café del Rincón. Te quedas con esto: Con Gabriel, en el Café del Rincón, quedamos en mirar mañana a las nueve el tachón del original con Remei delante. Me trajo lo de Marta (un E. R. y un J. Valls ingresados el 17 de abril de 1911) y lo dejé apuntado como «de oídas», porque yo no he visto ese registro. Lo que más me escama es un informe de 1913 sobre un Sanatorio que cerró en 1912.",
-    "(09:30) Haces una visita en Casa de Anselm. Piensas: Son las nueve y media y el registro está cerrado, así que lo de mañana es ya lo de hoy: llamo a casa de Anselm y le enseño la ficha del informe de 1913 antes de que se me enfríe el café. Lo del sueño lo apunto como sueño, y el Baldiri sigue en la ficha con certeza baja."
+    "(09:30) Haces una visita en Casa de Anselm. Piensas: Son las nueve y media y el registro está cerrado, así que lo de mañana es ya lo de hoy: llamo a casa de Anselm y le enseño la ficha del informe de 1913 antes de que se me enfríe el café. Lo del sueño lo apunto como sueño, y el Baldiri sigue en la ficha con certeza baja.",
+    "(12:00) Haces una visita en Casa de Anselm. Piensas: Estoy en casa de Anselm con el café ya frío y la ficha del informe de 1913 encima de la mesa. El Baldiri sigue con certeza baja, sin papel, así que no lo meto hasta que aparezca algo. Le enseño las fechas: el Sanatorio cerró en 1912 y el informe es de 1913. No sé si lo que tengo es curiosidad o nervios.",
+    "(12:00) Conversación con Anselm Roca en Casa de Anselm. Te quedas con esto: Le llevé a Anselm la ficha del informe de 1913 del pabellón 6 y, mirada con lupa, la fecha no tiene retoque: la cola del 3 es la misma que la del día y la tinta parece la misma. Sigue sin aparecer la hoja adjunta, y a Anselm le inquieta a quién se mandaban informes de un sitio ya cerrado. Quedamos en volver a verlo mañana con calma."
    ],
    "accion": "visitar",
-   "pensamiento": "Son las nueve y media y el registro está cerrado, así que lo de mañana es ya lo de hoy: llamo a casa de Anselm y le enseño la ficha del informe de 1913 antes de que se me enfríe el café. Lo del sueño lo apunto como sueño, y el Baldiri sigue en la ficha con certeza baja.",
+   "pensamiento": "Estoy en casa de Anselm con el café ya frío y la ficha del informe de 1913 encima de la mesa. El Baldiri sigue con certeza baja, sin papel, así que no lo meto hasta que aparezca algo. Le enseño las fechas: el Sanatorio cerró en 1912 y el informe es de 1913. No sé si lo que tengo es curiosidad o nervios.",
    "consulta": null
   },
   "adria": {
-   "lugar": "cafe",
+   "lugar": "casa_adria",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -1972,10 +1986,11 @@
    "hoy": [
     "(07:00) Te retiras en Ático de Adrià. Piensas: Llevo toda la noche de guardia y no tengo ni energía para el café. El sueño de la galería me sigue pegado: Remei con la lámpara verde, la piedra en el carrito y el 1911 que se me escurría por la mano. Antes de dormir lo apunto, que si no mañana no sé ni qué soñé.",
     "(09:30) Buscas a alguien en Café del Rincón. Piensas: Sin el segundo café no soy persona, y apenas he dormido. Bajo al Rincón a que Pep me ponga un cortado y me deje en paz un rato; el nudo de la caja y la hoja que no aparece me siguen dando vueltas, pero ahora no tengo cabeza para ordenarlos.",
-    "(09:30) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le conté a Pep lo del timbre que sonó solo en una habitación vacía y él me habló del tren de las 3:14, que según el del taxi sonó anoche, aunque ese bebe. Me quedo con las ganas de preguntarle a Clara cómo ve el Sanatorio de día."
+    "(09:30) Conversación con Pep Llorens en Café del Rincón. Te quedas con esto: Le conté a Pep lo del timbre que sonó solo en una habitación vacía y él me habló del tren de las 3:14, que según el del taxi sonó anoche, aunque ese bebe. Me quedo con las ganas de preguntarle a Clara cómo ve el Sanatorio de día.",
+    "(12:00) Te retiras en Ático de Adrià. Piensas: Me voy a casa a dormir un rato, que si sigo aquí me pongo a dar vueltas al nudo y no saco nada. A las cinco paso por el Sanatorio a ver si Clara anda con las rosas, antes del turno."
    ],
-   "accion": "buscar",
-   "pensamiento": "Sin el segundo café no soy persona, y apenas he dormido. Bajo al Rincón a que Pep me ponga un cortado y me deje en paz un rato; el nudo de la caja y la hoja que no aparece me siguen dando vueltas, pero ahora no tengo cabeza para ordenarlos.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa a dormir un rato, que si sigo aquí me pongo a dar vueltas al nudo y no saco nada. A las cinco paso por el Sanatorio a ver si Clara anda con las rosas, antes del turno.",
    "consulta": null
   }
  },
@@ -2005,13 +2020,13 @@
    "carga": 0.75
   },
   "ateneo": {
-   "carga": 61.31
+   "carga": 64.31
   },
   "cafe": {
    "carga": 44.81
   },
   "juderia": {
-   "carga": 25.23
+   "carga": 27.23
   },
   "puente": {
    "carga": 2.81
@@ -2026,10 +2041,10 @@
    "carga": 2.94
   },
   "estacion": {
-   "carga": 18.23
+   "carga": 21.23
   },
   "sanatorio": {
-   "carga": 27.19
+   "carga": 29.19
   },
   "cementerio": {
    "carga": 0.0
@@ -2041,7 +2056,7 @@
    "carga": 4.76
   },
   "registro": {
-   "carga": 9.75
+   "carga": 10.75
   },
   "casa_elisenda": {
    "carga": 0.34
@@ -2053,19 +2068,19 @@
    "carga": 3.88
   },
   "casa_gabriel": {
-   "carga": 6.06
+   "carga": 6.56
   },
   "casa_anselm": {
-   "carga": 6.37
+   "carga": 9.370000000000001
   },
   "casa_clara": {
-   "carga": 10.690000000000001
+   "carga": 13.690000000000001
   },
   "casa_jordi": {
    "carga": 6.01
   },
   "casa_adria": {
-   "carga": 3.36
+   "carga": 4.359999999999999
   },
   "local_pozo": {
    "carga": 0.0
@@ -2521,11 +2536,11 @@
   ]
  },
  "tiempo": {
-  "temp": 10,
-  "sensacion": 9,
+  "temp": 14,
+  "sensacion": 13,
   "descripcion": "nubes y claros",
   "categoria": "nubes",
-  "viento": 6,
+  "viento": 5,
   "real": true
  },
  "flags": {},
@@ -2534,9 +2549,9 @@
   "anselm": "D7-alba",
   "marta": "D6-tarde",
   "clara|marta": "D1-manana",
-  "elisenda": "D7-manana",
+  "elisenda": "D7-mediodia",
   "clara|tomas": "D2-noche",
-  "anselm|jordi": "D2-tarde",
+  "anselm|jordi": "D7-mediodia",
   "jordi": "D6-alba",
   "adria|clara": "D4-tarde",
   "anselm|marta": "D2-manana",
@@ -2561,7 +2576,7 @@
   "gabriel|jordi": "D7-alba"
  },
  "ultimo_susurro": null,
- "contador_eventos": 1223,
+ "contador_eventos": 1242,
  "iniciativas": [],
  "locales": {},
  "visiones": [
