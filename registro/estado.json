@@ -55,18 +55,19 @@
   "D7-mediodia",
   "D7-comida",
   "D7-tarde",
-  "D7-crepusculo"
+  "D7-crepusculo",
+  "D7-noche"
  ],
  "saltados": [],
  "coste": {
-  "usd": 26.3859,
-  "llamadas": 2277,
+  "usd": 26.5565,
+  "llamadas": 2304,
   "por_tipo": {
    "noticias": 0.0174,
-   "decision": 0.7469,
+   "decision": 0.7673,
    "obra": 0.5841,
-   "contemplacion": 0.9415,
-   "conversacion": 12.874,
+   "contemplacion": 0.9631,
+   "conversacion": 13.0025,
    "vision": 0.1895,
    "anomalia": 0.0926,
    "tertulia": 4.883,
@@ -76,15 +77,15 @@
    "archivo": 2.8301
   },
   "tokens": {
-   "entrada": 7804719,
-   "salida": 1209289,
-   "cache_leida": 9139247,
-   "cache_escrita": 4857759
+   "entrada": 7921767,
+   "salida": 1222948,
+   "cache_leida": 9236277,
+   "cache_escrita": 4927626
   }
  },
  "agentes": {
   "elisenda": {
-   "lugar": "ateneo",
+   "lugar": "casa_elisenda",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -362,14 +363,15 @@
     "(16:30) Anotas en Ateneo: El crujido del parqué junto a la tercera ventana, igual que hace cuarenta años.",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo las piernas de trapo y poca cabeza, pero la tertulia es esta noche y Adrià y Gabriel traen lo suyo. Diré lo del informe del pabellón 6 sin adornarlo, lo que dice el papel y lo que supongo yo por separado. Si me pesa mucho, me voy antes de los postres.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Salí de la tertulia con más dudas que certezas, y creo que está bien así. Me quedo con lo de Marta: que falten dos papeles distintos no quiere decir que sean el mismo hueco, y que Adrià traerá sus turnos mañana."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Salí de la tertulia con más dudas que certezas, y creo que está bien así. Me quedo con lo de Marta: que falten dos papeles distintos no quiere decir que sean el mismo hueco, y que Adrià traerá sus turnos mañana.",
+    "(21:30) Te retiras en Casa de Elisenda. Piensas: Tengo las piernas de trapo y la cabeza llena de Valls y del Rius tachado, y no me sale nada más. Me voy a casa, doy de cenar a la gata y lo escribo en el diario antes de que se me borre, que mañana ya lo miraré con luz."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo las piernas de trapo y poca cabeza, pero la tertulia es esta noche y Adrià y Gabriel traen lo suyo. Diré lo del informe del pabellón 6 sin adornarlo, lo que dice el papel y lo que supongo yo por separado. Si me pesa mucho, me voy antes de los postres.",
+   "accion": "retirarse",
+   "pensamiento": "Tengo las piernas de trapo y la cabeza llena de Valls y del Rius tachado, y no me sale nada más. Me voy a casa, doy de cenar a la gata y lo escribo en el diario antes de que se me borre, que mañana ya lo miraré con luz.",
    "consulta": null
   },
   "tomas": {
-   "lugar": "ateneo",
+   "lugar": "cafe",
    "estado": {
     "energia": 5,
     "animo": 10,
@@ -498,7 +500,7 @@
     },
     "isaac": {
      "hecho": "Os conocisteis esta semana.",
-     "opinion": "Un viejo cuidadoso que guarda el papel de su bisabuelo como oro y no promete más de lo que sabe; con él se puede ir despacio."
+     "opinion": "Un viejo cuidadoso que no dice más de lo que sabe y que no se deja llevar por lo que uno quiere oír; con él da gusto mirar despacio."
     },
     "merce": {
      "hecho": "Os conocisteis esta semana.",
@@ -562,7 +564,7 @@
     "Isaac me dijo que su abuela cantaba cosas que ya no entendía ni ella y que la tonada seguía diciendo lo que tocaba, si llorar o callar; que la música se aguanta algo sin las palabras, aunque oír no es entender.",
     "Que el papel del bisabuelo de Isaac está en aljamía, o sea, letra hebrea con palabras castellanas (me lo dijo Isaac)."
    ],
-   "plan": "Cuando Isaac lea el nombre en el taller, sacar el plano del Arrabal y mirar con la lupa, sin apoyarla, la firma y el corte del papel. Preguntar a Mercè si ha oído alguna vez de una calle así.",
+   "plan": "Mañana a media tarde ir a la puerta de la Judería con el cuaderno, quedar con Isaac y dibujar las dos rayas con su luz, fijándome en si una es más larga y a qué altura están.",
    "sueno": "Estoy en el taller y se va la luz, pero el cobre sigue brillando solo. Mercè tapa la sopa y no dice nada. Del papel de Isaac, doblado en cuatro, sale una tonada y la abuela canta sin que yo entienda ni una palabra. Sé que toca callar. Las letras hebreas caminan por la plancha como hormigas y se juntan en una rosa de seis pétalos. Alguien con un compás se ríe en la cornisa del Ateneo, sentado, con los pies colgando. Yo quiero preguntarle por la firma y no me sale la voz. La tinta agarra sola.",
    "contar_sueno": "merce",
    "susurro": null,
@@ -579,14 +581,16 @@
     "(16:30) Anotas en La Judería: La marca de 1874 me llega al hombro, un dedo más arriba, y junto a la muesca hay dos rayas finas que a mediodía no se veían.",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Mira, la marca de la riada me llega al hombro, un dedo más arriba de lo que me esperaba, y eso no me lo invento. Voy al Ateneo a la tertulia; quiero saber qué condiciones comprobó Rius en el sótano, porque la carta no lo dice y a mí eso me huele mal.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Salí de la tertulia sin saber dónde está el Diario y sin que nadie lo fingiera, que ya es algo. Y se me quedaron en la Judería las dos rayas junto a la muesca de la riada, que aún no he contado."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Salí de la tertulia sin saber dónde está el Diario y sin que nadie lo fingiera, que ya es algo. Y se me quedaron en la Judería las dos rayas junto a la muesca de la riada, que aún no he contado.",
+    "(21:30) Buscas a alguien en Café del Rincón. Piensas: Isaac suele estar en el Rincón a estas horas. Quiero ver si tiene la libreta a mano y si lo de la calle de manos lo tiene escrito o solo lo recuerda. Y le tengo que contar lo de las dos rayas junto a la muesca, que todavía no se lo he dicho a nadie. Estoy cansado, pero con eso no duermo igual.",
+    "(21:30) Conversación con Isaac Abenafia en Café del Rincón. Te quedas con esto: Le conté a Isaac lo de las dos rayas finas junto a la muesca de la puerta, que solo se ven con la luz de la tarde, y quedamos en mirarlas mañana a media tarde. Él me aclaró que lo de la calle lo leyó en un papel de su bisabuelo y que lo de «manos» no sabe de dónde sale; seguramente lo entendí mal yo."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Mira, la marca de la riada me llega al hombro, un dedo más arriba de lo que me esperaba, y eso no me lo invento. Voy al Ateneo a la tertulia; quiero saber qué condiciones comprobó Rius en el sótano, porque la carta no lo dice y a mí eso me huele mal.",
+   "accion": "buscar",
+   "pensamiento": "Isaac suele estar en el Rincón a estas horas. Quiero ver si tiene la libreta a mano y si lo de la calle de manos lo tiene escrito o solo lo recuerda. Y le tengo que contar lo de las dos rayas junto a la muesca, que todavía no se lo he dicho a nadie. Estoy cansado, pero con eso no duermo igual.",
    "consulta": null
   },
   "marta": {
-   "lugar": "ateneo",
+   "lugar": "estacion",
    "estado": {
     "energia": 2,
     "animo": 9,
@@ -822,14 +826,15 @@
     "(16:30) Te retiras en Casa de Marta. Piensas: Dos en energía y el turno a las diez. Jordi no abre hasta mañana y lo de Quer no se va a resolver con el móvil. Me voy a casa, bajo las persianas y apunto en el cuaderno lo de Isaac: 1913, Burdeos, «a cerrar una puerta». Si me duermo, me despierta el despertador; si no, ya está.",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo dos en energía y entro a las diez, pero es la última tertulia de la semana y quiero llevar por escrito lo de Quer: la carta de Londres, el «lo que se dijo y se oyó» y la hoja del 7-05 que se adjunta y no está. Una hora, luego a casa a dormir cuatro horas, que si no mañana no hay quien conduzca.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Todos fueron a una hacia la galería del 6 solo porque sonaba hueco, y eso me escama. Me llevo dos cosas pendientes: los turnos de Adrià con fechas y saber dónde estaba la caja la última vez, según quién."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Todos fueron a una hacia la galería del 6 solo porque sonaba hueco, y eso me escama. Me llevo dos cosas pendientes: los turnos de Adrià con fechas y saber dónde estaba la caja la última vez, según quién.",
+    "(21:30) Trabajas en Estación. Piensas: Dos en energía y el turno empieza a las diez. No he dormido casi nada, así que me voy directa a la parada de taxis de la estación, que de noche es donde sale la faena. De paso miro si el kiosco del aparcamiento ha puesto cartel, aunque lo dudo. Y si vuelve a salir alguien con maleta a las tres y pico, lo apunto."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo dos en energía y entro a las diez, pero es la última tertulia de la semana y quiero llevar por escrito lo de Quer: la carta de Londres, el «lo que se dijo y se oyó» y la hoja del 7-05 que se adjunta y no está. Una hora, luego a casa a dormir cuatro horas, que si no mañana no hay quien conduzca.",
+   "accion": "trabajar",
+   "pensamiento": "Dos en energía y el turno empieza a las diez. No he dormido casi nada, así que me voy directa a la parada de taxis de la estación, que de noche es donde sale la faena. De paso miro si el kiosco del aparcamiento ha puesto cartel, aunque lo dudo. Y si vuelve a salir alguien con maleta a las tres y pico, lo apunto.",
    "consulta": null
   },
   "gabriel": {
-   "lugar": "ateneo",
+   "lugar": "casa_gabriel",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -1047,14 +1052,15 @@
     "(16:30) Trabajas en tu obra: «Borrador para la tertulia».",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Voy al Ateneo con el borrador de las cuatro líneas y los tobillos como están. Lo del uno sin nombre me lo guardo a lápiz hasta que Isaac y Adrià hayan dicho lo suyo, que si lo suelto yo primero me monto otra película.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Me callé mis cuatro líneas y el 62 se quedó en el bolsillo, y al final no se leyó ni lo del nudo. Me llevo la pregunta de Marta, quién tenía la caja la última vez, que es lo que habría que haber apuntado desde el principio."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Me callé mis cuatro líneas y el 62 se quedó en el bolsillo, y al final no se leyó ni lo del nudo. Me llevo la pregunta de Marta, quién tenía la caja la última vez, que es lo que habría que haber apuntado desde el principio.",
+    "(21:30) Te retiras en La Madriguera. Piensas: Me vuelvo a la Madriguera a tumbarme con los tobillos en alto, que no doy más. Mañana a las nueve miramos el tachón con luz rasante, así que el uno sin nombre me lo llevo a la cama a lápiz, y si sueño otra vez con la cuenta, lo apunto antes de levantarme."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Voy al Ateneo con el borrador de las cuatro líneas y los tobillos como están. Lo del uno sin nombre me lo guardo a lápiz hasta que Isaac y Adrià hayan dicho lo suyo, que si lo suelto yo primero me monto otra película.",
+   "accion": "retirarse",
+   "pensamiento": "Me vuelvo a la Madriguera a tumbarme con los tobillos en alto, que no doy más. Mañana a las nueve miramos el tachón con luz rasante, así que el uno sin nombre me lo llevo a la cama a lápiz, y si sueño otra vez con la cuenta, lo apunto antes de levantarme.",
    "consulta": null
   },
   "anselm": {
-   "lugar": "ateneo",
+   "lugar": "casa_anselm",
    "estado": {
     "energia": 3,
     "animo": 7,
@@ -1416,14 +1422,15 @@
     "(16:30) Trabajas en tu obra: «Ficha: papeles de mi padre, caja 3».",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Bajo a la tertulia aunque las rodillas protesten, que el Ateneo está a cinco minutos. Llevo la fecha de 1913 y la escritura de 1491 en la cabeza, y no diré nada que no pueda enseñar en papel.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Hoy he dicho una sola cosa de provecho: que sin hoja solo consta que nadie lo anotó. Lo de la galería y el sótano me inquieta más de lo que he dejado ver, y lo atribuyo seguramente al plano de 1913, que todavía no sé leer."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Hoy he dicho una sola cosa de provecho: que sin hoja solo consta que nadie lo anotó. Lo de la galería y el sótano me inquieta más de lo que he dejado ver, y lo atribuyo seguramente al plano de 1913, que todavía no sé leer.",
+    "(21:30) Te retiras en Casa de Anselm. Piensas: Me voy a casa antes de que las rodillas decidan por mí. Mañana a las nueve miro con Jordi la tinta del 1913 a la luz de la mañana, y de esta noche no saco más que la fecha corregida que sigue sin estar corregida."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Bajo a la tertulia aunque las rodillas protesten, que el Ateneo está a cinco minutos. Llevo la fecha de 1913 y la escritura de 1491 en la cabeza, y no diré nada que no pueda enseñar en papel.",
+   "accion": "retirarse",
+   "pensamiento": "Me voy a casa antes de que las rodillas decidan por mí. Mañana a las nueve miro con Jordi la tinta del 1913 a la luz de la mañana, y de esta noche no saco más que la fecha corregida que sigue sin estar corregida.",
    "consulta": null
   },
   "clara": {
-   "lugar": "ateneo",
+   "lugar": "casa_clara",
    "estado": {
     "energia": 3,
     "animo": 6,
@@ -1650,18 +1657,19 @@
     "(16:30) Conversación con Adrià Bernat en Sanatorio. Te quedas con esto: Con Adrià he dado la vuelta al pabellón 6 por fuera y he encontrado, pegada a la galería de poniente, una franja de hierba amarilla y rala de un metro de ancho. No sé qué es todavía; hay que volver de día y mirarla de cerca.",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo la energía en el suelo, pero si me quedo en casa mañana llego al 6 sin haber dicho nada a nadie. Voy a la tertulia, cuento lo de la franja amarilla y la ventana hacia la torre, y escucho lo que traen Adrià y Gabriel.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Hoy hablé poco y fue suficiente. Me llevo la franja amarilla sin explicar, lo del sonido hueco que Marta puso en su sitio, y que mañana con Laia miro rejillas y hundimientos por fuera del 6."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Hoy hablé poco y fue suficiente. Me llevo la franja amarilla sin explicar, lo del sonido hueco que Marta puso en su sitio, y que mañana con Laia miro rejillas y hundimientos por fuera del 6.",
+    "(21:30) Te retiras en Masía de Clara. Piensas: Tengo la energía en el suelo y la cabeza con la franja amarilla. Vuelvo andando a casa por el camino de la Piedad, que me sirve de algo, y miro la esquina de la tapia si hay luz suficiente. Mañana a las siete con Laia, al 6, y de día."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo la energía en el suelo, pero si me quedo en casa mañana llego al 6 sin haber dicho nada a nadie. Voy a la tertulia, cuento lo de la franja amarilla y la ventana hacia la torre, y escucho lo que traen Adrià y Gabriel.",
+   "accion": "retirarse",
+   "pensamiento": "Tengo la energía en el suelo y la cabeza con la franja amarilla. Vuelvo andando a casa por el camino de la Piedad, que me sirve de algo, y miro la esquina de la tapia si hay luz suficiente. Mañana a las siete con Laia, al 6, y de día.",
    "consulta": null
   },
   "jordi": {
-   "lugar": "ateneo",
+   "lugar": "juderia",
    "estado": {
     "energia": 4,
     "animo": 10,
-    "inquietud": 8,
+    "inquietud": 9,
     "apertura": 7,
     "soledad": 0
    },
@@ -1854,14 +1862,16 @@
     "(16:30) Te retiras en Casa de Jordi. Piensas: El registro está cerrado hasta mañana y el expediente no me deja pensar. Estoy cansado, más de lo que quiero admitir. Me quedo en casa con Anna y a las nueve vuelvo con Anselm; lo del Baldiri sigue con certeza baja hasta que aparezca papel.",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Estoy cansado, pero si me quedo en casa Anna me va a preguntar por el expediente y acabaré dándole vueltas solo. Voy a la tertulia, me siento y escucho a Adrià y a Gabriel. Lo del Baldiri y la hoja de 1913 lo cuento con las fichas delante y sin adornos, y lo que no tenga papel se queda con certeza baja.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Me voy con la ficha de cuatro columnas, la de Marta incluida, y con la tarea de preguntar a Remei por el libro de salidas. También con la sensación incómoda de que nos pusimos de acuerdo demasiado deprisa."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Me voy con la ficha de cuatro columnas, la de Marta incluida, y con la tarea de preguntar a Remei por el libro de salidas. También con la sensación incómoda de que nos pusimos de acuerdo demasiado deprisa.",
+    "(21:30) Caminas en La Judería. Piensas: Son casi las diez menos cuarto y no tengo sueño, aunque estoy cansado. Voy a dar una vuelta por la Judería a despejarme y, de paso, a ver si los números de portal de la calle de la Bóveda coinciden con lo que tengo anotado. Si Anna me pregunta por el expediente, le digo que he salido a andar un rato, que es verdad.",
+    "(21:30) Anotas en La Judería: Una puerta sin número entre el 7 y el 9, tapiada y con la muesca de mezuzá todavía en el marco."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Estoy cansado, pero si me quedo en casa Anna me va a preguntar por el expediente y acabaré dándole vueltas solo. Voy a la tertulia, me siento y escucho a Adrià y a Gabriel. Lo del Baldiri y la hoja de 1913 lo cuento con las fichas delante y sin adornos, y lo que no tenga papel se queda con certeza baja.",
+   "accion": "caminar",
+   "pensamiento": "Son casi las diez menos cuarto y no tengo sueño, aunque estoy cansado. Voy a dar una vuelta por la Judería a despejarme y, de paso, a ver si los números de portal de la calle de la Bóveda coinciden con lo que tengo anotado. Si Anna me pregunta por el expediente, le digo que he salido a andar un rato, que es verdad.",
    "consulta": null
   },
   "adria": {
-   "lugar": "ateneo",
+   "lugar": "sanatorio",
    "estado": {
     "energia": 3,
     "animo": 10,
@@ -2044,10 +2054,11 @@
     "(16:30) Conversación con Clara Montsant en Sanatorio. Te quedas con esto: Fui con Clara por el lado de poniente y encontró una franja de hierba amarilla, de un metro de ancho, pegada a la galería, justo por donde suena hueco. Ya no me parece todo cosa del sueño, aunque todavía no sabemos qué es.",
     "(19:00) Se comenta en la ciudad: La última tertulia.",
     "(19:00) Vas a la tertulia en Ateneo. Piensas: Tengo la energía por los suelos, pero llevo escrito lo del nudo con la hora y quiero leérselo a Remei y a Jordi antes de que se me olvide qué fue exactamente. Luego tengo guardia a las diez, así que no me puedo quedar hasta tarde.",
-    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Me llevo la tarea de apuntar mañana los turnos del 6 con fechas, y la pregunta de si el vigilante rota o es siempre el mismo. Y que me quedé con el papel del nudo en el bolsillo sin leerlo, que casi me alivia."
+    "(19:00) Tertulia en el Ateneo sobre «¿Dónde puede estar el Diario y quién movió la caja sin dejar hoja de traslado? Que Adrià traiga lo del nudo por escrito y Gabriel el borrador de las cuatro líneas.». Te llevas esto: Me llevo la tarea de apuntar mañana los turnos del 6 con fechas, y la pregunta de si el vigilante rota o es siempre el mismo. Y que me quedé con el papel del nudo en el bolsillo sin leerlo, que casi me alivia.",
+    "(21:30) Trabajas en Sanatorio. Piensas: Tengo que irme ya, que entro a las diez y con esta energía no llego a las once. Llevo el papel del nudo en el bolsillo sin leer. Esta noche, en la galería del 6, miro dónde empieza el sonido hueco y cuánto dura, y lo apunto con la hora, sin escribir nada más. Con la luna menguante no se ve casi nada, así que me llevo la linterna."
    ],
-   "accion": "tertulia",
-   "pensamiento": "Tengo la energía por los suelos, pero llevo escrito lo del nudo con la hora y quiero leérselo a Remei y a Jordi antes de que se me olvide qué fue exactamente. Luego tengo guardia a las diez, así que no me puedo quedar hasta tarde.",
+   "accion": "trabajar",
+   "pensamiento": "Tengo que irme ya, que entro a las diez y con esta energía no llego a las once. Llevo el papel del nudo en el bolsillo sin leer. Esta noche, en la galería del 6, miro dónde empieza el sonido hueco y cuánto dura, y lo apunto con la hora, sin escribir nada más. Con la luna menguante no se ve casi nada, así que me llevo la linterna.",
    "consulta": null
   }
  },
@@ -2071,7 +2082,7 @@
    "carga": 12.45
   },
   "campanario": {
-   "carga": 7.54
+   "carga": 10.54
   },
   "casa_ferran": {
    "carga": 0.75
@@ -2080,10 +2091,10 @@
    "carga": 79.31
   },
   "cafe": {
-   "carga": 50.81
+   "carga": 52.81
   },
   "juderia": {
-   "carga": 33.230000000000004
+   "carga": 37.230000000000004
   },
   "puente": {
    "carga": 2.81
@@ -2098,10 +2109,10 @@
    "carga": 2.94
   },
   "estacion": {
-   "carga": 21.23
+   "carga": 21.73
   },
   "sanatorio": {
-   "carga": 32.19
+   "carga": 32.69
   },
   "cementerio": {
    "carga": 0.0
@@ -2116,7 +2127,7 @@
    "carga": 11.75
   },
   "casa_elisenda": {
-   "carga": 0.34
+   "carga": 1.34
   },
   "casa_tomas": {
    "carga": 8.74
@@ -2125,13 +2136,13 @@
    "carga": 4.88
   },
   "casa_gabriel": {
-   "carga": 7.56
+   "carga": 8.559999999999999
   },
   "casa_anselm": {
-   "carga": 11.370000000000001
+   "carga": 12.370000000000001
   },
   "casa_clara": {
-   "carga": 16.69
+   "carga": 17.69
   },
   "casa_jordi": {
    "carga": 10.01
@@ -2642,11 +2653,11 @@
   ]
  },
  "tiempo": {
-  "temp": 12,
-  "sensacion": 11,
-  "descripcion": "cubierto",
-  "categoria": "nubes",
-  "viento": 4,
+  "temp": 10,
+  "sensacion": 8,
+  "descripcion": "casi despejado",
+  "categoria": "sol",
+  "viento": 6,
   "real": true
  },
  "flags": {},
@@ -2673,7 +2684,7 @@
   "clara": "D6-crepusculo",
   "jordi|marta|tomas": "D3-tarde",
   "adria|anselm|elisenda": "D3-tarde",
-  "tomas": "D7-manana",
+  "tomas": "D7-noche",
   "elisenda|marta": "D4-tarde",
   "adria|anselm": "D5-alba",
   "anselm|elisenda|tomas": "D5-mediodia",
@@ -2682,7 +2693,7 @@
   "gabriel|jordi": "D7-alba"
  },
  "ultimo_susurro": null,
- "contador_eventos": 1305,
+ "contador_eventos": 1328,
  "iniciativas": [],
  "locales": {},
  "visiones": [
