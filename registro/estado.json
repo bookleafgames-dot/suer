@@ -57,12 +57,13 @@
   "D7-tarde",
   "D7-crepusculo",
   "D7-noche",
-  "D7-sueno"
+  "D7-sueno",
+  "D8-manana"
  ],
  "saltados": [],
  "coste": {
-  "usd": 28.4949,
-  "llamadas": 2330,
+  "usd": 30.048,
+  "llamadas": 2395,
   "por_tipo": {
    "noticias": 0.0174,
    "decision": 0.7673,
@@ -76,13 +77,14 @@
    "llegada": 0.0974,
    "cronica": 0.4689,
    "archivo": 2.8301,
-   "ensayo": 1.4568
+   "ensayo": 1.4568,
+   "final": 1.5534
   },
   "tokens": {
-   "entrada": 8268678,
-   "salida": 1332130,
-   "cache_leida": 9345682,
-   "cache_escrita": 4984368
+   "entrada": 8763467,
+   "salida": 1375433,
+   "cache_leida": 9662616,
+   "cache_escrita": 5069051
   }
  },
  "agentes": {
@@ -90,7 +92,7 @@
    "lugar": "casa_elisenda",
    "estado": {
     "energia": 2,
-    "animo": 8,
+    "animo": 9,
     "inquietud": 8,
     "apertura": 9,
     "soledad": 1
@@ -372,8 +374,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -381,7 +385,7 @@
    "lugar": "casa_tomas",
    "estado": {
     "energia": 5,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 7,
     "apertura": 8,
     "soledad": 0
@@ -590,8 +594,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -599,7 +605,7 @@
    "lugar": "casa_marta",
    "estado": {
     "energia": 2,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 10,
     "apertura": 5,
     "soledad": 0
@@ -832,8 +838,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -1054,8 +1062,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -1063,7 +1073,7 @@
    "lugar": "casa_anselm",
    "estado": {
     "energia": 3,
-    "animo": 7,
+    "animo": 8,
     "inquietud": 8,
     "apertura": 6,
     "soledad": 0
@@ -1433,8 +1443,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -1442,7 +1454,7 @@
    "lugar": "casa_clara",
    "estado": {
     "energia": 3,
-    "animo": 6,
+    "animo": 7,
     "inquietud": 9,
     "apertura": 7,
     "soledad": 0
@@ -1667,8 +1679,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -1676,7 +1690,7 @@
    "lugar": "casa_jordi",
    "estado": {
     "energia": 4,
-    "animo": 9,
+    "animo": 10,
     "inquietud": 9,
     "apertura": 7,
     "soledad": 0
@@ -1873,8 +1887,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   },
@@ -2061,8 +2077,10 @@
    "contar_sueno": null,
    "susurro": null,
    "ausente_hasta": null,
-   "hoy": [],
-   "accion": "duerme",
+   "hoy": [
+    "(09:30) En la sesión de clausura ha pasado esto: Son casi las once y en la sala de lectura nadie habla de nada importante. Pep ha mandado café con un camarero y Tomàs se queja de que está frío. Gabriel le da la razón, por llevar la contraria a Anselm, que no ha dicho nada. Entonces empieza el ruido detrás de la puerta de las calderas, como el miércoles y el jueves: un aplauso lejano, o lluvia sobre chapa. Elisenda deja el lápiz. Marta mira el reloj.\n\nHoy no se acaba. Sigue, y sigue, hasta que Clara se levanta y se queda de pie con las manos junto a la boca, sin tocar nada. Adrià dice «otra vez» en voz muy baja.\n\nRemei frunce el ceño, como quien intenta recordar dónde ha dejado las gafas. Habla del inventario de llaves de 1950, de una escalera sin llave desde 1936, de una caja de lata. Sale y vuelve con ella. Dentro hay una llave grande de hierro y una hoja doblada en cuatro. Jordi la abre con dos dedos. Una sola palabra repetida en renglones apretados, en letras que ni Anselm sabe leer. En una esquina, una torre de seis caras, una sombreada.\n\nLa llave entra a la primera y gira con un chasquido seco. Detrás, una escalera baja a oscuras. Sube un aire frío que huele a agua de río. Fuera, la rambla lleva meses seca. El ruido ha parado."
+   ],
+   "accion": "caminar",
    "pensamiento": "",
    "consulta": null
   }
@@ -2497,6 +2515,25 @@
     "Marta no junta la hoja que falta del 7-05 con la página de 1911. Los demás no lo dijeron.",
     "Nadie contestó quién tenía la caja la última vez."
    ]
+  },
+  {
+   "dia": 8,
+   "cuestion": "Sesión de clausura",
+   "objetor": "",
+   "escribano": "remei",
+   "asistentes": [
+    "elisenda",
+    "tomas",
+    "marta",
+    "gabriel",
+    "anselm",
+    "clara",
+    "jordi",
+    "adria"
+   ],
+   "nota": "Lunes. Sesión de clausura del Libro de la semana. Asisten Elisenda Vidal, Gabriel Puig, Tomàs Ferrer, Marta Soler, Anselm Roca, Jordi Mas, Adrià Bernat y Clara Montsant. Fermín, conserje, actúa de testigo. El café, enviado por Pep, llegó frío y así consta, a queja de Tomàs.\n\nAntes de las once se oyó otra vez el ruido detrás de la puerta de las calderas, más largo que los días anteriores. Cesó al abrirse la puerta. De la caja de lata del inventario de llaves de 1950 saqué la llave de hierro y una hoja doblada en cuatro: una palabra repetida en renglones apretados, en letra que Anselm no supo leer, y en una esquina una torre de seis caras, una sombreada. Entró a la primera. Abajo hay una escalera. Sube un aire frío que huele a agua de río, con la rambla seca.\n\nBajaron Elisenda, Gabriel y Tomàs, con linternas. Declaran: sala baja, sillas apiladas, un muro de sillares grandes con una franja lisa a la altura del pecho, húmeda y tibia. Elisenda no oyó nada que pueda afirmar. Gabriel oyó una persiana y lo da por suyo. Tomàs notó rayas finas bajo la piedra lisa. No bajaron Marta, Anselm, Jordi, Adrià ni Clara.\n\nLa hoja la copiarán Anselm y Jordi por separado, a lápiz y sin ponerle nombre. La llave queda conmigo. Hora de cierre: las once y veinte. Libro cerrado sin conclusiones.\n\nRemei Gual, archivera del Ateneo.",
+   "valoraciones": {},
+   "desacuerdos": []
   }
  ],
  "cuestion": "¿Quién tenía la caja la última vez y según qué papel? Con Remei, si lleva libro de salidas; con Adrià, el libro del vigilante, si existe. Clara y Laia dirán qué hay por fuera del 6.",
@@ -2655,6 +2692,23 @@
     "titulo": "Taxistas de la estación, otra vez con el tren de las 3:14",
     "texto": "Varios conductores de la parada de la estación comentan que han vuelto a oír el silbato de un tren a las tres y cuarto de la madrugada, aunque ningún servicio figura en los horarios. Adif no ha respondido a nuestra consulta. Un taxista que prefiere no dar su nombre dijo que no lo ha visto, pero que ha oído lo mismo que sus compañeros. La parada de taxis funciona toda la noche."
    }
+  ],
+  "8": [
+   {
+    "seccion": "Ciudad",
+    "titulo": "Urbanismo aplaza el derribo del pabellón 6",
+    "texto": "El Ayuntamiento suspende las obras del Sanatorio hasta tener un informe técnico. Una prueba con georradar ha encontrado un hueco bajo la galería de poniente que no figura en ningún plano. El concejal Xavier Prats habla de «un trámite» y de «semanas, no meses»."
+   },
+   {
+    "seccion": "Cultura",
+    "titulo": "El Ateneo cierra la semana con una sesión abierta",
+    "texto": "La archivera Remei Gual convoca esta mañana a los habituales de la tertulia para devolver las cajas consultadas estos días y cerrar el Libro de la semana. Habrá café."
+   },
+   {
+    "seccion": "Rumores",
+    "titulo": "Trece campanadas, otra vez",
+    "texto": "Varios vecinos aseguran que el reloj de Santa María volvió a dar trece campanadas anoche. El padre Joaquín dice que es el viento."
+   }
   ]
  },
  "tiempo": {
@@ -2698,7 +2752,7 @@
   "gabriel|jordi": "D7-alba"
  },
  "ultimo_susurro": null,
- "contador_eventos": 1368,
+ "contador_eventos": 1391,
  "iniciativas": [],
  "locales": {},
  "visiones": [
@@ -2753,5 +2807,6 @@
  ],
  "anomalia_dia": 4,
  "nuevos": {},
- "terminado": true
+ "terminado": true,
+ "terminada": true
 }
