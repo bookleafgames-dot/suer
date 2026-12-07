@@ -190,6 +190,14 @@ select{border:2px solid var(--linea);border-radius:10px;padding:8px;min-height:4
   </section>
 </main>
 
+<section class="banda" id="secFinal" style="display:none">
+  <div class="eyebrow">LUNES 7 DE DICIEMBRE</div>
+  <h2>El final de Suer</h2>
+  <p class="sub">La sesión de clausura en el Ateneo, la última entrada del Libro y lo que fue de cada uno.</p>
+  <div class="panel" id="finTexto" style="max-width:860px;margin:0 auto"></div>
+  <div class="cards" id="finEpilogos" style="margin-top:14px"></div>
+  <p style="text-align:center;margin-top:14px"><a class="btn" style="text-decoration:none;color:var(--tinta)" href="registro/ensayos/Suer_final.docx" download>Descargar el final en Word</a></p>
+</section>
 <section class="banda" id="secCronica">
   <div class="eyebrow">PARA PONERSE AL DÍA</div>
   <h2>Ayer en Suer</h2>
@@ -669,7 +677,8 @@ function zoomEn(f,px,py){
 }
 function irA(wx,wy,z){CAM.z=Math.max(CAM.z,z||3);CAM.cx=wx;CAM.cy=wy;ajustarCam()}
 function quitarPista(){const p=$('#pista');if(p)p.style.opacity=0}
-function actorEn(px,py,radio){const[wx,wy]=aMundo(px,py);const x=wx/T,y=wy/T;let hit=null,bd=radio;for(const[id,a]of Object.entries(actores)){if(!S.P[id])continue;if(S.pos?.agentes?.[id]?.accion==='duerme'&&!a.path.length)continue;const d=Math.hypot(a.fx+.5-x,a.fy+.3-y);if(d<bd){bd=d;hit=id}}return hit}
+function dentroDe(id,a){return conInterior(S.L[a.lugar])}
+function actorEn(px,py,radio){const[wx,wy]=aMundo(px,py);const x=wx/T,y=wy/T;let hit=null,bd=radio;for(const[id,a]of Object.entries(actores)){if(!S.P[id])continue;if(!a.path.length&&dentroDe(id,a))continue;if(S.pos?.agentes?.[id]?.accion==='duerme'&&!a.path.length)continue;const d=Math.hypot(a.fx+.5-x,a.fy+.3-y);if(d<bd){bd=d;hit=id}}return hit}
 (()=>{
   const pt=new Map();let movido=0,pinch=0;const pan=$('#pantalla');
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.offsetX,e.offsetY]);movido=0;if(pt.size===2){const[a,b]=[...pt.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
@@ -731,12 +740,13 @@ function frame(now){
   for(const[id,a]of lista){
     const acc=S.pos?.agentes?.[id]?.accion||'';const habla=S.hablando?.includes(id);
     // vida dentro del bloque: pasos cortos alrededor de donde están
-    if(!a.path.length&&acc!=='duerme'&&!habla){a.espera=(a.espera??(1+Math.random()*4))-dt;
+    if(!a.path.length&&acc!=='duerme'&&!habla&&!dentroDe(id,a)){a.espera=(a.espera??(1+Math.random()*4))-dt;
       if(a.espera<=0){const quieto=['archivo','trabajar','tertulia','obra'].includes(acc);a.espera=(acc==='contemplar'?6:quieto?9:3)+Math.random()*(quieto?10:6);
         const ps=puestos(a.lugar);const dest=ps[Math.floor(Math.random()*ps.length)];if(dest&&(dest[0]!==Math.round(a.fx)||dest[1]!==Math.round(a.fy))){const ruta=bfs([Math.round(a.fx),Math.round(a.fy)],dest).slice(1);if(ruta.length&&ruta.length<=5){a.path=ruta;a.lento=true}}}}
     let anda=false;if(a.path.length){anda=true;let step=(a.lento?1.1:2.6)*dt;const[tx,ty]=a.path[0],dx=tx-a.fx,dy=ty-a.fy,dd=Math.hypot(dx,dy);if(dd<=step){a.fx=tx;a.fy=ty;a.path.shift()}else{a.fx+=dx/dd*step;a.fy+=dy/dd*step}}
     if(!a.path.length)a.lento=false;
     if(acc==='duerme'&&!a.path.length)continue;
+    if(!a.path.length&&dentroDe(id,a))continue;
     if(S.vision?.includes(id)){const x=Math.round(a.fx*T),y=Math.round(a.fy*T),gr=g.createRadialGradient(x+8,y+6,1,x+8,y+6,20+Math.sin(t*3)*3);gr.addColorStop(0,'rgba(255,240,180,.95)');gr.addColorStop(1,'rgba(160,120,255,0)');g.fillStyle=gr;g.fillRect(x-16,y-18,48,48)}
     sprite(g,id,Math.round(a.fx*T),Math.round(a.fy*T)-3,t,anda);
     if(S.P[id])etiquetas.push([id,a,acc,anda]);
@@ -793,6 +803,10 @@ function escenaDeBloque(d,b){
     if(e.tipo==='vision')q.push({g:gk,quien:e.quien,texto:e.texto,meta:`Una visión · ${corto(e.lugar)} · «${e.titulo}»`,hablan:[]});
     if(e.tipo==='llegada')q.push({g:gk,quien:e.quien,texto:`${e.persona.papel}. ${e.persona.motivo||''}`,meta:'Alguien nuevo en Suer',hablan:[]});
     if(e.tipo==='ensayo')q.push({g:gk,quien:e.quien,texto:`Escribe su ensayo final: «${e.titulo}». ${e.subtitulo||''}`,meta:'Ensayo de la semana',hablan:[]});
+    if(e.tipo==='evento'&&e.dia>7)q.push({g:gk,quien:null,texto:`${e.titulo}. ${e.texto}`,meta:corto(e.lugar),hablan:[]});
+    if(e.tipo==='epilogo')q.push({g:gk,quien:e.quien,texto:e.texto,meta:`Lo que fue de ${nombre(e.quien).split(' ')[0]}`,hablan:[]});
+    if(e.tipo==='tertulia'&&e.clausura&&e.nota)q.push({g:gk,quien:'remei',texto:e.nota,meta:'Última entrada del Libro',hablan:['remei']});
+    if(e.tipo==='fin'&&e.final)q.push({g:gk,quien:null,texto:'Aquí termina Suer.',meta:'Fin',hablan:[]});
     if(e.tipo==='sueno'&&e.texto)q.push({g:gk,quien:e.quien,texto:e.texto,meta:'Sueño',hablan:[]});
   }
   return q;
@@ -837,6 +851,7 @@ function emision(now){
   if(S.esperando===clave2)return;S.esperando=clave2;S.hablando=[];
   $('#dP').src=retrato('pep');$('#dN').textContent=`Suer, ${hhmm(now)}`;
   if(sig){$('#dM').textContent=`En directo · la próxima escena, hacia las ${hhmm(sig.start)}`;$('#dT').textContent='Ahora mismo nadie habla. Cada cual sigue a lo suyo: mira el plano, entra en los edificios o sigue a alguien.'}
+  else if(S.E?.terminada&&S.dia>7){$('#dM').textContent='Fin';$('#dT').textContent='Aquí termina la semana en Suer. El final completo está más abajo, en «El final de Suer», y en Word.'}
   else if(now>=finBloque(S.dia,S.bloque)){$('#dM').textContent='En directo';$('#dT').textContent='Suer está a punto de pasar al siguiente momento del día. Aparecerá aquí solo en unos minutos.'}
   else{const i=ORD.indexOf(S.bloque);$('#dM').textContent='En directo';$('#dT').textContent=`El resto ${S.bloque==='sueno'?'de la noche':'de este momento del día'} pasa en calma. Lo siguiente llega ${i<ORD.length-1?'con '+NB[ORD[i+1]].toLowerCase()+' ('+hhmm(finBloque(S.dia,S.bloque))+')':'al alba'}. Lo que ya ha pasado está en la crónica, o con «▶ Reproducir».`}
   $('#subt').innerHTML='';
@@ -858,7 +873,7 @@ function htmlEvento(e){
   const cabeza=(tag,cls,txt)=>`<div class="cab">${ts}<span class="tag ${cls}">${tag}</span>${q.filter(i=>S.P[i]||S.SEC[i]).slice(0,5).map(chip).join('')}${txt||''}</div>`;
   switch(e.tipo){
     case'conversacion':return`<div class="ev">${cabeza('CONVERSACIÓN','conv',' '+esc(corto(e.lugar)))}<p><b>${esc(q.map(nombre).join(', '))}${e.secundario?' y '+esc(nombre(e.secundario)):''}</b>${e.resumen?': '+esc(e.resumen):' hablan un rato.'}</p>${Object.entries(e.recuerdos||{}).filter(([k,v])=>v).map(([k,v])=>`<p class="lin"><i>${esc(nombre(k).split(' ')[0])} se queda con:</i> ${esc(v)}</p>`).join('')}<details><summary>Leer la conversación</summary>${e.lineas.map(l=>`<p class="lin"><span class="quien">${esc(nombre(l.quien))}</span>: ${esc(l.texto)}${l.conjetura?' <span class="tag ano">conjetura</span>':''}</p>`).join('')}</details></div>`;
-    case'tertulia':return`<div class="ev">${cabeza('TERTULIA','tert')}<p><b>${esc(e.cuestion||'')}</b></p><p>${esc(e.nota||'')}</p>${e.lineas?`<details><summary>Leer la tertulia</summary>${e.lineas.map(l=>`<p class="lin"><span class="quien">${esc(nombre(l.quien))}</span>: ${esc(l.texto)}</p>`).join('')}${Object.entries(e.recuerdos||{}).filter(([k,v])=>v).map(([k,v])=>`<p class="lin"><i>${esc(nombre(k).split(' ')[0])} se lleva:</i> ${esc(v)}</p>`).join('')}</details>`:''}</div>`;
+    case'tertulia':if(e.clausura&&!e.nota&&!(e.lineas||[]).length)return'';if(e.clausura&&e.nota&&!(e.lineas||[]).length)return`<div class="ev">${cabeza('EL LIBRO','tert')}<p><b>Última entrada del Libro, de Remei</b></p><p class="texto">${esc(e.nota)}</p></div>`;return`<div class="ev">${cabeza('TERTULIA','tert')}<p><b>${esc(e.cuestion||'')}</b></p><p>${esc(e.nota||'')}</p>${e.lineas?`<details><summary>Leer la tertulia</summary>${e.lineas.map(l=>`<p class="lin"><span class="quien">${esc(nombre(l.quien))}</span>: ${esc(l.texto)}</p>`).join('')}${Object.entries(e.recuerdos||{}).filter(([k,v])=>v).map(([k,v])=>`<p class="lin"><i>${esc(nombre(k).split(' ')[0])} se lleva:</i> ${esc(v)}</p>`).join('')}</details>`:''}</div>`;
     case'nota':return`<div class="ev">${cabeza('CUADERNO','',' '+esc(corto(e.lugar)))}<p><span class="quien">${esc(nombre(e.quien))}</span>: <i>${esc(e.texto)}</i></p></div>`;
     case'obra':return`<div class="ev">${cabeza('OBRA','')}<p><span class="quien">${esc(nombre(e.quien))}</span> · «${esc(e.titulo)}»: <i>${esc(e.texto)}</i></p></div>`;
     case'archivo':return`<div class="ev">${cabeza('ARCHIVO','arch')}<p><span class="quien">${esc(nombre(e.quien))}</span> consulta «${esc(e.consulta||'')}» y lee ${esc((e.leidos||[]).join(', ')||'nada')}.</p>${(e.notas||[]).map(n=>`<p class="lin"><b>${esc(n.sig)}</b> ${esc(S.DOC[n.sig]?.titulo||'')}: ${esc(n.nota)}</p>`).join('')}${e.pregunta?`<p class="lin"><i>Se queda con: ${esc(e.pregunta)}</i></p>`:''}${e.remei?`<p class="lin">Remei: ${esc(e.remei)}</p>`:''}${(e.consulta_biblioteca||[]).length?`<p class="lin"><i>Hojea en la biblioteca de consulta:</i> ${esc(e.consulta_biblioteca.map(x=>x.voz).join(', '))}</p>`:''}</div>`;
@@ -875,6 +890,8 @@ function htmlEvento(e){
     case'vision':return`<div class="ev">${cabeza('VISIÓN','vis',' '+esc(corto(e.lugar)))}<p><span class="quien">${esc(nombre(e.quien))}</span> · <b>${esc(e.titulo)}</b></p><p class="vision">${esc(e.texto)}</p>${e.huella?`<p class="lin"><i>Le queda:</i> ${esc(e.huella)}</p>`:''}</div>`;
     case'llegada':return`<div class="ev">${cabeza('LLEGA ALGUIEN','lleg')}<p><b>${esc(e.persona.nombre)}</b>, ${esc(e.persona.papel)}</p><p class="lin">${esc(e.persona.motivo||'')}</p><p class="lin"><i>Se le podrá ver en:</i> ${esc(Object.keys(e.persona.donde||{}).map(corto).join(', '))}</p></div>`;
     case'anomalia':return`<div class="ev">${cabeza('ALGO OCURRE','ano',' '+esc(corto(e.lugar)))}<p>${esc(e.descripcion)}</p>${Object.entries(e.percepciones||{}).map(([k,v])=>`<p class="lin"><span class="quien">${esc(nombre(k))}</span>: ${esc(v)}</p>`).join('')}</div>`;
+    case'epilogo':return`<div class="ev">${cabeza('EPÍLOGO','sue')}<p><span class="quien">Lo que fue de ${esc(nombre(e.quien).split(' ')[0])}</span></p><p class="vision" style="font-style:normal">${esc(e.texto)}</p></div>`;
+    case'fin':return`<div class="ev">${cabeza('FIN','vis')}<p><b>${esc(e.texto)}</b>${e.word?` <a href="${esc(e.word)}" download>Descargar el final en Word</a>`:''}</p></div>`;
     case'evento':return`<div class="ev">${cabeza(e.aleatorio?'SUCESO':'EVENTO','ano')}<p><b>${esc(e.titulo)}</b> ${esc(e.texto)}</p></div>`;
     case'correspondencia':{const c=e.correspondencia||e;return`<div class="ev">${cabeza('MAPA SECRETO','tert')}<p>${esc(nombre(c.propone))} propone: «${esc(c.afirma)}» (${esc((c.lugares||[]).map(corto).join(' ↔ '))})</p></div>`}
     case'ensayo':return`<div class="ev">${cabeza('ENSAYO','sue')}<p><span class="quien">${esc(nombre(e.quien))}</span> escribe su ensayo final: <b>«${esc(e.titulo)}»</b>. <a href="#secEnsayos">Leer</a></p></div>`;
@@ -937,11 +954,12 @@ function pintarMomento(){
   const u=ultimoHecho();
   if(!u){$('#momento2').textContent=inicio?`La semana empieza el ${inicio} a las 07:00`:'La simulación todavía no ha empezado';}
   else $('#momento2').textContent=`${ds} · ${HB[S.bloque]}${S.E?.ensayo?' · ENSAYO':''}`;
-  $('#live').textContent=S.live?'● EN DIRECTO':'⟲ REPETICIÓN';$('#live').classList.toggle('rep',!S.live);
+  $('#live').textContent=S.live?(S.E?.terminada&&S.E.inicio&&Date.now()>=finBloque(8,'manana')?'■ FIN DE LA SEMANA':S.E?.terminada?'● EN DIRECTO · ÚLTIMA MAÑANA':'● EN DIRECTO'):'⟲ REPETICIÓN';$('#live').classList.toggle('rep',!S.live);
   $('#cronEnDirecto').style.display=S.live?'':'none';
 }
 function pintarSelectores(){
-  $('#dias').innerHTML=Array.from({length:7},(_,i)=>i+1).map(d=>`<button class="btn dia${d===S.dia?' on':''}" data-d="${d}" ${hecho(d,'alba')?'':'disabled'}>${d}</button>`).join('');
+  const maxD=Math.max(7,...S.hechos.map(h=>+((/^D(\d+)/.exec(h)||[])[1]||0)));
+  $('#dias').innerHTML=Array.from({length:maxD},(_,i)=>i+1).map(d=>`<button class="btn dia${d===S.dia?' on':''}" data-d="${d}" ${ORD.some(b=>hecho(d,b))?'':'disabled'}>${d>7?'Final':d}</button>`).join('');
   $('#bloques').innerHTML=ORD.map(b=>`<button class="btn${b===S.bloque?' on':''}" data-b="${b}" ${hecho(S.dia,b)?'':'disabled'}>${NB[b]}</button>`).join('');
 }
 $('#dias').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;S.live=false;pararPlay();S.dia=+b.dataset.d;S.bloque=ORD.filter(x=>hecho(S.dia,x)).pop()||'alba';ir(true)};
@@ -951,7 +969,17 @@ function pararPlay(){S.play=false;$('#bPlay').textContent='▶ Reproducir'}
 $('#bPlay').onclick=()=>{if(S.play){pararPlay();return}S.live=false;S.play=true;S.playT=0;$('#bPlay').textContent='⏸ Pausa';
   if(!siguienteBloque()&&DI>=DQ.length-1){const p=ORD.find(b=>hecho(S.dia,b));if(p){S.bloque=p;ir(false)}}};
 $('#bDirecto').onclick=()=>{pararPlay();S.live=true;const u=ultimoHecho();if(u){S.dia=u[0];S.bloque=u[1]}ir(true)};
-function ir(animar){S.vision=(S.porT[clave(S.dia,S.bloque)]||[]).filter(e=>e.tipo==='vision').map(e=>e.quien);colocar(S.dia,S.bloque,animar);ponerHud();S.apagon=(S.porT[clave(S.dia,S.bloque)]||[]).some(e=>e.id==='apagon');pintarSelectores();pintarMomento();pintarTira();pintarEtiquetas();pintarHabitantes();pintarCronica();pintarNoticias();pintarAgenda();pintarMapaSecreto();pintarLibro();pintarEnsayos();pintarIniciativas();pintarCronicaDia();ponerEscena(S.dia,S.bloque)}
+function ir(animar){S.vision=(S.porT[clave(S.dia,S.bloque)]||[]).filter(e=>e.tipo==='vision').map(e=>e.quien);colocar(S.dia,S.bloque,animar);ponerHud();S.apagon=(S.porT[clave(S.dia,S.bloque)]||[]).some(e=>e.id==='apagon');pintarSelectores();pintarMomento();pintarTira();pintarEtiquetas();pintarHabitantes();pintarCronica();pintarNoticias();pintarAgenda();pintarMapaSecreto();pintarLibro();pintarEnsayos();pintarIniciativas();pintarCronicaDia();pintarFinal();ponerEscena(S.dia,S.bloque)}
+
+/* ---------------- el final ---------------- */
+function pintarFinal(){
+  const fin=S.ev.find(e=>e.tipo==='fin'&&e.final);$('#secFinal').style.display=fin?'':'none';if(!fin)return;
+  const d8=S.ev.filter(e=>e.dia>7);const suc=d8.find(e=>e.tipo==='anomalia');const baj=d8.find(e=>e.tipo==='evento'&&e.titulo==='Las dependencias bajas');
+  const acta=d8.find(e=>e.tipo==='tertulia'&&e.clausura&&e.nota);const cf=d8.find(e=>e.tipo==='cronica');
+  const par=t=>(t||'').split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p style="font:17px/1.65 Georgia,serif">${esc(x.trim())}</p>`).join('');
+  $('#finTexto').innerHTML=`${suc?`<h3>A las once</h3>${par(suc.descripcion)}`:''}${baj?par(baj.texto):''}${acta?`<h3>La última entrada del Libro</h3>${par(acta.nota)}`:''}${cf?`<h3>${esc(cf.titulo)}</h3>${par(cf.texto)}`:''}`;
+  $('#finEpilogos').innerHTML=d8.filter(e=>e.tipo==='epilogo').map(e=>`<div class="card ens"><div class="aut"><img src="${retrato(e.quien)}" alt=""><div><b>Lo que fue de ${esc(nombre(e.quien).split(' ')[0])}</b><div style="font:700 12px 'Pixelify Sans';color:var(--ocre)">${esc(S.P[e.quien]?.apodo||'')}</div></div></div><p style="font:16px/1.6 Georgia,serif;margin:6px 0 0">${esc(e.texto)}</p></div>`).join('');
+}
 
 /* ---------------- crónica del día e iniciativas ---------------- */
 function pintarCronicaDia(sel){
