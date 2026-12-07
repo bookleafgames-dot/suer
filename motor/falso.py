@@ -81,6 +81,16 @@ def responder(tipo, p):
     if tipo == "ensayo":
         par = ["La ciudad no se deja leer de una vez. " * 12, "Esta semana caminé por la Judería y por la rambla. " * 10, "Al final, lo que queda es una pregunta. " * 10]
         return {"_texto": f"TÍTULO: La puerta que da abajo\nSUBTÍTULO: Ensayo de {p.get('nombre', '')}\nLUGARES: juderia, puente\n---\n" + "\n\n".join(par)}
+    if tipo == "final":
+        if p.get("narrar"):
+            return {"texto": "La llave gira con un ruido seco. Sube un aire frío que huele a río. Nadie dice nada durante un rato. " * 3}
+        if p.get("epilogo"):
+            return {"texto": "En las semanas siguientes volvió a lo suyo, aunque no del todo. A veces, al pasar por la calle del Pozo, se paraba un momento. " * 2}
+        if p.get("cronica_final"):
+            return {"titulo": "Una semana de papeles y de agua", "texto": "Fue una semana de cajas abiertas y puertas cerradas. " * 8 + "\n\n" + "Al final bajaron. " * 10}
+        m = p.get("muestras") or FRASES
+        return {"texto": R.choice(m) + " " + R.choice(FRASES), "gesto": None, "a": R.choice((p.get("otros") or [None]) + [None]),
+                "terminar": False, "confidencia": None, "baja": R.random() < 0.6}
     if tipo == "inauguracion":
         return {"texto": "Vino poca gente pero vino. Pep trajo un termo de café y alguien se dejó un paraguas. " * 3, "nombre_corto": "Gabinete",
                 "interior": "museo", "piezas": ["La llave de una casa de la Judería", "Una foto de 1911 rota", "Un azulejo con una rosa de seis pétalos"]}
