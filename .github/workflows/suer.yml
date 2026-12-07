@@ -1,18 +1,14 @@
 name: Suer
 
-# El motor mira siempre la hora de Madrid y recupera los bloques que se hayan retrasado.
+# Horarios en UTC. En invierno, Madrid = UTC+1, así que cada línea cae a la hora del bloque.
+# La semana ya ha terminado: solo se lanza a mano.
 on:
-  schedule:
-    # GitHub retrasa las ejecuciones programadas (a menudo 30-50 minutos).
-    # Se lanza cada media hora: el motor solo hace los momentos que ya han llegado
-    # y, si no toca ninguno, no hace nada.
-    - cron: '3,33 * * * *'
   workflow_dispatch:
     inputs:
       orden:
         description: 'Qué hacer'
         type: choice
-        options: [auto, ensayo-gratis, ensayo, iniciar, ensayos, publicar]
+        options: [auto, final, ensayo-gratis, ensayo, iniciar, ensayos, publicar]
         default: auto
       fecha:
         description: 'Solo para iniciar: fecha del primer día (AAAA-MM-DD), mejor un lunes'
@@ -52,6 +48,7 @@ jobs:
             ensayo-gratis) SUER_FALSO=1 python -m motor.main ensayo ;;
             iniciar)       python -m motor.main iniciar --fecha "$FECHA" ;;
             ensayos)       python -m motor.main ensayos ;;
+            final)         python -m motor.main final ;;
             publicar)      echo "Solo se vuelve a publicar la web." ;;
           esac
 
